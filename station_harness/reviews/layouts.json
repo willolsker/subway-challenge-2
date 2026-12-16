@@ -1,0 +1,411 @@
+{
+  "v": 1,
+  "sources": {
+    "mta-l": {
+      "url": "https://www.mta.info/maps/subway-line-maps/l-line",
+      "version": "Updated February 18, 2025",
+      "locator": "Manhattan and Brooklyn weekday station tables, Platform Type and Transfers columns"
+    },
+    "w32808": {
+      "url": "https://www.mta.info/document/87261#page=3",
+      "version": "MTA C&D Contract W32808 solicitation",
+      "locator": "Table 1, PDF pages 3–4, MR numbers 115–138 and 285"
+    },
+    "bedford-eis": {
+      "url": "https://www.nyc.gov/assets/planning/download/pdf/plans/greenpoint-williamsburg/gw_feis_ch_17.pdf#page=5",
+      "version": "Greenpoint-Williamsburg FEIS, 2005",
+      "locator": "Chapter 17, p. 17-5, Bedford Avenue Station (L), single island and Bedford Avenue fare array"
+    },
+    "bedford-access": {
+      "url": "https://www.mta.info/accessibility/stations",
+      "version": "Updated October 12, 2026",
+      "locator": "Brooklyn, Bedford Av, elevator on the north side of N 7 St near Bedford Av"
+    },
+    "bedford-upgrades": {
+      "url": "https://www.nyc.gov/assets/mopd/downloads/pdf/AccessibleNYC2020.pdf#page=54",
+      "version": "AccessibleNYC 2020 Annual Report",
+      "locator": "PDF p. 54, list of completed 2020 subway ADA projects including Bedford Av"
+    },
+    "dekalb-layout": {
+      "url": "https://en.wikipedia.org/wiki/DeKalb_Avenue_station_(BMT_Canarsie_Line)#Exits",
+      "version": "Exits section as reviewed December 8, 2026",
+      "locator": "Main west mezzanine description places the waiting area and both stairways on the paid side of the turnstile bank"
+    },
+    "dekalb-photos": {
+      "url": "https://www.nycsubway.org/wiki/BMT_Canarsie_Line#DeKalb_Avenue",
+      "version": "Canarsie line survey as reviewed December 8, 2026",
+      "locator": "DeKalb Avenue section, one mezzanine and separate platform-level exits at the other end"
+    },
+    "montrose-layout": {
+      "url": "https://en.wikipedia.org/wiki/Montrose_Avenue_station#Exits",
+      "version": "Exits section as reviewed December 8, 2026",
+      "locator": "Two stairs from each platform to one paid crossover and west-corner street approaches"
+    },
+    "metro-layout": {
+      "url": "https://en.wikipedia.org/wiki/Metropolitan_Avenue/Lorimer_Street_station#Station_layout",
+      "version": "Station layout and history sections as reviewed December 8, 2026",
+      "locator": "Paid since July 1948; fork to Canarsie ramp and Manhattan stairs; passage is not ADA accessible"
+    },
+    "metro-open": {
+      "url": "https://www.mta.info/document/142331#page=1",
+      "version": "June 13, 2024",
+      "locator": "MTA Arts & Design, completed ADA improvements and Metropolitan transfer passage artwork"
+    },
+    "metro-legacy": {
+      "url": "https://www.nycsubway.org/wiki/BMT_Canarsie_Line#Lorimer_Street",
+      "version": "Canarsie line survey as reviewed December 8, 2026",
+      "locator": "Lorimer Street text calls the platform an island; conflicts with MTA line map, contract and described two-branch passage"
+    },
+    "third-layout": {
+      "url": "https://en.wikipedia.org/wiki/Third_Avenue_station_(BMT_Canarsie_Line)#Station_layout",
+      "version": "Station layout and exits as reviewed December 8, 2026",
+      "locator": "Separate platform-level fare controls and no crossover or crossunder"
+    },
+    "halsey-layout": {
+      "url": "https://en.wikipedia.org/wiki/Halsey_Street_station_(BMT_Canarsie_Line)#Exits",
+      "version": "Exits section as reviewed December 8, 2026",
+      "locator": "Platform-level fare control and no crossover or crossunder"
+    },
+    "junius-work": {
+      "url": "https://www.amny.com/news/brooklyn-train-station-fire-construction-12042026/",
+      "version": "December 4, 2026",
+      "locator": "Construction status of new Junius–Livonia direct connection"
+    },
+    "penn-eis": {
+      "url": "https://esd.ny.gov/sites/default/files/ESC-14-Transportation.pdf#page=110",
+      "version": "Empire Station Complex DEIS, 2021 existing-conditions chapter",
+      "locator": "pp. 14-78–80 and Figures 14-9/14-10, lower subway mezzanines and fare arrays R138 and N67"
+    },
+    "challenge": {
+      "url": "https://www.zib.de/userpage/borndoerfer/own_papers/2015-07-28.COinTL.Paths.pdf#page=42",
+      "version": "Guinness guidelines reproduced in Borndörfer et al., 2015",
+      "locator": "Guidelines 1 and 2, one normal public service stop visit; no requirement to ride each line serving it"
+    },
+    "mta-feeds": {
+      "url": "https://www.mta.info/developers",
+      "version": "Developer resources as reviewed December 8, 2026",
+      "locator": "Static GTFS data, Subway feeds, regular versus supplemented"
+    },
+    "wilson-plan": {
+      "url": "https://s3.amazonaws.com/NARAprodstorage/lz/electronic-records/rg-079/NPS_NY/05000681.pdf#page=15",
+      "version": "NPS nomination 05000681, field-checked 2004. NYCT plan June 1996 with revisions through February 2002",
+      "locator": "Section 7, Station Circulation and Control House, plus PDF p. 15 original upper/lower-level as-built plan"
+    },
+    "wilson-access": {
+      "url": "https://www.mta.info/accessibility/stations",
+      "version": "Updated October 12, 2026",
+      "locator": "Brooklyn, Wilson Av, Manhattan-bound only and at-grade station entrance"
+    },
+    "morgan-layout": {
+      "url": "https://en.wikipedia.org/wiki/Morgan_Avenue_station#Exits",
+      "version": "Exits section as reviewed December 8, 2026",
+      "locator": "Morgan and Harrison fare array, paid waiting area and ramps to both platforms"
+    },
+    "jefferson-layout": {
+      "url": "https://en.wikipedia.org/w/index.php?title=Jefferson_Street_station&oldid=1390195888#Exits",
+      "version": "Revision 1390195888",
+      "locator": "Starr St full-time fare control, both platforms reached via the paid crossover"
+    },
+    "new-lots-layout": {
+      "url": "https://en.wikipedia.org/wiki/New_Lots_Avenue_station_(BMT_Canarsie_Line)#Exit",
+      "version": "Exit section as reviewed December 8, 2026",
+      "locator": "Common turnstile bank and separate stairs for the directional platforms"
+    },
+    "broadway-layout": {
+      "url": "https://en.wikipedia.org/wiki/Broadway_Junction_station#BMT_Canarsie_Line_platforms",
+      "version": "Canarsie platform section as reviewed December 8, 2026",
+      "locator": "Canarsie-bound trains normally use the side platform but may also use the island. Trip-level choice unconfirmed."
+    },
+    "l-timetable": {
+      "url": "https://www.mta.info/schedules/subway/l-train",
+      "version": "MTA regular L timetable as reviewed December 8, 2026",
+      "locator": "Service description, 8 Av/14 St to Canarsie/Rockaway Pkwy; line map provides station order"
+    }
+  },
+  "canarsie": [
+    [
+      "L01",
+      "115",
+      "island"
+    ],
+    [
+      "L02",
+      "116",
+      "island"
+    ],
+    [
+      "L03",
+      "117",
+      "island"
+    ],
+    [
+      "L05",
+      "118",
+      "side"
+    ],
+    [
+      "L06",
+      "119",
+      "side"
+    ],
+    [
+      "L08",
+      "120",
+      "island"
+    ],
+    [
+      "L10",
+      "121",
+      "side"
+    ],
+    [
+      "L11",
+      "122",
+      "side"
+    ],
+    [
+      "L12",
+      "123",
+      "side"
+    ],
+    [
+      "L13",
+      "124",
+      "side"
+    ],
+    [
+      "L14",
+      "125",
+      "side"
+    ],
+    [
+      "L15",
+      "126",
+      "side"
+    ],
+    [
+      "L16",
+      "127",
+      "side"
+    ],
+    [
+      "L17",
+      "128",
+      "island"
+    ],
+    [
+      "L19",
+      "129",
+      "side"
+    ],
+    [
+      "L20",
+      "130",
+      "side"
+    ],
+    [
+      "L21",
+      "131",
+      "side"
+    ],
+    [
+      "L22",
+      "132",
+      null
+    ],
+    [
+      "L24",
+      "133",
+      "island"
+    ],
+    [
+      "L25",
+      "134",
+      "side"
+    ],
+    [
+      "L26",
+      "135",
+      "side"
+    ],
+    [
+      "L27",
+      "136",
+      "side"
+    ],
+    [
+      "L28",
+      "137",
+      "island"
+    ],
+    [
+      "L29",
+      "138",
+      "island"
+    ]
+  ],
+  "reviewed": {
+    "L05": {
+      "fare": "separate",
+      "evidence": [
+        "third-layout"
+      ]
+    },
+    "L08": {
+      "fare": "island",
+      "evidence": [
+        "bedford-eis",
+        "bedford-access",
+        "bedford-upgrades"
+      ]
+    },
+    "L10": {
+      "fare": "crossover",
+      "evidence": [
+        "metro-layout",
+        "metro-open"
+      ],
+      "modes": {
+        "S": "ramp"
+      }
+    },
+    "L13": {
+      "fare": "crossover",
+      "evidence": [
+        "montrose-layout"
+      ]
+    },
+    "L16": {
+      "fare": "crossover",
+      "evidence": [
+        "dekalb-layout",
+        "dekalb-photos"
+      ]
+    },
+    "L19": {
+      "fare": "separate",
+      "evidence": [
+        "halsey-layout"
+      ]
+    },
+    "G29": {
+      "stationId": "285",
+      "layout": "island",
+      "fare": "island",
+      "evidence": [
+        "w32808:285",
+        "metro-layout"
+      ]
+    },
+    "L14": {
+      "fare": "crossover",
+      "modes": {
+        "N": "ramp",
+        "S": "ramp"
+      },
+      "evidence": [
+        "morgan-layout"
+      ]
+    },
+    "L15": {
+      "fare": "crossover",
+      "evidence": [
+        "jefferson-layout"
+      ]
+    },
+    "L20": {
+      "fare": "crossover",
+      "modes": {
+        "N": "ramp",
+        "S": "stairs"
+      },
+      "stepFree": [
+        "N"
+      ],
+      "evidence": [
+        "wilson-plan",
+        "wilson-access"
+      ]
+    },
+    "L27": {
+      "fare": "crossover",
+      "evidence": [
+        "new-lots-layout"
+      ]
+    }
+  },
+  "conflicts": {
+    "L20": {
+      "evidence": [
+        "mta-l:L20",
+        "w32808:130",
+        "wilson-plan"
+      ],
+      "reason": "Line map lists one side platform. W32808 and field-checked circulation plans establish two platforms on different levels."
+    },
+    "L22": {
+      "evidence": [
+        "mta-l:L22",
+        "w32808:132",
+        "broadway-layout"
+      ],
+      "reason": "Line map and contract use different platform descriptions. The southbound track can use either physical platform, so a single dated assignment requires stop-level operations evidence."
+    },
+    "L10": {
+      "evidence": [
+        "mta-l:L10",
+        "w32808:121",
+        "metro-legacy"
+      ],
+      "reason": "Historical survey calls Lorimer an island. Discard the island claim; newer evidence independently places the side-platform branches."
+    }
+  },
+  "publicReviews": [
+    {
+      "stops": [
+        "L26",
+        "254"
+      ],
+      "evidence": [
+        "mta-l:L26",
+        "junius-work"
+      ],
+      "reason": "Check the service-date walking detour and opening status. Published out-of-system eligibility and a bridge under construction do not establish a portal-to-portal path."
+    }
+  ],
+  "approaches": {
+    "L13": {
+      "stairs": [
+        "L13.p56f765edde94",
+        "L13.p647edf47ce45"
+      ]
+    },
+    "L14": {
+      "stairs": [
+        "L14.p25b74a8a00f4",
+        "L14.p2e03c819b077"
+      ]
+    },
+    "L15": {
+      "stairs": [
+        "L15.pf0246fb4d89c",
+        "L15.p15f094c716d1",
+        "L15.p1d41410ba505",
+        "L15.pb5c75c042b6c"
+      ]
+    },
+    "L16": {
+      "stairs": [
+        "L16.p1f93773aa021",
+        "L16.p613d3ce18627",
+        "L16.p7647cca68b6b",
+        "L16.p4d94891c5b88"
+      ]
+    },
+    "L20": {
+      "station_house": [
+        "L20.p5088dd41a806"
+      ]
+    }
+  }
+}

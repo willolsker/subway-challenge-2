@@ -1,0 +1,609 @@
+{
+  "station": {
+    "v": 1,
+    "id": "123",
+    "stops": [
+      {
+        "id": "L12",
+        "stationId": "123",
+        "name": "Grand St",
+        "daytimeRoutes": [
+          "L"
+        ],
+        "lonLat": [
+          -73.94067,
+          40.711926
+        ],
+        "envelope": "53",
+        "trackCandidatesFt": [
+          [
+            "BMT-Q-1",
+            706
+          ],
+          [
+            "BMT-Q-2",
+            708
+          ]
+        ],
+        "portals": [
+          [
+            "L12.p7fc91b37eb39",
+            "Stair",
+            true,
+            true
+          ],
+          [
+            "L12.p073db99e1913",
+            "Stair",
+            true,
+            true
+          ],
+          [
+            "L12.p0ed2aac07ed4",
+            "Stair",
+            true,
+            true
+          ],
+          [
+            "L12.pc883743b7ef9",
+            "Stair",
+            true,
+            true
+          ],
+          [
+            "L12.pe015144382f8",
+            "Elevator",
+            true,
+            true
+          ],
+          [
+            "L12.peefcdc30d622",
+            "Elevator",
+            true,
+            true
+          ]
+        ]
+      }
+    ],
+    "nodes": [
+      [
+        "L12.p7fc91b37eb39",
+        "portal",
+        "L12",
+        null,
+        [
+          -73.9406655,
+          40.7121964
+        ],
+        "portals#L12.p7fc91b37eb39"
+      ],
+      [
+        "L12.p073db99e1913",
+        "portal",
+        "L12",
+        null,
+        [
+          -73.9409211,
+          40.7120373
+        ],
+        "portals#L12.p073db99e1913"
+      ],
+      [
+        "L12.p0ed2aac07ed4",
+        "portal",
+        "L12",
+        null,
+        [
+          -73.940866,
+          40.71184
+        ],
+        "portals#L12.p0ed2aac07ed4"
+      ],
+      [
+        "L12.pc883743b7ef9",
+        "portal",
+        "L12",
+        null,
+        [
+          -73.9404224,
+          40.7119284
+        ],
+        "portals#L12.pc883743b7ef9"
+      ],
+      [
+        "L12.pe015144382f8",
+        "portal",
+        "L12",
+        null,
+        [
+          -73.9405205,
+          40.7120808
+        ],
+        "portals#L12.pe015144382f8"
+      ],
+      [
+        "L12.peefcdc30d622",
+        "portal",
+        "L12",
+        null,
+        [
+          -73.9408551,
+          40.712122
+        ],
+        "portals#L12.peefcdc30d622"
+      ],
+      [
+        "L12.platform-N",
+        "platform",
+        "L12",
+        -1,
+        null,
+        "grand-st#platform-layout"
+      ],
+      [
+        "L12.platform-S",
+        "platform",
+        "L12",
+        -1,
+        null,
+        "grand-st#platform-layout"
+      ],
+      [
+        "L12.p7fc91b37eb39.unpaid",
+        "unpaid_landing",
+        "L12",
+        -1,
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.p7fc91b37eb39.paid",
+        "paid_gate_landing",
+        "L12",
+        -1,
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.p073db99e1913.unpaid",
+        "unpaid_landing",
+        "L12",
+        -1,
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.p073db99e1913.paid",
+        "paid_gate_landing",
+        "L12",
+        -1,
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.p0ed2aac07ed4.unpaid",
+        "unpaid_landing",
+        "L12",
+        -1,
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.p0ed2aac07ed4.paid",
+        "paid_gate_landing",
+        "L12",
+        -1,
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.pc883743b7ef9.unpaid",
+        "unpaid_landing",
+        "L12",
+        -1,
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.pc883743b7ef9.paid",
+        "paid_gate_landing",
+        "L12",
+        -1,
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.pe015144382f8.unpaid",
+        "unpaid_landing",
+        "L12",
+        -1,
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.pe015144382f8.paid",
+        "paid_gate_landing",
+        "L12",
+        -1,
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.peefcdc30d622.unpaid",
+        "unpaid_landing",
+        "L12",
+        -1,
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.peefcdc30d622.paid",
+        "paid_gate_landing",
+        "L12",
+        -1,
+        null,
+        "grand-st#fare-approach"
+      ]
+    ],
+    "faces": [
+      [
+        "L12.platform-N",
+        "BMT-Q-2",
+        "N",
+        "grand-st#track-fit"
+      ],
+      [
+        "L12.platform-S",
+        "BMT-Q-1",
+        "S",
+        "grand-st#track-fit"
+      ]
+    ],
+    "edges": [
+      [
+        "L12.p7fc91b37eb39",
+        "L12.p7fc91b37eb39.unpaid",
+        "stairs",
+        "both",
+        "none",
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.p7fc91b37eb39.unpaid",
+        "L12.p7fc91b37eb39.paid",
+        "gate",
+        "both",
+        "enter_at_end",
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.p7fc91b37eb39.paid",
+        "L12.platform-N",
+        "walk",
+        "both",
+        "none",
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.p073db99e1913",
+        "L12.p073db99e1913.unpaid",
+        "stairs",
+        "both",
+        "none",
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.p073db99e1913.unpaid",
+        "L12.p073db99e1913.paid",
+        "gate",
+        "both",
+        "enter_at_end",
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.p073db99e1913.paid",
+        "L12.platform-S",
+        "walk",
+        "both",
+        "none",
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.p0ed2aac07ed4",
+        "L12.p0ed2aac07ed4.unpaid",
+        "stairs",
+        "both",
+        "none",
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.p0ed2aac07ed4.unpaid",
+        "L12.p0ed2aac07ed4.paid",
+        "gate",
+        "both",
+        "enter_at_end",
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.p0ed2aac07ed4.paid",
+        "L12.platform-S",
+        "walk",
+        "both",
+        "none",
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.pc883743b7ef9",
+        "L12.pc883743b7ef9.unpaid",
+        "stairs",
+        "both",
+        "none",
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.pc883743b7ef9.unpaid",
+        "L12.pc883743b7ef9.paid",
+        "gate",
+        "both",
+        "enter_at_end",
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.pc883743b7ef9.paid",
+        "L12.platform-N",
+        "walk",
+        "both",
+        "none",
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.pe015144382f8",
+        "L12.pe015144382f8.unpaid",
+        "elevator",
+        "both",
+        "none",
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.pe015144382f8.unpaid",
+        "L12.pe015144382f8.paid",
+        "gate",
+        "both",
+        "enter_at_end",
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.pe015144382f8.paid",
+        "L12.platform-N",
+        "walk",
+        "both",
+        "none",
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.peefcdc30d622",
+        "L12.peefcdc30d622.unpaid",
+        "elevator",
+        "both",
+        "none",
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.peefcdc30d622.unpaid",
+        "L12.peefcdc30d622.paid",
+        "gate",
+        "both",
+        "enter_at_end",
+        null,
+        "grand-st#fare-approach"
+      ],
+      [
+        "L12.peefcdc30d622.paid",
+        "L12.platform-S",
+        "walk",
+        "both",
+        "none",
+        null,
+        "grand-st#fare-approach"
+      ]
+    ],
+    "equipment": [
+      [
+        "L12",
+        "EL786",
+        "Street (NW corner of Bushwick Ave and Grand St) to Canarsie-Rockaway Pkwy-bound platform",
+        "equipment#EL786"
+      ],
+      [
+        "L12",
+        "EL785",
+        "Street (NE corner of Bushwick Avenue and Grand Street) to 8 Ave-bound platform",
+        "equipment#EL785"
+      ]
+    ],
+    "unknown": [
+      [
+        "L12",
+        "entry_path_distances",
+        "unmeasured"
+      ],
+      [
+        "L12",
+        "physical_gate_bank_count_and_positions",
+        "logical_boundaries_only"
+      ],
+      [
+        "L12",
+        "physical_portal_landing_positions",
+        "logical_landings_only"
+      ],
+      [
+        "L12",
+        "opposite_direction_street_walk",
+        "requires_pedestrian_network"
+      ]
+    ]
+  },
+  "boarding": {
+    "N": {
+      "gtfsStopId": "L12N",
+      "toward": "8 Av"
+    },
+    "S": {
+      "gtfsStopId": "L12S",
+      "toward": "Canarsie–Rockaway Pkwy"
+    }
+  },
+  "approaches": {
+    "L12.p7fc91b37eb39": {
+      "corner": "NE",
+      "direction": "N",
+      "mode": "Stair",
+      "trackCandidate": "BMT-Q-2",
+      "trackMarginM": 3.44
+    },
+    "L12.p073db99e1913": {
+      "corner": "NW",
+      "direction": "S",
+      "mode": "Stair",
+      "trackCandidate": "BMT-Q-1",
+      "trackMarginM": 3.39
+    },
+    "L12.p0ed2aac07ed4": {
+      "corner": "SW",
+      "direction": "S",
+      "mode": "Stair",
+      "trackCandidate": "BMT-Q-1",
+      "trackMarginM": 3.43
+    },
+    "L12.pc883743b7ef9": {
+      "corner": "SE",
+      "direction": "N",
+      "mode": "Stair",
+      "trackCandidate": "BMT-Q-2",
+      "trackMarginM": 3.44
+    },
+    "L12.pe015144382f8": {
+      "corner": "NE",
+      "direction": "N",
+      "mode": "Elevator",
+      "trackCandidate": "BMT-Q-2",
+      "trackMarginM": 3.4
+    },
+    "L12.peefcdc30d622": {
+      "corner": "NW",
+      "direction": "S",
+      "mode": "Elevator",
+      "trackCandidate": "BMT-Q-1",
+      "trackMarginM": 3.37
+    }
+  },
+  "equipmentMatches": {
+    "EL785": {
+      "portal": "L12.pe015144382f8",
+      "distanceM": 4.94,
+      "nextNearestM": 26.26,
+      "direction": "N"
+    },
+    "EL786": {
+      "portal": "L12.peefcdc30d622",
+      "distanceM": 1.54,
+      "nextNearestM": 30.03,
+      "direction": "S"
+    }
+  },
+  "evidence": {
+    "grand-st#platform-layout": [
+      "layout",
+      "mta-access"
+    ],
+    "grand-st#track-fit": [
+      "layout",
+      "tracks",
+      "equipment",
+      "portals"
+    ],
+    "grand-st#fare-approach": [
+      "entrance-directions",
+      "fare-layout",
+      "mta-access",
+      "equipment",
+      "portals"
+    ]
+  },
+  "sources": {
+    "layout": {
+      "url": "https://www.mta.info/document/87261#page=3",
+      "locator": "Contract W32808, Table 1, MR 123",
+      "finding": "Two underground side platforms."
+    },
+    "mta-access": {
+      "url": "https://www.mta.info/accessibility/stations",
+      "locator": "Brooklyn, Grand St",
+      "finding": "NE elevator serves Manhattan; NW elevator serves Canarsie."
+    },
+    "mta-neighborhood-map": {
+      "url": "https://www.mta.info/document/4306#page=1",
+      "locator": "Grand Street and Bushwick Avenue",
+      "finding": "Surface geography context. The map does not show below-grade landing or gate geometry."
+    },
+    "entrance-directions": {
+      "url": "https://www.dougandadrienne.info/subway/station.php?stopId=L12",
+      "locator": "Enter/exit at",
+      "finding": "Stairs at the four corners and direction-specific entry/exit."
+    },
+    "fare-layout": {
+      "url": "https://en.wikipedia.org/wiki/Grand_Street_station_(BMT_Canarsie_Line)#Exits",
+      "locator": "Exits",
+      "finding": "Secondary account of east-side stairs to Manhattan, west-side stairs to Canarsie, and separate platform-level fare control. Corroborated by direction-specific entrances and MTA equipment alternate routes. Actual gate positions and shared landings are unresolved."
+    },
+    "gtfs-ids": {
+      "url": "https://www.mta.info/document/134521#page=9",
+      "locator": "NYCT StopTimeUpdate stop_id convention; L12 from the local station CSV",
+      "finding": "MTA appends N or S to the parent station ID for directional stops."
+    },
+    "tracks": {
+      "path": "Subways_Track_LRS.gdb",
+      "locator": "Active DOS_Track_Network clipped to envelope 53"
+    },
+    "equipment": {
+      "path": "export.csv",
+      "locator": "MRN 123, EL785 and EL786, including Alternative Route"
+    },
+    "portals": {
+      "path": "MTA_Subway_Entrances_and_Exits__2024_20261208.csv",
+      "locator": "GTFS stop L12"
+    }
+  },
+  "trackAssignmentStatus": "geometry_inference_corroborated_by_directional_elevators",
+  "baseline": {
+    "modelStatus": "completed",
+    "modelProposals": 2,
+    "routableEntrances": 0,
+    "boardingFaces": 0
+  },
+  "checks": {
+    "entry": 6,
+    "exit": 6,
+    "no-in-station-reversal": 2,
+    "opposite-platform": 6,
+    "step-free": 6,
+    "street-reversal-exit-and-enter": 2
+  }
+}

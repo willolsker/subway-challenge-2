@@ -1,0 +1,92 @@
+{
+  "id": "metropolitan-lorimer",
+  "sources": {
+    "layout": "https://en.wikipedia.org/wiki/Metropolitan_Avenue/Lorimer_Street_station",
+    "mta": "https://www.mta.info/document/142331#page=1"
+  },
+  "lines": {
+    "a": {
+      "source": "layout",
+      "locator": "Station layout",
+      "text": "The G-to-L transfer passage is L-shaped and doubles as the G mezzanine. On the L end, one branch ramps to the Canarsie-bound platform and the other goes under the tracks to the Eighth Avenue-bound platform."
+    },
+    "b": {
+      "source": "mta",
+      "locator": "June 13, 2024 press release",
+      "text": "MTA identifies Metropolitan Avenue and Lorimer Street as one G/L station complex and completed new elevators and stairs in March 2024."
+    }
+  },
+  "questions": [
+    {
+      "id": "branches",
+      "record": "629",
+      "claim": "The internal G mezzanine passage connects to the Canarsie-bound L platform by a ramp and to the Eighth Avenue-bound L platform through a crossunder.",
+      "nodes": [
+        [
+          "G29.mezz",
+          "paid_mezzanine",
+          "G29",
+          null,
+          null
+        ],
+        [
+          "L10.E",
+          "platform",
+          "L10",
+          null,
+          null
+        ],
+        [
+          "L10.W",
+          "platform",
+          "L10",
+          null,
+          null
+        ],
+        [
+          "L10.under",
+          "paid_passage",
+          "L10",
+          null,
+          null
+        ]
+      ],
+      "edges": [
+        [
+          "G29.mezz",
+          "L10.E",
+          "ramp",
+          "both",
+          "none",
+          null
+        ],
+        [
+          "G29.mezz",
+          "L10.under",
+          "walk",
+          "both",
+          "none",
+          null
+        ],
+        [
+          "L10.under",
+          "L10.W",
+          "walk_unspecified",
+          "both",
+          "none",
+          null
+        ]
+      ],
+      "unknown": [
+        [
+          "L10.under",
+          "platform_approach",
+          "needs_plan"
+        ]
+      ],
+      "requiredLines": [
+        "a"
+      ]
+    }
+  ]
+}

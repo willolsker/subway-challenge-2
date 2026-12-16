@@ -1,0 +1,252 @@
+{
+  "id": "penn",
+  "sources": {
+    "esd": "https://esd.ny.gov/sites/default/files/ESC-14-Transportation.pdf",
+    "state": "https://www.governor.ny.gov/news/governor-hochul-reveals-wider-brighter-lirr-concourse-penn-station"
+  },
+  "lines": {
+    "a": {
+      "source": "esd",
+      "locator": "pp. 14-79\u201380, Eighth Avenue existing conditions",
+      "text": "The southbound and northbound local tracks have separate side platforms. One island serves both express tracks; stairs link the platforms to the lower subway mezzanine."
+    },
+    "b": {
+      "source": "esd",
+      "locator": "p. 14-79, Eighth Avenue existing conditions",
+      "text": "Fare array N067, on the lower Eighth Avenue mezzanine, connects directly to the underground Penn Station concourse."
+    },
+    "c": {
+      "source": "esd",
+      "locator": "pp. 14-78\u201379, Seventh Avenue existing conditions",
+      "text": "Separate local platforms serve the two directions. One island serves both express tracks. Platform stairs connect the platforms to the lower subway mezzanine."
+    },
+    "d": {
+      "source": "esd",
+      "locator": "p. 14-79, Seventh Avenue existing conditions",
+      "text": "Fare array R138, on the lower Seventh Avenue mezzanine at W 33rd, connects directly to the underground Penn Station concourse."
+    },
+    "e": {
+      "source": "state",
+      "locator": "Sept. 6, 2022, LIRR concourse unveiling",
+      "text": "The public LIRR concourse along 33rd Street runs between Seventh Avenue near the 1/2/3 and Eighth Avenue near the A/C/E."
+    }
+  },
+  "questions": [
+    {
+      "id": "A28p",
+      "record": "164",
+      "claim": "Eighth Avenue has distinct local side platforms, one shared express island, and stair access to the lower subway mezzanine.",
+      "nodes": [
+        [
+          "A28.SL",
+          "platform",
+          "A28",
+          null,
+          null
+        ],
+        [
+          "A28.X",
+          "platform",
+          "A28",
+          null,
+          null
+        ],
+        [
+          "A28.NL",
+          "platform",
+          "A28",
+          null,
+          null
+        ],
+        [
+          "A28.mezz",
+          "paid_mezzanine",
+          "A28",
+          null,
+          null
+        ]
+      ],
+      "resolves": [],
+      "edges": [
+        [
+          "A28.SL",
+          "A28.mezz",
+          "stairs",
+          "both",
+          "none",
+          null
+        ],
+        [
+          "A28.X",
+          "A28.mezz",
+          "stairs",
+          "both",
+          "none",
+          null
+        ],
+        [
+          "A28.NL",
+          "A28.mezz",
+          "stairs",
+          "both",
+          "none",
+          null
+        ]
+      ],
+      "requiredLines": [
+        "a"
+      ]
+    },
+    {
+      "id": "128p",
+      "record": "318",
+      "claim": "Seventh Avenue has distinct local side platforms, one shared express island, and stair access to the lower subway mezzanine.",
+      "nodes": [
+        [
+          "128.SL",
+          "platform",
+          "128",
+          null,
+          null
+        ],
+        [
+          "128.X",
+          "platform",
+          "128",
+          null,
+          null
+        ],
+        [
+          "128.NL",
+          "platform",
+          "128",
+          null,
+          null
+        ],
+        [
+          "128.mezz",
+          "paid_mezzanine",
+          "128",
+          null,
+          null
+        ]
+      ],
+      "resolves": [],
+      "edges": [
+        [
+          "128.SL",
+          "128.mezz",
+          "stairs",
+          "both",
+          "none",
+          null
+        ],
+        [
+          "128.X",
+          "128.mezz",
+          "stairs",
+          "both",
+          "none",
+          null
+        ],
+        [
+          "128.NL",
+          "128.mezz",
+          "stairs",
+          "both",
+          "none",
+          null
+        ]
+      ],
+      "requiredLines": [
+        "c"
+      ]
+    },
+    {
+      "id": "w33",
+      "record": "A28~128",
+      "connector": true,
+      "claim": "The public W 33rd LIRR corridor links the N067 fare array at Eighth Avenue and the R138 fare array at Seventh Avenue, exiting one subway fare zone before entering the other.",
+      "nodes": [
+        [
+          "W33.west",
+          "public_concourse",
+          null,
+          null,
+          null
+        ],
+        [
+          "W33.east",
+          "public_concourse",
+          null,
+          null,
+          null
+        ],
+        [
+          "A28.N067",
+          "paid_gate_landing",
+          "A28",
+          null,
+          null
+        ],
+        [
+          "128.R138",
+          "paid_gate_landing",
+          "128",
+          null,
+          null
+        ]
+      ],
+      "edges": [
+        [
+          "W33.west",
+          "A28.N067",
+          "gate",
+          "both",
+          "enter_at_end",
+          null
+        ],
+        [
+          "W33.west",
+          "W33.east",
+          "walk",
+          "both",
+          "none",
+          null
+        ],
+        [
+          "W33.east",
+          "128.R138",
+          "gate",
+          "both",
+          "enter_at_end",
+          null
+        ]
+      ],
+      "unknown": [
+        [
+          "W33.west~W33.east",
+          "distance_m",
+          "unmeasured"
+        ]
+      ],
+      "requiredLines": [
+        "b",
+        "d",
+        "e"
+      ]
+    },
+    {
+      "id": "paid",
+      "record": "A28~128",
+      "connector": true,
+      "claim": "N067 and R138 are connected by a passage wholly within the paid subway area."
+    },
+    {
+      "id": "meters",
+      "record": "A28~128",
+      "connector": true,
+      "claim": "The published W 33rd concourse gate-to-gate walking distance is 274 meters."
+    }
+  ]
+}

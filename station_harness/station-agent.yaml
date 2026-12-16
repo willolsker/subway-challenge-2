@@ -1,0 +1,6 @@
+version: 1
+agent:
+  name: station-local-evidence
+  system_prompt_path: ./station-system.md
+  tools: []
+  subagents: {}

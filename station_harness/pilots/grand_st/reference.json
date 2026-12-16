@@ -1,0 +1,48 @@
+{
+  "id": "123",
+  "stop": "L12",
+  "portals": {
+    "L12.p7fc91b37eb39": ["NE", "N", null],
+    "L12.p073db99e1913": ["NW", "S", null],
+    "L12.p0ed2aac07ed4": ["SW", "S", null],
+    "L12.pc883743b7ef9": ["SE", "N", null],
+    "L12.pe015144382f8": ["NE", "N", "EL785"],
+    "L12.peefcdc30d622": ["NW", "S", "EL786"]
+  },
+  "directions": {
+    "N": {"gtfsStopId": "L12N", "toward": "8 Av"},
+    "S": {"gtfsStopId": "L12S", "toward": "Canarsie–Rockaway Pkwy"}
+  },
+  "sources": {
+    "layout": {
+      "url": "https://www.mta.info/document/87261#page=3",
+      "locator": "Contract W32808, Table 1, MR 123",
+      "finding": "Two underground side platforms."
+    },
+    "mta-access": {
+      "url": "https://www.mta.info/accessibility/stations",
+      "locator": "Brooklyn, Grand St",
+      "finding": "NE elevator serves Manhattan; NW elevator serves Canarsie."
+    },
+    "mta-neighborhood-map": {
+      "url": "https://www.mta.info/document/4306#page=1",
+      "locator": "Grand Street and Bushwick Avenue",
+      "finding": "Surface geography context. The map does not show below-grade landing or gate geometry."
+    },
+    "entrance-directions": {
+      "url": "https://www.dougandadrienne.info/subway/station.php?stopId=L12",
+      "locator": "Enter/exit at",
+      "finding": "Stairs at the four corners and direction-specific entry/exit."
+    },
+    "fare-layout": {
+      "url": "https://en.wikipedia.org/wiki/Grand_Street_station_(BMT_Canarsie_Line)#Exits",
+      "locator": "Exits",
+      "finding": "Secondary account of east-side stairs to Manhattan, west-side stairs to Canarsie, and separate platform-level fare control. Corroborated by direction-specific entrances and MTA equipment alternate routes. Actual gate positions and shared landings are unresolved."
+    },
+    "gtfs-ids": {
+      "url": "https://www.mta.info/document/134521#page=9",
+      "locator": "NYCT StopTimeUpdate stop_id convention; L12 from the local station CSV",
+      "finding": "MTA appends N or S to the parent station ID for directional stops."
+    }
+  }
+}

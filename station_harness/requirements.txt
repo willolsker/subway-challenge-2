@@ -1,0 +1,4 @@
+pyogrio
+geopandas
+shapely>=2
+pyproj

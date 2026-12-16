@@ -1,0 +1,6 @@
+version: 1
+agent:
+  name: station-evidence
+  system_prompt_path: ./kimi-system.md
+  tools: []
+  subagents: {}

@@ -1,0 +1,11 @@
+/data/raw/
+/outputs/
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.idea/
+.vscode/
+*.zip
