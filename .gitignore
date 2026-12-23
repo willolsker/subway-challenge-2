@@ -1,5 +1,42 @@
-/data/raw/
-/outputs/
+# Archives are normally generated bundles, except for the pinned GTFS feed.
+*.zip
+
+# Version the exact inputs required to reproduce the historical experiments.
+# Unpinned downloads and the unused amenities export remain local.
+/data/raw/*
+!/data/raw/MTA_Subway_Stations.csv
+!/data/raw/MTA_Subway_Entrances_and_Exits__2024_20261208.csv
+!/data/raw/MTA_Subway_and_Rail_Station_Envelopes_20261208.csv
+!/data/raw/export.csv
+!/data/raw/Subways_Track_LRS.gdb/
+/data/raw/Subways_Track_LRS.gdb/*.lock
+!/data/raw/gtfs/
+/data/raw/gtfs/*
+!/data/raw/gtfs/gtfs_subway-2025.zip
+
+# Generated output stays local. Preserve nondeterministic model results,
+# their archives and their independent worker configurations.
+/outputs/*
+!/outputs/stations/
+/outputs/stations/*
+!/outputs/stations/station-results/
+!/outputs/stations/station-results-archive/
+!/outputs/stations/cache/
+!/outputs/stations/equipment-cache-config.json
+
+# Preserve topology hypotheses for the canonical citywide reconstruction.
+# Packet queues, derived status indexes and compiled graphs are regenerable.
+!/outputs/coverage/
+/outputs/coverage/*
+!/outputs/coverage/reconstruction-citywide/
+/outputs/coverage/reconstruction-citywide/*
+!/outputs/coverage/reconstruction-citywide/topology-resolution/
+/outputs/coverage/reconstruction-citywide/topology-resolution/*
+!/outputs/coverage/reconstruction-citywide/topology-resolution/cache/
+!/outputs/coverage/reconstruction-citywide/topology-resolution/archive/
+!/outputs/coverage/reconstruction-citywide/topology-resolution/config.json
+
+# Local tooling and transient files.
 .DS_Store
 __pycache__/
 *.py[cod]
@@ -8,4 +45,3 @@ __pycache__/
 .mypy_cache/
 .idea/
 .vscode/
-*.zip

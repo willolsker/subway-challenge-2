@@ -7,8 +7,8 @@ A proof-of-concept NYC Subway Challenge planner. The station harness compiles ph
 - `station_harness/`: station and service compiler, reviewed evidence, routing, and tests.
 - `subway_solver/`: timetable graph, search, replay, experiments, inspector, and tests.
 - `data/manifest.json`: fingerprints for the existing input snapshots.
-- `data/raw/`: ignored local input data, including the historical GTFS archive.
-- `outputs/`: ignored generated graphs, runs, inspectors, and legacy model cache.
+- `data/raw/`: versioned historical input snapshots, including the GTFS archive; unused amenities and unpinned downloads stay local.
+- `outputs/`: ignored generated graphs, runs and inspectors, with exceptions for model inference caches, archives and configurations.
 - `examples/results/`: selected L and citywide results from the historical proof of concept.
 - `docs/`: coverage report and implementation handoff.
 
@@ -24,7 +24,7 @@ python -m pip install -r station_harness/requirements.txt
 
 ### Restore input data
 
-`data/raw/` is deliberately excluded from Git. To reproduce the published results, restore the **exact snapshots** listed in `data/manifest.json` from your own backup into the following locations. The current workspace already contains them; the historical GTFS ZIP was copied from `~/Downloads/gtfs_subway.zip`.
+The required snapshots in `data/raw/` are eligible for Git tracking. To reproduce the published results, use the **exact snapshots** listed in `data/manifest.json`, restoring any missing files from your backup into the following locations. The original historical GTFS ZIP was copied from `~/Downloads/gtfs_subway.zip`.
 
 ```text
 data/raw/
@@ -37,7 +37,7 @@ data/raw/
 └── gtfs/gtfs_subway-2025.zip
 ```
 
-The exact historical snapshots are not known to be publicly archived at stable URLs. The hashes document their identity but cannot restore them. Keep a backup of `data/raw/` before sharing or deleting this workspace. The amenities file is recorded for completeness but is not one of the harness's five required local inputs.
+The exact historical snapshots are not known to be publicly archived at stable URLs. The hashes document their identity but cannot restore them. Keep a backup of `data/raw/` before sharing or deleting this workspace, and confirm redistribution permissions before publishing source data. The amenities file is recorded for completeness but is ignored because it is not one of the harness's five required local inputs.
 
 For a **new, unpinned dataset**, download the latest CSVs manually with the following commands. These are live sources and may differ from the pinned files, changing graph output or invalidating the original experiment. Run in a separate directory, review them, and replace the snapshots only when intentionally updating the baseline:
 
@@ -84,4 +84,4 @@ python3 -B -m unittest discover -s subway_solver -v
 python3 -B -m unittest discover -s station_harness -p test_coverage.py -v
 ```
 
-The harness accepts `--data` for a different input directory and `--out` for outputs. See the [station harness README](station_harness/README.md) and [solver README](subway_solver/README.md) for citywide and replay commands. Some coverage tests require the local MTA inputs. The current equipment-worker cache and content-addressed archive are preserved in the ignored `outputs/stations/` directory. They may not be exactly reproducible and should be backed up separately. The citywide `station-inventory.jsonl` distinguishes deterministic geometry, legacy equipment inference, and topology resolution. Model calls require explicit `--run`; see the station harness README for the independent resolver.
+The harness accepts `--data` for a different input directory and `--out` for outputs. See the [station harness README](station_harness/README.md) and [solver README](subway_solver/README.md) for citywide and replay commands. Some coverage tests require the local MTA inputs. Git ignore exceptions preserve the equipment-worker cache, current results, content-addressed archive and configuration under `outputs/stations/`, as well as topology resolver caches, archives and configuration under `outputs/coverage/reconstruction-citywide/topology-resolution/`. These nondeterministic results are not verified topology. Generated reconstruction files remain ignored; selected milestone versions can be saved under `examples/reconstruction/`. The citywide `station-inventory.jsonl` distinguishes deterministic geometry, legacy equipment inference, and topology resolution. Model calls require explicit `--run`; see the station harness README for the independent resolver.
