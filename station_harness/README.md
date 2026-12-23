@@ -9,9 +9,9 @@ The station pipeline has three independent stages:
    track and equipment evidence.
 2. **Reconstruct:** derive deterministic geometry candidates and audit reviewed
    physical topology with the coverage compiler.
-3. **Resolve:** prepare targeted geometry-based hypothesis questions, and
-   optionally ask a model to resolve them. Hypotheses require review and do not
-   automatically become graph transitions.
+3. **Resolve:** optionally run a fresh Kimi agent on each complete station
+   complex using the blind benchmark task. Predictions require review before
+   any routing graph changes.
 
 ## Current workflow
 
@@ -247,49 +247,72 @@ The legacy notes inventory retains shared-MRN assets once per complex
 without assigning them to a particular parent; the V2 equipment records
 preserve the raw MRN and all ambiguous parent candidates.
 
-## Geometry-aware topology resolver
+## Independent Kimi reconstruction
 
-The coverage compiler writes `resolution-packets.jsonl` containing scoped,
-compact questions for unresolved layouts, directional track assignments,
-entrance-direction access, fare reversals, and transfer relationships. Each
-packet retains the distinction between source records, inferred plan geometry,
-and reviewed topology. Known reviewed fare decisions and reviewed entrance paths
-are not reopened. Parent packets contain track clips sampled for the prompt,
-parallel-track spacing, portal offsets, directional service/neighbor evidence,
-and equipment landing flags and notes. Full geometry stays in
-`reconstruction.jsonl`. Transfer packets retain the uncertainty around
-portal-to-portal paths and fare relationships.
+Use a dated compilation. The default is `moonshot-ai/kimi-k3.1-pro` with
+`--thinking`. The installed Kimi CLI must have this model configured for live
+sessions. The resolver uses the same [task and schema](../station_benchmark/task.md),
+evidence exporter and graph validator as the six independent pilot agents.
+Each fresh working directory starts with only task.md, evidence.json and
+plan.svg. The agent can inspect files, run Python through the shell and
+write prediction.json. It receives the whole complex, including raw equipment
+records, and no prior predictions or review labels.
 
-The compiler refreshes topology status with **zero** model calls. To inspect
-or optionally execute the prepared work:
+**Tool access.** Live sessions use Kimi print mode, which automatically
+approves shell commands and file edits. Each agent is instructed to stay
+inside its temporary directory and work offline apart from the model request.
+Web and delegation tools are omitted. The runner supplies empty skills and MCP
+configuration. These are instruction-level limits. A shell still has the host
+account's permissions. Use an isolated environment for untrusted input.
+
+Run from the repository root after the citywide compile above.
 
 ```sh
 city=outputs/coverage/reconstruction-citywide
 cache=data/inference/topology
+# Offline inventory and cache refresh, no Kimi sessions.
 python3 -B station_harness/resolve.py "$city" --resolution-cache "$cache"
-# Explicit opt-in: a bounded run of one packet.
+# Live single-complex example for Bedford Av.
 python3 -B station_harness/resolve.py "$city" --resolution-cache "$cache" \
-  --run --packet parent:R43 --max-calls 1
+  --run --ids 120 --max-calls 1
 ```
 
-Use `--model`, `--thinking`, `--kimi` (or `KIMI_BIN`),
-`--max-prompt-bytes` (default 32000), and `--timeout` to configure the
-worker. The default model is `moonshot-ai/kimi-k2.7-code`; this requires
-a configured local Kimi CLI for live runs.
-The default run is an offline status refresh. A live run defaults to at most
-two calls; `--packet` can restrict those calls. The resolver accepts only
-supplied question IDs, up to three listed options per question, scoped
-evidence references and short reasons; an empty array abstains.
+To compare Kimi with the six frozen pilot answers and the deterministic
+spacing rule, run the following with the same city and cache variables.
+This can start up to six live sessions. Valid cached responses are reused.
 
-Cache keys include the packet, model, thinking and agent/system configuration,
-so changed inputs cannot retain obsolete status. With the persistent cache
-selected, compatible hypotheses and their archives remain under
-`data/inference/topology/cache/` and `data/inference/topology/archive/`,
-independent of the compiled graph. Failed attempts are local, retryable
-receipts. Generated `topology-resolution/resolution-status.jsonl` is always
-written to the compilation's output directory unless `--out` is given;
-the default output updates the unified station inventory and coverage report.
+```sh
+python3 -B station_harness/resolve.py "$city" --resolution-cache "$cache" \
+  --run --ids 120 123 124 129 621 629 --workers 3 --max-calls 6
+work=$(mktemp -d)
+python3 -B station_benchmark/run.py export "$city" --out "$work/blind" \
+  --ids 120 123 124 129 621 629
+python3 -B station_benchmark/run.py compare "$work/blind" "$city" \
+  --arm pilot data/inference/benchmark/pilot \
+  --arm kimi "$city/topology-resolution/predictions" --out "$work/comparison"
+```
 
-Model output is **hypotheses requiring review**, not verified facts, distances,
-times, paid paths or station edges. No hypothesis is automatically published
-into the routing graph.
+- `--run` is required for inference. `--max-calls` limits new complex sessions
+  (default 2), each of which can involve multiple provider calls. The defaults
+  are 3 concurrent workers, 32 steps per session and 900 seconds per session.
+  Override with `--workers`, `--max-steps` and `--timeout`. There is no inline
+  packet-size cutoff. Use `--kimi` or `KIMI_BIN` for the CLI path and `--data`
+  for relocated raw snapshots.
+- `--ids` selects complex IDs. The original `resolution-packets.jsonl` remains
+  a diagnostic question list. The compatibility flag `--packet parent:R43`
+  selects its complex. For transfers spanning complexes each member gets its
+  own session. Question packets are never sent to the agent.
+- `--model`, `--thinking` or `--no-thinking`, and the step budget persist in
+  the selected cache. Version 1 packet defaults are replaced on upgrade.
+  Old packet answers cannot satisfy graph jobs. Cache keys include all three
+  files, model settings, system prompt, agent specification and worker prompt.
+- The default output is `$city/topology-resolution`. The CLI and compiler both
+  revalidate cached proposals and materialize `predictions/<complex>/prediction.json`
+  for scoring. This directory is generated. Store hand edits elsewhere.
+  Status, evidence size, elapsed time, tool and assistant message counts for
+  completed jobs are in `resolution-status.jsonl`. The default output also
+  refreshes station inventory and coverage. Use `--out` for a separate run.
+- Invalid graphs and timeouts remain retryable failures. A valid empty graph
+  is an abstention. All accepted proposals are isolated from published routes.
+  An undated compilation can still produce diagnostic questions, but cannot
+  run the blind reconstruction worker.

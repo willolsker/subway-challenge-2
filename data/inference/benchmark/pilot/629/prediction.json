@@ -1,0 +1,769 @@
+{
+  "v": 1,
+  "complex": "629",
+  "bundle": "6f72a07d18cd2674f86ee7869b5f78a439baf0c472c62c56963df35df17d671e",
+  "layouts": [
+    {
+      "parent": "G29",
+      "kind": "side",
+      "status": "inferred",
+      "evidence": [
+        "G29",
+        "IND-E-1",
+        "IND-E-2",
+        "EL780",
+        "EL781"
+      ]
+    },
+    {
+      "parent": "L10",
+      "kind": "side",
+      "status": "inferred",
+      "evidence": [
+        "L10",
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "EL777",
+        "EL778"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "G29.p7030c8323dd6",
+      "kind": "portal",
+      "xy": [
+        -26.86,
+        127.55
+      ],
+      "status": "documented",
+      "evidence": [
+        "G29.p7030c8323dd6"
+      ]
+    },
+    {
+      "id": "G29.p9eb42da2757c",
+      "kind": "portal",
+      "xy": [
+        -2.28,
+        108.66
+      ],
+      "status": "documented",
+      "evidence": [
+        "G29.p9eb42da2757c"
+      ]
+    },
+    {
+      "id": "G29.p750e2735ced2",
+      "kind": "portal",
+      "xy": [
+        -30.06,
+        106.1
+      ],
+      "status": "documented",
+      "evidence": [
+        "G29.p750e2735ced2"
+      ]
+    },
+    {
+      "id": "G29.p1f7e2d781589",
+      "kind": "portal",
+      "xy": [
+        12.13,
+        153.43
+      ],
+      "status": "documented",
+      "evidence": [
+        "G29.p1f7e2d781589"
+      ]
+    },
+    {
+      "id": "G29.p61e853ae8e90",
+      "kind": "portal",
+      "xy": [
+        -3.43,
+        -115.25
+      ],
+      "status": "documented",
+      "evidence": [
+        "G29.p61e853ae8e90"
+      ]
+    },
+    {
+      "id": "G29.p72b5d26d2883",
+      "kind": "portal",
+      "xy": [
+        31.79,
+        -110.7
+      ],
+      "status": "documented",
+      "evidence": [
+        "G29.p72b5d26d2883"
+      ]
+    },
+    {
+      "id": "G29.p27cb0393d70c",
+      "kind": "portal",
+      "xy": [
+        -7.28,
+        123.79
+      ],
+      "status": "documented",
+      "evidence": [
+        "G29.p27cb0393d70c"
+      ]
+    },
+    {
+      "id": "L10.pfd52715d0c51",
+      "kind": "portal",
+      "xy": [
+        177.78,
+        157.57
+      ],
+      "status": "documented",
+      "evidence": [
+        "L10.pfd52715d0c51"
+      ]
+    },
+    {
+      "id": "L10.pc15c92616bf1",
+      "kind": "portal",
+      "xy": [
+        182.11,
+        124.04
+      ],
+      "status": "documented",
+      "evidence": [
+        "L10.pc15c92616bf1"
+      ]
+    },
+    {
+      "id": "L10.pf872d2e85b77",
+      "kind": "portal",
+      "xy": [
+        165.6,
+        162.04
+      ],
+      "status": "documented",
+      "evidence": [
+        "L10.pf872d2e85b77"
+      ]
+    },
+    {
+      "id": "L10.p8097215af268",
+      "kind": "portal",
+      "xy": [
+        165.56,
+        130.72
+      ],
+      "status": "documented",
+      "evidence": [
+        "L10.p8097215af268"
+      ]
+    },
+    {
+      "id": "G-north-outside",
+      "kind": "public",
+      "status": "inferred",
+      "evidence": [
+        "G29",
+        "EL779",
+        "EL780",
+        "EL781"
+      ]
+    },
+    {
+      "id": "G-north",
+      "kind": "mezzanine",
+      "status": "inferred",
+      "evidence": [
+        "G29",
+        "EL779",
+        "EL780",
+        "EL781"
+      ]
+    },
+    {
+      "id": "G-N",
+      "kind": "platform",
+      "status": "documented",
+      "evidence": [
+        "G29",
+        "EL780"
+      ]
+    },
+    {
+      "id": "G-S",
+      "kind": "platform",
+      "status": "documented",
+      "evidence": [
+        "G29",
+        "EL781"
+      ]
+    },
+    {
+      "id": "L-east-outside",
+      "kind": "public",
+      "status": "inferred",
+      "evidence": [
+        "L10",
+        "EL776",
+        "EL777",
+        "EL778"
+      ]
+    },
+    {
+      "id": "L-east",
+      "kind": "mezzanine",
+      "status": "inferred",
+      "evidence": [
+        "L10",
+        "EL776",
+        "EL777",
+        "EL778"
+      ]
+    },
+    {
+      "id": "L-N",
+      "kind": "platform",
+      "status": "documented",
+      "evidence": [
+        "L10",
+        "EL777"
+      ]
+    },
+    {
+      "id": "L-S",
+      "kind": "platform",
+      "status": "documented",
+      "evidence": [
+        "L10",
+        "EL778"
+      ]
+    },
+    {
+      "id": "G-south-outside",
+      "kind": "public",
+      "status": "inferred",
+      "evidence": [
+        "G29.p61e853ae8e90",
+        "G29.p72b5d26d2883",
+        "G29",
+        "envelope#64"
+      ]
+    },
+    {
+      "id": "G-south",
+      "kind": "mezzanine",
+      "status": "inferred",
+      "evidence": [
+        "G29.p61e853ae8e90",
+        "G29.p72b5d26d2883",
+        "G29",
+        "envelope#64"
+      ]
+    },
+    {
+      "id": "west-transfer",
+      "kind": "passage",
+      "status": "inferred",
+      "evidence": [
+        "G29",
+        "L10",
+        "gtfs",
+        "envelope#64",
+        "envelope#226",
+        "G29.p1f7e2d781589",
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "EL779"
+      ]
+    },
+    {
+      "id": "west-outside",
+      "kind": "public",
+      "status": "inferred",
+      "evidence": [
+        "G29.p1f7e2d781589",
+        "G29",
+        "envelope#226"
+      ]
+    },
+    {
+      "id": "west-inside",
+      "kind": "landing",
+      "status": "inferred",
+      "evidence": [
+        "G29.p1f7e2d781589",
+        "G29",
+        "envelope#226",
+        "BMT-Q-2"
+      ]
+    }
+  ],
+  "faces": [
+    {
+      "direction": "G29N",
+      "platform": "G-N",
+      "track": "IND-E-2",
+      "route": "G",
+      "status": "inferred",
+      "evidence": [
+        "gtfs",
+        "G29",
+        "IND-E-2",
+        "EL780"
+      ]
+    },
+    {
+      "direction": "G29S",
+      "platform": "G-S",
+      "track": "IND-E-1",
+      "route": "G",
+      "status": "inferred",
+      "evidence": [
+        "gtfs",
+        "G29",
+        "IND-E-1",
+        "EL781"
+      ]
+    },
+    {
+      "direction": "L10N",
+      "platform": "L-N",
+      "track": "BMT-Q-2",
+      "route": "L",
+      "status": "inferred",
+      "evidence": [
+        "gtfs",
+        "L10",
+        "BMT-Q-2",
+        "EL777"
+      ]
+    },
+    {
+      "direction": "L10S",
+      "platform": "L-S",
+      "track": "BMT-Q-1",
+      "route": "L",
+      "status": "inferred",
+      "evidence": [
+        "gtfs",
+        "L10",
+        "BMT-Q-1",
+        "EL778"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "G-north-outside",
+      "to": "G-north",
+      "mode": "gate",
+      "fare": "enter",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "G29",
+        "EL779",
+        "EL780",
+        "EL781"
+      ]
+    },
+    {
+      "from": "G-north",
+      "to": "G-N",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "G29",
+        "EL779",
+        "EL780"
+      ]
+    },
+    {
+      "from": "G-north",
+      "to": "G-N",
+      "mode": "elevator",
+      "fare": "paid",
+      "travel": "both",
+      "asset": "EL780",
+      "riseM": 3.11785,
+      "status": "inferred",
+      "evidence": [
+        "EL780",
+        "EL779"
+      ]
+    },
+    {
+      "from": "G-north",
+      "to": "G-S",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "G29",
+        "EL779",
+        "EL781"
+      ]
+    },
+    {
+      "from": "G-north",
+      "to": "G-S",
+      "mode": "elevator",
+      "fare": "paid",
+      "travel": "both",
+      "asset": "EL781",
+      "riseM": 3.11785,
+      "status": "inferred",
+      "evidence": [
+        "EL781",
+        "EL779"
+      ]
+    },
+    {
+      "from": "L-east-outside",
+      "to": "L-east",
+      "mode": "gate",
+      "fare": "enter",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L10",
+        "EL776",
+        "EL777",
+        "EL778"
+      ]
+    },
+    {
+      "from": "L-east",
+      "to": "L-N",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L10",
+        "EL776",
+        "EL777"
+      ]
+    },
+    {
+      "from": "L-east",
+      "to": "L-N",
+      "mode": "elevator",
+      "fare": "paid",
+      "travel": "both",
+      "asset": "EL777",
+      "riseM": 3.3782,
+      "status": "inferred",
+      "evidence": [
+        "EL777",
+        "EL776"
+      ]
+    },
+    {
+      "from": "L-east",
+      "to": "L-S",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L10",
+        "EL776",
+        "EL778"
+      ]
+    },
+    {
+      "from": "L-east",
+      "to": "L-S",
+      "mode": "elevator",
+      "fare": "paid",
+      "travel": "both",
+      "asset": "EL778",
+      "riseM": 3.349625,
+      "status": "inferred",
+      "evidence": [
+        "EL778",
+        "EL776"
+      ]
+    },
+    {
+      "from": "G-south-outside",
+      "to": "G-south",
+      "mode": "gate",
+      "fare": "enter",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "G29.p61e853ae8e90",
+        "G29.p72b5d26d2883",
+        "G29",
+        "envelope#64"
+      ]
+    },
+    {
+      "from": "G-south",
+      "to": "G-N",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "G29.p61e853ae8e90",
+        "G29.p72b5d26d2883",
+        "G29",
+        "envelope#64"
+      ]
+    },
+    {
+      "from": "G-south",
+      "to": "G-S",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "G29.p61e853ae8e90",
+        "G29.p72b5d26d2883",
+        "G29",
+        "envelope#64"
+      ]
+    },
+    {
+      "from": "G29.p7030c8323dd6",
+      "to": "G-north-outside",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "G29.p7030c8323dd6",
+        "EL779"
+      ]
+    },
+    {
+      "from": "G29.p9eb42da2757c",
+      "to": "G-north-outside",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "G29.p9eb42da2757c",
+        "EL779"
+      ]
+    },
+    {
+      "from": "G29.p750e2735ced2",
+      "to": "G-north-outside",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "G29.p750e2735ced2",
+        "EL779"
+      ]
+    },
+    {
+      "from": "G29.p61e853ae8e90",
+      "to": "G-south-outside",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "G29.p61e853ae8e90",
+        "envelope#64"
+      ]
+    },
+    {
+      "from": "G29.p72b5d26d2883",
+      "to": "G-south-outside",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "G29.p72b5d26d2883",
+        "envelope#64"
+      ]
+    },
+    {
+      "from": "L10.pfd52715d0c51",
+      "to": "L-east-outside",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L10.pfd52715d0c51",
+        "EL776"
+      ]
+    },
+    {
+      "from": "L10.pc15c92616bf1",
+      "to": "L-east-outside",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L10.pc15c92616bf1",
+        "EL776"
+      ]
+    },
+    {
+      "from": "L10.p8097215af268",
+      "to": "L-east-outside",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L10.p8097215af268",
+        "EL776"
+      ]
+    },
+    {
+      "from": "G29.p27cb0393d70c",
+      "to": "G-north-outside",
+      "mode": "elevator",
+      "fare": "public",
+      "travel": "both",
+      "asset": "EL779",
+      "riseM": 6.2484,
+      "status": "inferred",
+      "evidence": [
+        "G29.p27cb0393d70c",
+        "EL779"
+      ]
+    },
+    {
+      "from": "L10.pf872d2e85b77",
+      "to": "L-east-outside",
+      "mode": "elevator",
+      "fare": "public",
+      "travel": "both",
+      "asset": "EL776",
+      "riseM": 4.788694,
+      "status": "inferred",
+      "evidence": [
+        "L10.pf872d2e85b77",
+        "EL776"
+      ]
+    },
+    {
+      "from": "G-north",
+      "to": "west-transfer",
+      "mode": "passage",
+      "fare": "paid",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "G29",
+        "L10",
+        "gtfs",
+        "envelope#64",
+        "envelope#226",
+        "G29.p1f7e2d781589",
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "EL779"
+      ]
+    },
+    {
+      "from": "west-transfer",
+      "to": "L-N",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "G29",
+        "L10",
+        "gtfs",
+        "envelope#64",
+        "envelope#226",
+        "G29.p1f7e2d781589",
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "EL779"
+      ]
+    },
+    {
+      "from": "west-transfer",
+      "to": "L-S",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "G29",
+        "L10",
+        "gtfs",
+        "envelope#64",
+        "envelope#226",
+        "G29.p1f7e2d781589",
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "EL779"
+      ]
+    },
+    {
+      "from": "G29.p1f7e2d781589",
+      "to": "west-outside",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "G29.p1f7e2d781589",
+        "G29",
+        "envelope#226"
+      ]
+    },
+    {
+      "from": "west-outside",
+      "to": "west-inside",
+      "mode": "gate",
+      "fare": "enter",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "G29.p1f7e2d781589",
+        "G29",
+        "envelope#226"
+      ]
+    },
+    {
+      "from": "west-inside",
+      "to": "L-N",
+      "mode": "walk",
+      "fare": "paid",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "G29.p1f7e2d781589",
+        "BMT-Q-2",
+        "EL777",
+        "envelope#226"
+      ]
+    }
+  ],
+  "separate": [],
+  "notes": [
+    "Both pairs of running tracks are about 4 m apart through most of their respective stations. That leaves little space between them for an island. Two nonredundant platform lifts with distinct destinations, similar rises and advice to change direction elsewhere during outages support two side platforms per parent. The crossing in plan is not a track connection.",
+    "Direction assignments assume right-hand running. The eastern IND-E track serves Queens, the western one Church Av. The northern BMT-Q track serves Manhattan, the southern one both outbound destinations. Neighbor hints identify the track pairs but do not confirm the running convention.",
+    "Nearby opposite-direction elevators in outage instructions support common mezzanines. I place the platform elevators beyond fare control, allowing paid reversals at both stations. Each stairs link represents a likely conventional route, not a count or exact placement. The six elevator endpoint functions and rises come from the equipment rows, with inches converted to metres. The graph infers the gate sides and matches each street elevator to the sole elevator portal of its parent. Equipment point coordinates repeat across the complex and cannot locate the shafts.",
+    "The G north cluster and L east cluster surround their respective street elevators. The two far southern G stairs straddle the G alignment and suggest another control with access to both platforms. Its internal layout and any continuous mezzanine between controls are unknown.",
+    "The G-listed stair at (12.13,153.43) is just north of the west end of the L tracks, across those tracks from the G street elevator. I hypothesize it reaches a local control by the Manhattan platform and connects to G via the transfer. It could instead lead directly to a G concourse. Control boundaries and exact stair destinations are not recorded.",
+    "The overlapping station ends, G-associated entrance on the L side, common complex and reciprocal transfer rules together suggest a paid connection at the north end of G and west end of L, serving all four direction pairs. I model a passage and stairs to both L sides. The number of level changes, which line lies above the other and whether one branch is level are unresolved. A step-free interline route is not established by the separate elevator chains. Outage detours do not exclude additional paths.",
+    "The uniform 180-second rule is a scheduling constraint. I do not use it as measured walking time or independent proof of shared fare control. No separation is asserted. Portal coordinates are inventory locations. Unknown interior distances, levels, sidewalk connections and travel times are omitted."
+  ]
+}

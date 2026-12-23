@@ -1,0 +1,556 @@
+{
+  "v": 1,
+  "complex": "621",
+  "bundle": "314ffd83f9533703e6f4704969ce372e6ff77fc1a6f97d38c03ba5e8ed07d765",
+  "layouts": [
+    {
+      "status": "inferred",
+      "evidence": [
+        "A51",
+        "IND-A-1",
+        "IND-A-3",
+        "IND-A-4",
+        "IND-A-2"
+      ],
+      "parent": "A51",
+      "kind": "island"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "J27",
+        "BMT-J-1",
+        "BMT-J-3/4",
+        "BMT-J-2",
+        "envelope#38"
+      ],
+      "parent": "J27",
+      "kind": "island"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "L22",
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "envelope#38",
+        "BMT-J-J1A"
+      ],
+      "parent": "L22",
+      "kind": "side"
+    }
+  ],
+  "nodes": [
+    {
+      "status": "documented",
+      "evidence": [
+        "A51.p3917323b4fcf"
+      ],
+      "id": "A51.p3917323b4fcf",
+      "kind": "portal",
+      "xy": [
+        116.9,
+        2.19
+      ]
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "A51.p3917323b4fcf",
+        "ES331"
+      ],
+      "id": "house",
+      "kind": "public"
+    },
+    {
+      "status": "documented",
+      "evidence": [
+        "ES330",
+        "ES331",
+        "ES347"
+      ],
+      "id": "van",
+      "kind": "mezzanine"
+    },
+    {
+      "status": "documented",
+      "evidence": [
+        "ES330",
+        "ES331",
+        "ES347"
+      ],
+      "id": "upper",
+      "kind": "mezzanine"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "J27",
+        "BMT-J-1",
+        "BMT-J-3/4",
+        "BMT-J-2",
+        "envelope#38",
+        "ES330",
+        "ES331",
+        "ES347"
+      ],
+      "id": "JAccess",
+      "kind": "landing"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "L22",
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "envelope#38",
+        "ES330",
+        "ES331",
+        "ES347"
+      ],
+      "id": "LAccess",
+      "kind": "landing"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "A51",
+        "IND-A-1",
+        "IND-A-3",
+        "IND-A-4",
+        "IND-A-2",
+        "gtfs"
+      ],
+      "id": "ACManhattan",
+      "kind": "platform"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "A51",
+        "IND-A-1",
+        "IND-A-3",
+        "IND-A-4",
+        "IND-A-2",
+        "gtfs"
+      ],
+      "id": "ACOutbound",
+      "kind": "platform"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "J27",
+        "BMT-J-1",
+        "BMT-J-3/4",
+        "BMT-J-2",
+        "envelope#38",
+        "gtfs"
+      ],
+      "id": "JZOutbound",
+      "kind": "platform"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "J27",
+        "BMT-J-1",
+        "BMT-J-3/4",
+        "BMT-J-2",
+        "envelope#38",
+        "gtfs"
+      ],
+      "id": "JZManhattan",
+      "kind": "platform"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "L22",
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "envelope#38",
+        "gtfs"
+      ],
+      "id": "LManhattan",
+      "kind": "platform"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "L22",
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "envelope#38",
+        "gtfs"
+      ],
+      "id": "LOutbound",
+      "kind": "platform"
+    }
+  ],
+  "faces": [
+    {
+      "status": "inferred",
+      "evidence": [
+        "A51",
+        "IND-A-1",
+        "IND-A-3",
+        "IND-A-4",
+        "IND-A-2",
+        "gtfs"
+      ],
+      "direction": "A51N",
+      "platform": "ACManhattan",
+      "track": "IND-A-4",
+      "route": "A"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "A51",
+        "IND-A-1",
+        "IND-A-3",
+        "IND-A-4",
+        "IND-A-2",
+        "gtfs"
+      ],
+      "direction": "A51N",
+      "platform": "ACManhattan",
+      "track": "IND-A-2",
+      "route": "C"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "A51",
+        "IND-A-1",
+        "IND-A-3",
+        "IND-A-4",
+        "IND-A-2",
+        "gtfs"
+      ],
+      "direction": "A51S",
+      "platform": "ACOutbound",
+      "track": "IND-A-3",
+      "route": "A"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "A51",
+        "IND-A-1",
+        "IND-A-3",
+        "IND-A-4",
+        "IND-A-2",
+        "gtfs"
+      ],
+      "direction": "A51S",
+      "platform": "ACOutbound",
+      "track": "IND-A-1",
+      "route": "C"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "J27",
+        "BMT-J-1",
+        "BMT-J-3/4",
+        "BMT-J-2",
+        "envelope#38",
+        "gtfs"
+      ],
+      "direction": "J27N",
+      "platform": "JZOutbound",
+      "track": "BMT-J-1",
+      "route": "J"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "J27",
+        "BMT-J-1",
+        "BMT-J-3/4",
+        "BMT-J-2",
+        "envelope#38",
+        "gtfs"
+      ],
+      "direction": "J27N",
+      "platform": "JZOutbound",
+      "track": "BMT-J-1",
+      "route": "Z"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "J27",
+        "BMT-J-1",
+        "BMT-J-3/4",
+        "BMT-J-2",
+        "envelope#38",
+        "gtfs"
+      ],
+      "direction": "J27S",
+      "platform": "JZManhattan",
+      "track": "BMT-J-2",
+      "route": "J"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "J27",
+        "BMT-J-1",
+        "BMT-J-3/4",
+        "BMT-J-2",
+        "envelope#38",
+        "gtfs"
+      ],
+      "direction": "J27S",
+      "platform": "JZManhattan",
+      "track": "BMT-J-2",
+      "route": "Z"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "L22",
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "envelope#38",
+        "gtfs"
+      ],
+      "direction": "L22N",
+      "platform": "LManhattan",
+      "track": "BMT-Q-2",
+      "route": "L"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "L22",
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "envelope#38",
+        "gtfs"
+      ],
+      "direction": "L22S",
+      "platform": "LOutbound",
+      "track": "BMT-Q-1",
+      "route": "L"
+    }
+  ],
+  "links": [
+    {
+      "status": "inferred",
+      "evidence": [
+        "A51.p3917323b4fcf",
+        "ES331"
+      ],
+      "from": "A51.p3917323b4fcf",
+      "to": "house",
+      "mode": "walk",
+      "fare": "public",
+      "travel": "both"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "A51.p3917323b4fcf",
+        "ES331",
+        "A51"
+      ],
+      "from": "house",
+      "to": "van",
+      "mode": "gate",
+      "fare": "enter",
+      "travel": "both"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "ES347",
+        "A51.p3917323b4fcf"
+      ],
+      "from": "van",
+      "to": "upper",
+      "mode": "escalator",
+      "fare": "paid",
+      "travel": "forward",
+      "asset": "ES347",
+      "riseM": 13.1064
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "ES331",
+        "A51.p3917323b4fcf"
+      ],
+      "from": "upper",
+      "to": "van",
+      "mode": "escalator",
+      "fare": "paid",
+      "travel": "forward",
+      "asset": "ES331",
+      "riseM": 13.4112
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "ES330",
+        "A51.p3917323b4fcf"
+      ],
+      "from": "van",
+      "to": "upper",
+      "mode": "escalator",
+      "fare": "paid",
+      "travel": "forward",
+      "asset": "ES330",
+      "riseM": 13.4112
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "J27",
+        "BMT-J-1",
+        "BMT-J-3/4",
+        "BMT-J-2",
+        "envelope#38",
+        "ES330",
+        "ES331",
+        "ES347"
+      ],
+      "from": "upper",
+      "to": "JAccess",
+      "mode": "passage",
+      "fare": "paid",
+      "travel": "both"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "L22",
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "envelope#38",
+        "ES330",
+        "ES331",
+        "ES347"
+      ],
+      "from": "upper",
+      "to": "LAccess",
+      "mode": "passage",
+      "fare": "paid",
+      "travel": "both"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "A51",
+        "IND-A-1",
+        "IND-A-3",
+        "IND-A-4",
+        "IND-A-2",
+        "ES331",
+        "gtfs"
+      ],
+      "from": "van",
+      "to": "ACManhattan",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "A51",
+        "IND-A-1",
+        "IND-A-3",
+        "IND-A-4",
+        "IND-A-2",
+        "ES331",
+        "gtfs"
+      ],
+      "from": "van",
+      "to": "ACOutbound",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "J27",
+        "BMT-J-1",
+        "BMT-J-3/4",
+        "BMT-J-2",
+        "envelope#38",
+        "ES331",
+        "gtfs"
+      ],
+      "from": "JAccess",
+      "to": "JZOutbound",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "J27",
+        "BMT-J-1",
+        "BMT-J-3/4",
+        "BMT-J-2",
+        "envelope#38",
+        "ES331",
+        "gtfs"
+      ],
+      "from": "JAccess",
+      "to": "JZManhattan",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "L22",
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "envelope#38",
+        "ES331",
+        "gtfs"
+      ],
+      "from": "LAccess",
+      "to": "LManhattan",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both"
+    },
+    {
+      "status": "inferred",
+      "evidence": [
+        "L22",
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "envelope#38",
+        "ES331",
+        "gtfs"
+      ],
+      "from": "LAccess",
+      "to": "LOutbound",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both"
+    }
+  ],
+  "separate": [],
+  "notes": [
+    "ES330, ES347 and ES331 name two mezzanines and explicitly connect the three services. The only listed station house permits entry and exit. I infer a common paid area beyond a single abstract gate line at the lower mezzanine. This yields paid reversals for all three parents and transfers both ways for every pairing. The records do not locate gates or rule out further controls.",
+    "The direction of each escalator follows the order in its note, two up and one down. This is an operating hypothesis. Rises convert the listed 43 and 44 feet independently. Street access appears to mean access via the lower mezzanine. EL352 and EL353 are non-revenue depot freight elevators and give no passenger path. No step-free route can be established.",
+    "The street walk, paid approach passages and stairs abstract plausible circulation. The elevated arms diverge from the upper mezzanine toward the J and Q tracks. Landings represent access zones and could be part of the mezzanine. Exact stair counts, grade changes, possible alternative paths, levels and any parallel staircase alongside the escalators are unresolved.",
+    "IND-A has two gaps of about 10 m flanking a close central pair, consistent with two islands. The A has skip-stop neighbor options consistent with inner express tracks, while C has adjacent stops consistent with outer tracks. A local running and variations in service could change the face used.",
+    "Two roughly 8 m perpendicular gaps between J-1, J-3/4 and J-2 fit two islands. Only the outer pair continues in the neighbor hints on both ends. A terminating trip could use the center track, but no boarding assignment there is established.",
+    "Q-1 and Q-2 are the only tracks shared with both L neighbors. They narrow to around 6 m center spacing at the north end, then diverge substantially to the south. I favor separate boarding platforms, modeled as functional sides. A mixed layout with a spare edge or a tapering island is possible. Nearby J and yard alignments may cross at different heights. The shared envelope is not a platform boundary.",
+    "Track assignments assume right-hand running, with Manhattan toward the west on A/C, northwest on J/Z and north on L. The track clips have no direction arrows tied to calls. Route, track and direction pairings are hypotheses.",
+    "GTFS transfer minima support service pairings only. They do not measure walking costs, prove fare continuity or establish L platform separation. No surveyed passenger path lengths or times are supplied."
+  ]
+}

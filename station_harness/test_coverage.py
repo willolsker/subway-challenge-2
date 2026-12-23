@@ -230,7 +230,9 @@ class PublishedGraphTests(unittest.TestCase):
         if grand_packet:
             self.assertFalse(any(q["kind"] in ("platform_layout", "reversal_fare", "entrance_direction_access")
                                  for q in grand_packet["questions"]))
-        self.assertEqual(len(packets), len(load_rows(destination / "topology-resolution/resolution-status.jsonl")))
+        receipts = load_rows(destination / "topology-resolution/resolution-status.jsonl")
+        self.assertEqual([r["id"] for r in inventory], [r["id"] for r in receipts])
+        self.assertTrue(all(r["status"] == "requires_dated_schedule" for r in receipts))
 
     def test_grand_st_approaches_and_reversals(self):
         nodes, edges, report = self.results["L"]

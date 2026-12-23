@@ -5,6 +5,7 @@ A proof-of-concept NYC Subway Challenge planner. The station harness compiles ph
 ## Repository layout
 
 - `station_harness/`: station and service compiler, reviewed evidence, routing, and tests.
+- [Station benchmark](station_benchmark/README.md) compares blind per-complex agent reconstructions with a track-spacing baseline. Includes six replayable proposals and a separate graph validator.
 - `subway_solver/`: timetable graph, search, replay, experiments, inspector, and tests.
 - `data/manifest.json`: fingerprints for the existing input snapshots.
 - `data/raw/`: versioned historical input snapshots, including the GTFS archive; unused amenities and unpinned downloads stay local.
@@ -84,10 +85,10 @@ feed=data/raw/gtfs/gtfs_subway-2025.zip
 city=outputs/coverage/reconstruction-citywide
 cache=data/inference/topology
 
-# Compile dated citywide geometry and prepare topology questions (zero model calls).
+# Compile dated citywide geometry and prepare station reconstruction (zero model calls).
 python3 -B station_harness/coverage_pipeline.py --citywide --date 2025-10-15 \
   --gtfs "$feed" --resolution-cache "$cache" --out "$city"
-# Inspect existing topology status, or add --run --packet <id> --max-calls 1 for a bounded model run.
+# Inspect existing topology status, or add --run --ids 120 --max-calls 1 for one Kimi K3.1-Pro Thinking session.
 python3 -B station_harness/resolve.py "$city" --resolution-cache "$cache"
 
 # L-line solver and offline regressions.
@@ -95,7 +96,10 @@ python3 -B station_harness/coverage_pipeline.py --date 2025-10-15 --gtfs "$feed"
 python3 -B subway_solver/run.py outputs/solver/L/compiled --out outputs/solver/L
 python3 -B -m unittest discover -s subway_solver -v
 python3 -B -m unittest discover -s station_harness -v
+python3 -B -m unittest discover -s station_benchmark -v
 ```
+
+Live Kimi sessions can run shell commands automatically. See the [worker scope and controls](station_harness/README.md#independent-kimi-reconstruction) before running them.
 
 Supply the same `--resolution-cache` to the compiler and resolver to share
 persistent hypotheses across fresh output directories. Omit it for independent,

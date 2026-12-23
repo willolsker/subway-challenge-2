@@ -1,0 +1,341 @@
+{
+  "v": 1,
+  "complex": "129",
+  "bundle": "c443ea11b8a171370b117b70f22dfaf718b0d6fe261a9b7201a208483416e6e1",
+  "layouts": [
+    {
+      "parent": "L19",
+      "kind": "side",
+      "status": "inferred",
+      "evidence": [
+        "L19",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "platform_S",
+      "kind": "platform",
+      "status": "inferred",
+      "evidence": [
+        "L19",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    },
+    {
+      "id": "NW_S",
+      "kind": "landing",
+      "status": "inferred",
+      "evidence": [
+        "L19.pfe791ed4d45e",
+        "L19.p6ba330501cd9",
+        "BMT-Q-1",
+        "L19"
+      ]
+    },
+    {
+      "id": "L19.pfe791ed4d45e",
+      "kind": "portal",
+      "xy": [
+        -100.2,
+        43.93
+      ],
+      "status": "documented",
+      "evidence": [
+        "L19.pfe791ed4d45e"
+      ]
+    },
+    {
+      "id": "L19.p6ba330501cd9",
+      "kind": "portal",
+      "xy": [
+        -89.94,
+        31.02
+      ],
+      "status": "documented",
+      "evidence": [
+        "L19.p6ba330501cd9"
+      ]
+    },
+    {
+      "id": "SE_S",
+      "kind": "landing",
+      "status": "inferred",
+      "evidence": [
+        "L19.p1b9cbf93c12f",
+        "BMT-Q-1",
+        "L19"
+      ]
+    },
+    {
+      "id": "L19.p1b9cbf93c12f",
+      "kind": "portal",
+      "xy": [
+        33.01,
+        -43.16
+      ],
+      "status": "documented",
+      "evidence": [
+        "L19.p1b9cbf93c12f"
+      ]
+    },
+    {
+      "id": "platform_N",
+      "kind": "platform",
+      "status": "inferred",
+      "evidence": [
+        "L19",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    },
+    {
+      "id": "NW_N",
+      "kind": "landing",
+      "status": "inferred",
+      "evidence": [
+        "L19.p99e40bc78bc9",
+        "L19.p687371a83b85",
+        "BMT-Q-2",
+        "L19"
+      ]
+    },
+    {
+      "id": "L19.p99e40bc78bc9",
+      "kind": "portal",
+      "xy": [
+        -48.87,
+        51.07
+      ],
+      "status": "documented",
+      "evidence": [
+        "L19.p99e40bc78bc9"
+      ]
+    },
+    {
+      "id": "L19.p687371a83b85",
+      "kind": "portal",
+      "xy": [
+        -28.12,
+        57.16
+      ],
+      "status": "documented",
+      "evidence": [
+        "L19.p687371a83b85"
+      ]
+    },
+    {
+      "id": "SE_N",
+      "kind": "landing",
+      "status": "inferred",
+      "evidence": [
+        "L19.p673bfe600009",
+        "BMT-Q-2",
+        "L19"
+      ]
+    },
+    {
+      "id": "L19.p673bfe600009",
+      "kind": "portal",
+      "xy": [
+        86.18,
+        -46.1
+      ],
+      "status": "documented",
+      "evidence": [
+        "L19.p673bfe600009"
+      ]
+    }
+  ],
+  "faces": [
+    {
+      "direction": "L19S",
+      "platform": "platform_S",
+      "track": "BMT-Q-1",
+      "route": "L",
+      "status": "inferred",
+      "evidence": [
+        "gtfs",
+        "L19",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    },
+    {
+      "direction": "L19N",
+      "platform": "platform_N",
+      "track": "BMT-Q-2",
+      "route": "L",
+      "status": "inferred",
+      "evidence": [
+        "gtfs",
+        "L19",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "L19.pfe791ed4d45e",
+      "to": "NW_S",
+      "mode": "stairs",
+      "travel": "both",
+      "fare": "public",
+      "status": "inferred",
+      "evidence": [
+        "L19.pfe791ed4d45e",
+        "BMT-Q-1",
+        "L19"
+      ]
+    },
+    {
+      "from": "L19.p6ba330501cd9",
+      "to": "NW_S",
+      "mode": "stairs",
+      "travel": "both",
+      "fare": "public",
+      "status": "inferred",
+      "evidence": [
+        "L19.p6ba330501cd9",
+        "BMT-Q-1",
+        "L19"
+      ]
+    },
+    {
+      "from": "NW_S",
+      "to": "platform_S",
+      "mode": "gate",
+      "travel": "both",
+      "fare": "enter",
+      "status": "inferred",
+      "evidence": [
+        "L19.pfe791ed4d45e",
+        "L19.p6ba330501cd9",
+        "BMT-Q-1",
+        "L19"
+      ]
+    },
+    {
+      "from": "L19.p1b9cbf93c12f",
+      "to": "SE_S",
+      "mode": "stairs",
+      "travel": "both",
+      "fare": "public",
+      "status": "inferred",
+      "evidence": [
+        "L19.p1b9cbf93c12f",
+        "BMT-Q-1",
+        "L19"
+      ]
+    },
+    {
+      "from": "SE_S",
+      "to": "platform_S",
+      "mode": "gate",
+      "travel": "both",
+      "fare": "enter",
+      "status": "inferred",
+      "evidence": [
+        "L19.p1b9cbf93c12f",
+        "BMT-Q-1",
+        "L19"
+      ]
+    },
+    {
+      "from": "L19.p99e40bc78bc9",
+      "to": "NW_N",
+      "mode": "stairs",
+      "travel": "both",
+      "fare": "public",
+      "status": "inferred",
+      "evidence": [
+        "L19.p99e40bc78bc9",
+        "BMT-Q-2",
+        "L19"
+      ]
+    },
+    {
+      "from": "L19.p687371a83b85",
+      "to": "NW_N",
+      "mode": "stairs",
+      "travel": "both",
+      "fare": "public",
+      "status": "inferred",
+      "evidence": [
+        "L19.p687371a83b85",
+        "BMT-Q-2",
+        "L19"
+      ]
+    },
+    {
+      "from": "NW_N",
+      "to": "platform_N",
+      "mode": "gate",
+      "travel": "both",
+      "fare": "enter",
+      "status": "inferred",
+      "evidence": [
+        "L19.p99e40bc78bc9",
+        "L19.p687371a83b85",
+        "BMT-Q-2",
+        "L19"
+      ]
+    },
+    {
+      "from": "L19.p673bfe600009",
+      "to": "SE_N",
+      "mode": "stairs",
+      "travel": "both",
+      "fare": "public",
+      "status": "inferred",
+      "evidence": [
+        "L19.p673bfe600009",
+        "BMT-Q-2",
+        "L19"
+      ]
+    },
+    {
+      "from": "SE_N",
+      "to": "platform_N",
+      "mode": "gate",
+      "travel": "both",
+      "fare": "enter",
+      "status": "inferred",
+      "evidence": [
+        "L19.p673bfe600009",
+        "BMT-Q-2",
+        "L19"
+      ]
+    }
+  ],
+  "separate": [
+    {
+      "a": "L19N",
+      "b": "L19S",
+      "status": "inferred",
+      "evidence": [
+        "L19",
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "L19.pfe791ed4d45e",
+        "L19.p6ba330501cd9",
+        "L19.p99e40bc78bc9",
+        "L19.p687371a83b85",
+        "L19.p1b9cbf93c12f",
+        "L19.p673bfe600009"
+      ]
+    }
+  ],
+  "notes": [
+    "The two tracks run parallel about 4.2 m apart through the station point. This leaves little room for an island between them. Stair portals on both sides at both ends support two side platforms. No envelope or vertical survey establishes their outlines or depths.",
+    "I assume Manhattan-bound trains move northwest and trains run on the right. That puts L19N on the northeast track BMT-Q-2 and L19S on the southwest track BMT-Q-1. The service calls establish the two L directions, but neither the bearing nor the track assignments are directly recorded. Reversing the bearing would swap the face assignments.",
+    "All six street stairs allow entry and exit. The graph groups stairs 1 and 2 on the southwest and 3 and 4 on the northeast at the northwest end. Stairs 5 and 6 serve opposite sides at the southeast end. Landings represent the inferred public approach to each fare control. The exact gate locations, intermediate corridors and any additional stair flights are unknown.",
+    "Separate fare areas are a tentative inference. Each side has independent street access at both ends, and the opposing stair groups are displaced along the tracks by roughly 36 to 44 m. I model a reversal as requiring exit and re-entry. An unseen paid crossover or shared mezzanine could permit a paid reversal and cannot be ruled out. No specific street crossing is mapped.",
+    "There is only one parent and one listed route. The 180 s parent self-transfer rule gives no physical path, fare information or measured walking time. No other transfer is identified.",
+    "The equipment inventory is empty. No elevator, escalator or step-free path is established by these records."
+  ]
+}

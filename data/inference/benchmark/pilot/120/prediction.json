@@ -1,0 +1,433 @@
+{
+  "v": 1,
+  "complex": "120",
+  "bundle": "23f3baf9b6d79f0040d9389802f9cb9abddde54860511ef5260c3d6521dbf2bd",
+  "layouts": [
+    {
+      "parent": "L08",
+      "kind": "island",
+      "status": "inferred",
+      "evidence": [
+        "L08",
+        "EL358",
+        "envelope#391",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "island",
+      "kind": "platform",
+      "status": "documented",
+      "evidence": [
+        "EL358"
+      ]
+    },
+    {
+      "id": "nw-unpaid",
+      "kind": "public",
+      "status": "inferred",
+      "evidence": [
+        "L08",
+        "envelope#391",
+        "L08.p731973d88eb9",
+        "L08.p36232485b7e5",
+        "L08.p5f9b237546fa",
+        "L08.pf56353f93a64",
+        "L08.pf67f38ebe489",
+        "EL359",
+        "EL358"
+      ]
+    },
+    {
+      "id": "nw-paid",
+      "kind": "mezzanine",
+      "status": "inferred",
+      "evidence": [
+        "L08",
+        "envelope#391",
+        "L08.p731973d88eb9",
+        "L08.p36232485b7e5",
+        "L08.p5f9b237546fa",
+        "L08.pf56353f93a64",
+        "L08.pf67f38ebe489",
+        "EL359",
+        "EL358"
+      ]
+    },
+    {
+      "id": "se-unpaid",
+      "kind": "public",
+      "status": "inferred",
+      "evidence": [
+        "L08",
+        "envelope#391",
+        "L08.p43c5e9147259",
+        "L08.p4ad222c52630",
+        "L08.p84ffd55b1a79",
+        "L08.p5453b0d74894"
+      ]
+    },
+    {
+      "id": "se-paid",
+      "kind": "mezzanine",
+      "status": "inferred",
+      "evidence": [
+        "L08",
+        "envelope#391",
+        "L08.p43c5e9147259",
+        "L08.p4ad222c52630",
+        "L08.p84ffd55b1a79",
+        "L08.p5453b0d74894"
+      ]
+    },
+    {
+      "id": "L08.p731973d88eb9",
+      "kind": "portal",
+      "xy": [
+        -60.52,
+        40.5
+      ],
+      "status": "documented",
+      "evidence": [
+        "L08.p731973d88eb9"
+      ]
+    },
+    {
+      "id": "L08.p36232485b7e5",
+      "kind": "portal",
+      "xy": [
+        -50.49,
+        52.61
+      ],
+      "status": "documented",
+      "evidence": [
+        "L08.p36232485b7e5"
+      ]
+    },
+    {
+      "id": "L08.p43c5e9147259",
+      "kind": "portal",
+      "xy": [
+        41.91,
+        -43.45
+      ],
+      "status": "documented",
+      "evidence": [
+        "L08.p43c5e9147259"
+      ]
+    },
+    {
+      "id": "L08.p4ad222c52630",
+      "kind": "portal",
+      "xy": [
+        51.51,
+        -30.65
+      ],
+      "status": "documented",
+      "evidence": [
+        "L08.p4ad222c52630"
+      ]
+    },
+    {
+      "id": "L08.p84ffd55b1a79",
+      "kind": "portal",
+      "xy": [
+        50.59,
+        -18.75
+      ],
+      "status": "documented",
+      "evidence": [
+        "L08.p84ffd55b1a79"
+      ]
+    },
+    {
+      "id": "L08.p5453b0d74894",
+      "kind": "portal",
+      "xy": [
+        27.96,
+        -45.3
+      ],
+      "status": "documented",
+      "evidence": [
+        "L08.p5453b0d74894"
+      ]
+    },
+    {
+      "id": "L08.p5f9b237546fa",
+      "kind": "portal",
+      "xy": [
+        -61.45,
+        66.81
+      ],
+      "status": "documented",
+      "evidence": [
+        "L08.p5f9b237546fa"
+      ]
+    },
+    {
+      "id": "L08.pf56353f93a64",
+      "kind": "portal",
+      "xy": [
+        -52.29,
+        77.01
+      ],
+      "status": "documented",
+      "evidence": [
+        "L08.pf56353f93a64"
+      ]
+    },
+    {
+      "id": "L08.pf67f38ebe489",
+      "kind": "portal",
+      "xy": [
+        -84.81,
+        36.48
+      ],
+      "status": "documented",
+      "evidence": [
+        "L08.pf67f38ebe489"
+      ]
+    }
+  ],
+  "faces": [
+    {
+      "direction": "L08N",
+      "platform": "island",
+      "route": "L",
+      "status": "inferred",
+      "evidence": [
+        "gtfs",
+        "L08",
+        "EL358",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    },
+    {
+      "direction": "L08S",
+      "platform": "island",
+      "route": "L",
+      "status": "inferred",
+      "evidence": [
+        "gtfs",
+        "L08",
+        "EL358",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "nw-unpaid",
+      "to": "nw-paid",
+      "mode": "gate",
+      "fare": "enter",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L08",
+        "envelope#391",
+        "L08.p731973d88eb9",
+        "L08.p36232485b7e5",
+        "L08.p5f9b237546fa",
+        "L08.pf56353f93a64",
+        "L08.pf67f38ebe489",
+        "EL359",
+        "EL358"
+      ]
+    },
+    {
+      "from": "nw-paid",
+      "to": "island",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L08",
+        "envelope#391",
+        "L08.p731973d88eb9",
+        "L08.p36232485b7e5",
+        "L08.p5f9b237546fa",
+        "L08.pf56353f93a64",
+        "L08.pf67f38ebe489",
+        "EL359",
+        "EL358"
+      ]
+    },
+    {
+      "from": "se-unpaid",
+      "to": "se-paid",
+      "mode": "gate",
+      "fare": "enter",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L08",
+        "envelope#391",
+        "L08.p43c5e9147259",
+        "L08.p4ad222c52630",
+        "L08.p84ffd55b1a79",
+        "L08.p5453b0d74894"
+      ]
+    },
+    {
+      "from": "se-paid",
+      "to": "island",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L08",
+        "envelope#391",
+        "L08.p43c5e9147259",
+        "L08.p4ad222c52630",
+        "L08.p84ffd55b1a79",
+        "L08.p5453b0d74894"
+      ]
+    },
+    {
+      "from": "L08.p731973d88eb9",
+      "to": "nw-unpaid",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L08.p731973d88eb9",
+        "envelope#391",
+        "L08"
+      ]
+    },
+    {
+      "from": "L08.p36232485b7e5",
+      "to": "nw-unpaid",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L08.p36232485b7e5",
+        "envelope#391",
+        "L08"
+      ]
+    },
+    {
+      "from": "L08.p43c5e9147259",
+      "to": "se-unpaid",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L08.p43c5e9147259",
+        "envelope#391",
+        "L08"
+      ]
+    },
+    {
+      "from": "L08.p4ad222c52630",
+      "to": "se-unpaid",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L08.p4ad222c52630",
+        "envelope#391",
+        "L08"
+      ]
+    },
+    {
+      "from": "L08.p84ffd55b1a79",
+      "to": "se-unpaid",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L08.p84ffd55b1a79",
+        "envelope#391",
+        "L08"
+      ]
+    },
+    {
+      "from": "L08.p5453b0d74894",
+      "to": "se-unpaid",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L08.p5453b0d74894",
+        "envelope#391",
+        "L08"
+      ]
+    },
+    {
+      "from": "L08.p5f9b237546fa",
+      "to": "nw-unpaid",
+      "mode": "elevator",
+      "fare": "public",
+      "travel": "both",
+      "asset": "EL359",
+      "status": "inferred",
+      "evidence": [
+        "L08.p5f9b237546fa",
+        "EL359"
+      ]
+    },
+    {
+      "from": "L08.pf56353f93a64",
+      "to": "nw-unpaid",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L08.pf56353f93a64",
+        "envelope#391",
+        "L08"
+      ]
+    },
+    {
+      "from": "L08.pf67f38ebe489",
+      "to": "nw-unpaid",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L08.pf67f38ebe489",
+        "envelope#391",
+        "L08"
+      ]
+    },
+    {
+      "from": "nw-paid",
+      "to": "island",
+      "mode": "elevator",
+      "fare": "paid",
+      "travel": "both",
+      "asset": "EL358",
+      "status": "inferred",
+      "evidence": [
+        "EL358",
+        "EL359"
+      ]
+    }
+  ],
+  "separate": [],
+  "notes": [
+    "EL358 explicitly describes one platform serving both directions. Two parallel tracks about nine metres apart and the single L service support an island. Both L08N and L08S allow boarding and alighting, so a paid reversal is possible by crossing the platform. The records do not assign a direction to either track.",
+    "There is no other parent or route in the bundle. The 180-second L08 self-transfer rule is a scheduling constraint. It supplies no measured walk time, gate location or evidence of a separate transfer passage.",
+    "The street portals form two distinct groups along the track axis. I infer one fare-control area per group, each with an unpaid approach and a paid mezzanine above the island. Access between the two paid ends is via the island. No continuous mezzanine is assumed. Each gate represents a boundary with entry and exit, not a count of devices.",
+    "The only inventoried elevator portal lies near EL359 at Bedford Av and N 7 St on the northwest end. Its notes and the faregate re-entry instructions support EL359 to the public mezzanine, then a gate, then EL358 to the island. EL358 lists street access but its order, exposure and endpoints suggest street access via EL359. Outage detours describe accessible alternatives and do not rule out stairs.",
+    "All nine portals allow both entry and exit. Stair destinations and internal stairs are inferred from the two clusters and need confirmation, especially at the southeast end where there is no equipment record. Links aggregate circulation within each area. Exact landings, numbers of internal stairs, gate arrangements, street walks, vertical dimensions, distances and travel times remain unresolved."
+  ]
+}

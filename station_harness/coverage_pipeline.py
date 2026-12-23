@@ -17,7 +17,7 @@ from reconstruction import annotate_reconstruction, reconstruction_metrics, tran
 from inventory import build_inventory, inventory_summary
 from historical_equipment import load_historical_equipment
 from resolution import build_packets
-from resolve import refresh_resolution
+from resolve import build_bundles, refresh_resolution
 
 HERE = Path(__file__).resolve().parent
 
@@ -187,8 +187,13 @@ def run(args):
     if args.legacy_inference is not None:
         statuses = load_historical_equipment(args.legacy_inference, records)
     resolution_packets = list(build_packets(reconstructions, assets, reconstructed_transfers, edges))
-    resolution_receipts = refresh_resolution(resolution_packets, args.out / "topology-resolution",
-                                             cache_dir=args.resolution_cache)
+    resolution_out = args.out / "topology-resolution"
+    if service["status"] == "dated_schedule":
+        bundles = build_bundles(reconstructions, service, pinned, args.data)
+        resolution_receipts = refresh_resolution(bundles, resolution_out, cache_dir=args.resolution_cache)
+    else:
+        resolution_receipts = [{"id": r["id"], "status": "requires_dated_schedule"} for r in kept]
+        jsonl(resolution_out / "resolution-status.jsonl", resolution_receipts)
     inventory = list(build_inventory(kept, reconstructions, statuses, resolution_packets, resolution_receipts))
     evidence_counts = dict(Counter(item["status"] for item in claims + candidates + relationships))
     manifest = {
@@ -210,7 +215,7 @@ def run(args):
                                         "transferPairsWithPortalCandidates": sum(bool(r["portalPairCandidates"])
                                                                                 for r in reconstructed_transfers)},
         "stationInventory": inventory_summary(inventory),
-        "resolutionWork": {"packets": len(resolution_packets),
+        "resolutionWork": {"complexes": len(resolution_receipts), "packets": len(resolution_packets),
                            "questions": sum(len(p["questions"]) for p in resolution_packets)},
         "claimCounts": {status: evidence_counts.get(status, 0) for status in ("observed", "inferred", "conflicting", "unknown")},
         "gapCounts": dict(sorted(Counter(gap["kind"] for gap in gaps).items())),

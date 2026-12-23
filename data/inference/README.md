@@ -1,11 +1,15 @@
 # Persistent inference artifacts
 
+- `benchmark/pilot/` contains the six unverified, independent JSON graph proposals
+  used by the [blind station benchmark](../../station_benchmark/README.md).
+  The coverage compiler and solver do not import them.
+
 - `legacy/`: frozen results from the retired notes-only equipment worker and
   curated text-packet reviewer. Original prompt files, model configuration,
   active results, superseded records and curated response cache are retained
   byte-for-byte. These are unverified historical artifacts, not a work queue.
 - `topology/`: configuration and content-addressed responses from the active
-  geometry-aware topology resolver. Cache entries and archives require review;
+  K3.1-Pro Thinking worker. Each validated response covers one complex. Cache entries and archives require review;
   no entry establishes a graph transition. Failure receipts are local.
 
 Pass `--resolution-cache data/inference/topology` to both the coverage compiler

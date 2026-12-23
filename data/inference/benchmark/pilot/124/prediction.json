@@ -1,0 +1,201 @@
+{
+  "v": 1,
+  "complex": "124",
+  "bundle": "b217d4d4dd0147c6dcdacdd23b987f4f46da3f40eafa2e67e8eea6786b1aac44",
+  "layouts": [
+    {
+      "parent": "L13",
+      "kind": "side",
+      "status": "inferred",
+      "evidence": [
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "envelope#228"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "L13.p56f765edde94",
+      "kind": "portal",
+      "xy": [
+        -21.26,
+        0.4
+      ],
+      "status": "documented",
+      "evidence": [
+        "L13.p56f765edde94"
+      ]
+    },
+    {
+      "id": "L13.p647edf47ce45",
+      "kind": "portal",
+      "xy": [
+        8.95,
+        13.44
+      ],
+      "status": "documented",
+      "evidence": [
+        "L13.p647edf47ce45"
+      ]
+    },
+    {
+      "id": "unpaid",
+      "kind": "mezzanine",
+      "level": -1,
+      "status": "inferred",
+      "evidence": [
+        "L13.p56f765edde94",
+        "L13.p647edf47ce45",
+        "envelope#228",
+        "L13"
+      ]
+    },
+    {
+      "id": "paid",
+      "kind": "mezzanine",
+      "level": -1,
+      "status": "inferred",
+      "evidence": [
+        "L13.p56f765edde94",
+        "L13.p647edf47ce45",
+        "envelope#228",
+        "L13"
+      ]
+    },
+    {
+      "id": "west",
+      "kind": "platform",
+      "level": -2,
+      "status": "inferred",
+      "evidence": [
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "envelope#228"
+      ]
+    },
+    {
+      "id": "east",
+      "kind": "platform",
+      "level": -2,
+      "status": "inferred",
+      "evidence": [
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "envelope#228"
+      ]
+    }
+  ],
+  "faces": [
+    {
+      "direction": "L13N",
+      "platform": "east",
+      "track": "BMT-Q-2",
+      "route": "L",
+      "status": "inferred",
+      "evidence": [
+        "gtfs",
+        "L13",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    },
+    {
+      "direction": "L13S",
+      "platform": "west",
+      "track": "BMT-Q-1",
+      "route": "L",
+      "status": "inferred",
+      "evidence": [
+        "gtfs",
+        "L13",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "L13.p56f765edde94",
+      "to": "unpaid",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L13.p56f765edde94",
+        "L13.p647edf47ce45",
+        "envelope#228",
+        "L13"
+      ]
+    },
+    {
+      "from": "L13.p647edf47ce45",
+      "to": "unpaid",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L13.p56f765edde94",
+        "L13.p647edf47ce45",
+        "envelope#228",
+        "L13"
+      ]
+    },
+    {
+      "from": "unpaid",
+      "to": "paid",
+      "mode": "gate",
+      "fare": "enter",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L13.p56f765edde94",
+        "L13.p647edf47ce45",
+        "envelope#228",
+        "L13"
+      ]
+    },
+    {
+      "from": "paid",
+      "to": "east",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L13.p56f765edde94",
+        "L13.p647edf47ce45",
+        "envelope#228",
+        "L13",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    },
+    {
+      "from": "paid",
+      "to": "west",
+      "mode": "stairs",
+      "fare": "paid",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L13.p56f765edde94",
+        "L13.p647edf47ce45",
+        "envelope#228",
+        "L13",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    }
+  ],
+  "separate": [],
+  "notes": [
+    "The two parallel track centerlines are about 3.47 m apart. At a common elevation that leaves no practical island between trains. The envelope runs along both outer sides, consistent with two side platforms. Elevations are unverified.",
+    "Both L directions allow boarding and alighting. Assuming locally northbound movement toward Manhattan and right-hand running, L13N uses eastern Q-2 and L13S western Q-1. Neither track is explicitly assigned a direction in these records.",
+    "Both street stairs allow entry and exit. Their positions on opposite sides near the middle of the station and the local widening of the envelope suggest a common mezzanine. The stair links summarize approaches, and the gate represents fare control without estimating the number of devices. Levels count floors below street by hypothesis.",
+    "A shared paid mezzanine would allow a reversal between platforms via stairs without exiting. This is the least certain part of the model. Independent controls on either side remain possible. The 180 s L13 self-transfer rule gives no physical path, fare boundary or observed walking time. No other parent or route is listed.",
+    "No equipment is listed, so no elevator, escalator or step-free path is modeled. The inventory does not establish the absence of such infrastructure. Interior distances, stair counts, street connections between portals and exact fare-control positions are unknown."
+  ]
+}

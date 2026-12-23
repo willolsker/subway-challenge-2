@@ -51,9 +51,8 @@ def build_inventory(records, reconstructed, statuses=None, resolution_packets=No
             "equipmentInference": model,
             # Rich geometry-based inference is deliberately a different stage;
             # old notes-only proposals never mark it complete.
-            "topologyResolution": topology_status(packets[record["id"]], receipts,
-                                                  compiled=bool(candidates),
-                                                  prepared=resolution_packets is not None),
+            "topologyResolution": topology_status(packets[record["id"]], receipts.get(record["id"]),
+                                                  compiled=bool(candidates)),
         }
 
 
@@ -67,26 +66,11 @@ def inventory_summary(rows):
 
 
 
-def topology_status(packets, receipts, *, compiled=True, prepared=True):
-    rows = []
-    for p in packets:
-        receipt = receipts.get(p["id"], {})
-        rows.append({"id": p["id"], "questions": p["questions"],
-                     "status": receipt.get("status", "pending_topology_resolution"),
-                     "hypotheses": receipt.get("hypotheses")})
-    counts = Counter(p["status"] for p in rows)
-    if not compiled:
-        status = "not_compiled"
-    elif not prepared:
-        status = "pending_topology_resolution"
-    elif not rows:
-        status = "no_generated_questions"
-    elif len(counts) == 1:
-        status = next(iter(counts))
-    else:
-        status = "mixed_resolution_status"
-    return {"status": status, "packets": rows, "packetStatusCounts": dict(sorted(counts.items())),
-            "publishedByEquipmentWorker": False, "publishedByTopologyWorker": False}
+def topology_status(packets, receipt, *, compiled=True):
+    """Packet questions are diagnostic only. One graph proposal covers the complex."""
+    status = "pending_topology_resolution" if compiled else "not_compiled"
+    return {"status": receipt["status"] if receipt else status, "packets": packets,
+            "proposal": receipt, "publishedByEquipmentWorker": False, "publishedByTopologyWorker": False}
 
 
 def refresh_resolution_inventory(compiled, receipts):
@@ -98,11 +82,13 @@ def refresh_resolution_inventory(compiled, receipts):
     rows = [json.loads(line) for line in path.read_text().splitlines()]
     for row in rows:
         prior = row["topologyResolution"]
-        row["topologyResolution"] = topology_status(prior["packets"], by_id,
-            compiled=prior["status"] != "not_compiled")
+        packets = [{"id": p["id"], "questions": p["questions"]} for p in prior["packets"]]
+        row["topologyResolution"] = topology_status(
+            packets, by_id.get(row["id"]), compiled=prior["status"] != "not_compiled")
     jsonl(path, rows)
     report = compiled / "coverage.json"
     if report.exists():
         value = json.loads(report.read_text())
         value["stationInventory"] = inventory_summary(rows)
+        value.setdefault("resolutionWork", {})["complexes"] = len(receipts)
         write_text(report, json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n")

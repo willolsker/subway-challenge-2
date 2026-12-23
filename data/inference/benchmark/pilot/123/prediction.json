@@ -1,0 +1,378 @@
+{
+  "v": 1,
+  "complex": "123",
+  "bundle": "04c493ca0ba581bb6c7e8cbaf22d3cc68d9e079a3307168d1f8bd8eb32d41a6f",
+  "layouts": [
+    {
+      "parent": "L12",
+      "kind": "side",
+      "status": "inferred",
+      "evidence": [
+        "L12",
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "EL785",
+        "EL786",
+        "envelope#53"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "L12.p7fc91b37eb39",
+      "kind": "portal",
+      "xy": [
+        0.36,
+        30.03
+      ],
+      "level": 0,
+      "status": "documented",
+      "evidence": [
+        "L12.p7fc91b37eb39"
+      ]
+    },
+    {
+      "id": "L12.p073db99e1913",
+      "kind": "portal",
+      "xy": [
+        -21.23,
+        12.35
+      ],
+      "level": 0,
+      "status": "documented",
+      "evidence": [
+        "L12.p073db99e1913"
+      ]
+    },
+    {
+      "id": "L12.p0ed2aac07ed4",
+      "kind": "portal",
+      "xy": [
+        -16.56,
+        -9.56
+      ],
+      "level": 0,
+      "status": "documented",
+      "evidence": [
+        "L12.p0ed2aac07ed4"
+      ]
+    },
+    {
+      "id": "L12.pc883743b7ef9",
+      "kind": "portal",
+      "xy": [
+        20.92,
+        0.28
+      ],
+      "level": 0,
+      "status": "documented",
+      "evidence": [
+        "L12.pc883743b7ef9"
+      ]
+    },
+    {
+      "id": "L12.pe015144382f8",
+      "kind": "portal",
+      "xy": [
+        12.62,
+        17.2
+      ],
+      "level": 0,
+      "status": "documented",
+      "evidence": [
+        "L12.pe015144382f8"
+      ]
+    },
+    {
+      "id": "L12.peefcdc30d622",
+      "kind": "portal",
+      "xy": [
+        -15.66,
+        21.75
+      ],
+      "level": 0,
+      "status": "documented",
+      "evidence": [
+        "L12.peefcdc30d622"
+      ]
+    },
+    {
+      "id": "platformN",
+      "kind": "platform",
+      "level": -1,
+      "status": "documented",
+      "evidence": [
+        "EL785",
+        "L12",
+        "gtfs"
+      ]
+    },
+    {
+      "id": "lobbyN",
+      "kind": "mezzanine",
+      "level": -1,
+      "status": "inferred",
+      "evidence": [
+        "EL785",
+        "L12.pe015144382f8",
+        "L12"
+      ]
+    },
+    {
+      "id": "paidN",
+      "kind": "landing",
+      "level": -1,
+      "status": "inferred",
+      "evidence": [
+        "EL785",
+        "L12.pe015144382f8",
+        "L12"
+      ]
+    },
+    {
+      "id": "platformS",
+      "kind": "platform",
+      "level": -1,
+      "status": "documented",
+      "evidence": [
+        "EL786",
+        "L12",
+        "gtfs"
+      ]
+    },
+    {
+      "id": "lobbyS",
+      "kind": "mezzanine",
+      "level": -1,
+      "status": "inferred",
+      "evidence": [
+        "EL786",
+        "L12.peefcdc30d622",
+        "L12"
+      ]
+    },
+    {
+      "id": "paidS",
+      "kind": "landing",
+      "level": -1,
+      "status": "inferred",
+      "evidence": [
+        "EL786",
+        "L12.peefcdc30d622",
+        "L12"
+      ]
+    }
+  ],
+  "faces": [
+    {
+      "direction": "L12N",
+      "platform": "platformN",
+      "track": "BMT-Q-2",
+      "route": "L",
+      "status": "inferred",
+      "evidence": [
+        "gtfs",
+        "EL785",
+        "L12.pe015144382f8",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    },
+    {
+      "direction": "L12S",
+      "platform": "platformS",
+      "track": "BMT-Q-1",
+      "route": "L",
+      "status": "inferred",
+      "evidence": [
+        "gtfs",
+        "EL786",
+        "L12.peefcdc30d622",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "L12.pe015144382f8",
+      "to": "lobbyN",
+      "mode": "elevator",
+      "fare": "public",
+      "travel": "both",
+      "asset": "EL785",
+      "riseM": 6.2484,
+      "status": "inferred",
+      "evidence": [
+        "EL785",
+        "L12.pe015144382f8",
+        "L12"
+      ]
+    },
+    {
+      "from": "L12.p7fc91b37eb39",
+      "to": "lobbyN",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L12.p7fc91b37eb39",
+        "L12.pe015144382f8",
+        "EL785",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    },
+    {
+      "from": "L12.pc883743b7ef9",
+      "to": "lobbyN",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L12.pc883743b7ef9",
+        "L12.pe015144382f8",
+        "EL785",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    },
+    {
+      "from": "lobbyN",
+      "to": "paidN",
+      "mode": "gate",
+      "fare": "enter",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "EL785",
+        "L12.pe015144382f8",
+        "L12"
+      ]
+    },
+    {
+      "from": "paidN",
+      "to": "platformN",
+      "mode": "walk",
+      "fare": "paid",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "EL785",
+        "L12"
+      ]
+    },
+    {
+      "from": "L12.peefcdc30d622",
+      "to": "lobbyS",
+      "mode": "elevator",
+      "fare": "public",
+      "travel": "both",
+      "asset": "EL786",
+      "riseM": 6.3166625,
+      "status": "inferred",
+      "evidence": [
+        "EL786",
+        "L12.peefcdc30d622",
+        "L12"
+      ]
+    },
+    {
+      "from": "L12.p073db99e1913",
+      "to": "lobbyS",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L12.p073db99e1913",
+        "L12.peefcdc30d622",
+        "EL786",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    },
+    {
+      "from": "L12.p0ed2aac07ed4",
+      "to": "lobbyS",
+      "mode": "stairs",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "L12.p0ed2aac07ed4",
+        "L12.peefcdc30d622",
+        "EL786",
+        "BMT-Q-1",
+        "BMT-Q-2"
+      ]
+    },
+    {
+      "from": "lobbyS",
+      "to": "paidS",
+      "mode": "gate",
+      "fare": "enter",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "EL786",
+        "L12.peefcdc30d622",
+        "L12"
+      ]
+    },
+    {
+      "from": "paidS",
+      "to": "platformS",
+      "mode": "walk",
+      "fare": "paid",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "EL786",
+        "L12"
+      ]
+    },
+    {
+      "from": "L12.pe015144382f8",
+      "to": "L12.peefcdc30d622",
+      "mode": "public_walk",
+      "fare": "public",
+      "travel": "both",
+      "status": "inferred",
+      "evidence": [
+        "EL785",
+        "EL786",
+        "L12.pe015144382f8",
+        "L12.peefcdc30d622"
+      ]
+    }
+  ],
+  "separate": [
+    {
+      "a": "L12N",
+      "b": "L12S",
+      "status": "inferred",
+      "evidence": [
+        "EL785",
+        "EL786",
+        "BMT-Q-1",
+        "BMT-Q-2",
+        "L12.p7fc91b37eb39",
+        "L12.p073db99e1913",
+        "L12.p0ed2aac07ed4",
+        "L12.pc883743b7ef9",
+        "L12.pe015144382f8",
+        "L12.peefcdc30d622"
+      ]
+    }
+  ],
+  "notes": [
+    "Grand St has one parent and only L service here. Both directions allow boarding and alighting. The two tracks run approximately 3.5 m apart with little space between them. Separate direction-specific street elevators of nearly identical rise support flanking platforms at the same depth.",
+    "The east elevator serves 8 Av and the west elevator serves Canarsie. Their street coordinates and corner descriptions identify portals 5 and 6 respectively. Each platform is assigned to the nearer outside track, since both neighbor lists name both tracks. Stair portals 1 and 4 lie east of the tracks, 2 and 3 west. Their destinations are inferred by side.",
+    "Street is level 0. Each two-stop elevator serves both mezzanine and platform, so level -1 represents a fare lobby beside each boarding area. Each lobby aggregates possible separate vestibules. Gate placement, exact stair landings and paid walk lengths are unknown. Both directions of travel are modeled from the entry and exit flags. Elevator rises are converted from listed inches.",
+    "No paid reversal is the proposed layout, based on the paired side entrances, direct lifts and off-site reversal advice for both directions. A stairs-only crossover or underpass cannot be excluded. The detours specifically describe accessible travel. The envelope gives no internal circulation plan.",
+    "The public link represents the advised street crossing of Bushwick Ave between elevator entrances. Reversing locally in this model requires exit and re-entry. The GTFS 180 s self-transfer is a scheduling constraint and supplies neither a physical crossing nor a measured travel time. No other routes transfer here. Other sidewalk paths are not mapped."
+  ]
+}

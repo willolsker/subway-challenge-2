@@ -1,6 +1,11 @@
 version: 1
 agent:
-  name: station-topology-hypotheses
+  name: station-reconstruction
   system_prompt_path: ./resolution-system.md
-  tools: []
+  tools:
+    - "kimi_cli.tools.file:ReadFile"
+    - "kimi_cli.tools.file:ReadMediaFile"
+    - "kimi_cli.tools.file:WriteFile"
+    - "kimi_cli.tools.file:StrReplaceFile"
+    - "kimi_cli.tools.shell:Shell"
   subagents: {}

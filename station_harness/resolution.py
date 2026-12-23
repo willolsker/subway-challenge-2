@@ -1,11 +1,5 @@
-"""Compact ambiguity-resolution packets and a constrained hypothesis contract.
-
-Model hypotheses are never graph transitions; the compiler's reviewed paths
-and fare decisions are authoritative. A worker may abstain on every question.
-"""
+"""Diagnostic question packets and compatibility selectors for station reconstruction."""
 from collections import defaultdict
-
-from artifacts import compact, digest
 
 
 def packet_id(kind, subject):
@@ -111,31 +105,3 @@ def build_packets(reconstructed, assets, transfers, observed_transitions):
                    {"id": packet_id("transfer_fare", row["id"]), "kind": "transfer_fare",
                     "subject": row["id"], "options": ["in_fare", "out_of_fare", "no_confirmed_connection"],
                     "evidence": ["e0"]}]}
-
-
-def validate_hypotheses(result, packet):
-    expected = {q["id"]: q for q in packet["questions"]}
-    if not isinstance(result, dict) or set(result) != set(expected):
-        raise ValueError("expected exactly the supplied question IDs")
-    for key, hypotheses in result.items():
-        q = expected[key]
-        if not isinstance(hypotheses, list) or len(hypotheses) > 3:
-            raise ValueError("expected up to three hypotheses, or [] for abstention")
-        seen = set()
-        for item in hypotheses:
-            if not isinstance(item, dict) or set(item) != {"option", "evidence", "reason"}:
-                raise ValueError("invalid hypothesis fields")
-            option, refs, reason = item["option"], item["evidence"], item["reason"]
-            if not isinstance(option, str) or option not in q["options"] or option in seen:
-                raise ValueError("invalid or duplicate option")
-            if (not isinstance(refs, list) or not refs or any(not isinstance(r, str) or
-                    r not in q["evidence"] or r not in packet["evidence"] for r in refs)):
-                raise ValueError("hypothesis needs scoped evidence references")
-            if not isinstance(reason, str) or not reason.strip() or len(reason) > 500:
-                raise ValueError("expected a concise reason")
-            seen.add(option)
-    return result
-
-
-def resolution_key(packet, model, thinking, system, agent):
-    return digest(compact(["topology-hypothesis-v1", model, thinking, system, agent, packet]))

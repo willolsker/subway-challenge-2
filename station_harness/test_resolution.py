@@ -1,92 +1,132 @@
-"""Test the opt-in topology worker without contacting any provider."""
-import argparse
+"""Offline Kimi integration tests. No account or provider required."""
+from argparse import Namespace
 import json
+from pathlib import Path
+import subprocess
 import tempfile
 import unittest
-from pathlib import Path
 from unittest.mock import patch
 
 from artifacts import jsonl, write_text
-from resolution import validate_hypotheses
-from resolve import run, refresh_resolution
 from inventory import topology_status
+from resolve import MODEL, check_complexes, refresh_resolution, run
+from export import signature
 
-PACKET = {"v": 1, "id": "parent:S1", "complexIds": ["1"], "parentIds": ["S1"], "name": "Station",
-          "evidence": {"e0": {"kind": "track_geometry", "status": "inferred"}},
-          "questions": [{"id": "layout:S1", "kind": "platform_layout", "subject": "S1",
-                         "options": ["side", "island"], "evidence": ["e0"]}]}
-ANSWER = {"layout:S1": [{"option": "side", "evidence": ["e0"], "reason": "Plausible in plan view only."}]}
+
+def bundle(cid):
+    row = {"complex": cid, "v": 1, "parents": [{"id": "S1", "directions": {}, "tracks": []}],
+           "portals": [], "envelopes": {}, "equipment": [], "sources": {"S1": "Station"}}
+    row["bundle"] = signature(row)
+    return row
+
+
+def answer(b):
+    return dict(v=1, complex=b["complex"], bundle=b["bundle"], nodes=[], links=[], faces=[],
+                separate=[], notes=[], layouts=[dict(parent="S1", kind="side", status="inferred", evidence=["S1"])])
 
 
 class ResolutionTests(unittest.TestCase):
-    def test_hypothesis_contract(self):
-        self.assertEqual(validate_hypotheses(ANSWER, PACKET), ANSWER)
-        self.assertEqual(validate_hypotheses({"layout:S1": []}, PACKET), {"layout:S1": []})
-        for answer in ({}, {"layout:S1": [dict(ANSWER["layout:S1"][0], option="invented")]},
-                       {"layout:S1": [dict(ANSWER["layout:S1"][0], evidence=["e99"])]},
-                       {"layout:S1": [dict(ANSWER["layout:S1"][0], evidence=[])]}):
-            with self.subTest(answer=answer), self.assertRaises(ValueError):
-                validate_hypotheses(answer, PACKET)
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.out = self.root / "topology-resolution"
+        self.cache = self.root / "cache-dir"
+        self.bundles = [bundle("120"), bundle("621")]
+        self.args = Namespace(compiled=self.root, out=self.out, cache_dir=self.cache, data=self.root,
+                              model=None, thinking=None, max_steps=None, ids=[], packet=None,
+                              run=True, max_calls=2, timeout=5, workers=2, kimi=str(self.root / "fake-kimi"))
 
-    def test_offline_refresh_model_opt_in_and_inventory(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            compiled = Path(tmp)
-            output = compiled / "topology-resolution"
-            jsonl(compiled / "resolution-packets.jsonl", [PACKET])
-            jsonl(compiled / "station-inventory.jsonl", [{
-                "id": "1", "deterministic": {"status": "all_parents_have_track_candidates"},
-                "equipmentInference": {"status": "no_equipment_evidence"},
-                "topologyResolution": topology_status([{"id": PACKET["id"], "questions": 1}], {}),
-            }])
-            write_text(compiled / "coverage.json", "{}")
-            args = argparse.Namespace(compiled=compiled, out=output, model=None, thinking=None,
-                                      max_prompt_bytes=None, packet=None, run=False, max_calls=1, timeout=1)
-            with patch("resolve.model_response", side_effect=AssertionError("unexpected model call")):
-                self.assertEqual(run(args), 0)
-            args.run = True
-            with patch("resolve.model_response", return_value=(ANSWER, 100)) as mocked:
-                self.assertEqual(run(args), 0)
-                mocked.assert_called_once()
-            row = json.loads((compiled / "station-inventory.jsonl").read_text())
-            self.assertEqual(row["topologyResolution"]["status"], "hypotheses_require_review")
-            self.assertFalse(row["topologyResolution"]["publishedByTopologyWorker"])
-            self.assertEqual(row["equipmentInference"]["status"], "no_equipment_evidence")
-            with patch("resolve.model_response", side_effect=AssertionError("unexpected model call")):
-                self.assertEqual(refresh_resolution([PACKET], output)[0]["status"],
-                                 "hypotheses_require_review")
-                changed = dict(PACKET, name="Updated station")
-                self.assertEqual(refresh_resolution([changed], output)[0]["status"],
-                                 "pending_topology_resolution")
-            self.assertEqual(len(list((output / "cache").glob("*.json"))), 1)
+    def test_tool_worker_and_blind_inputs(self):
+        worker = Path(self.args.kimi)
+        worker.write_text("""#!/usr/bin/env python3
+import json, sys
+from pathlib import Path
+args = sys.argv
+def value(option):
+    return args[args.index(option) + 1]
+assert value('--model') == 'moonshot-ai/kimi-k3.1-pro' and '--thinking' in args
+assert int(value('--max-steps-per-turn')) == 32
+assert Path(value('--work-dir')).resolve() == Path.cwd()
+assert {p.name for p in Path.cwd().iterdir()} == {'task.md', 'plan.svg', 'evidence.json'}
+assert json.loads(Path(value('--mcp-config-file')).read_text()) == {'mcpServers': {}}
+agent = Path(value('--agent-file')).read_text()
+assert all(name in agent for name in (':ReadFile', ':Shell', ':WriteFile'))
+assert 'web:' not in agent and 'subagents: {}' in agent
+b = json.load(open('evidence.json'))
+print(json.dumps(dict(role='assistant', tool_calls=[{'id':'one'}])))
+print(json.dumps(dict(role='tool', content='ignored')))
+p = dict(v=1, complex=b['complex'], bundle=b['bundle'], nodes=[], links=[], faces=[],
+         separate=[], notes=[], layouts=[dict(parent='S1', kind='side', status='inferred', evidence=['S1'])])
+Path('prediction.json').write_text(json.dumps(p))
+print(json.dumps(dict(role='assistant', content='Complete.')))
+""")
+        worker.chmod(0o700)
+        self.bundles[1]["sources"]["S1"] = "a" * 50000
+        self.bundles[1]["bundle"] = signature(self.bundles[1])
+        statuses, calls = check_complexes(self.args, self.bundles)
+        self.assertEqual(calls, 2)
+        for r, b in zip(statuses, self.bundles):
+            self.assertEqual(r["status"], "hypotheses_require_review", r)
+            self.assertEqual(r["metrics"]["toolCalls"], 1)
+            self.assertEqual(r["metrics"]["assistantMessages"], 2)
+            result = self.out / "predictions" / b["complex"] / "prediction.json"
+            self.assertEqual(json.loads(result.read_text()), answer(b))
+        self.assertEqual(check_complexes(self.args, self.bundles)[1], 0)
 
-    def test_persistent_cache_survives_fresh_compilation(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            compiled = root / "first-compile"
-            output = compiled / "topology-resolution"
-            persistent = root / "persistent"
-            jsonl(compiled / "resolution-packets.jsonl", [PACKET])
-            args = argparse.Namespace(compiled=compiled, out=output, cache_dir=persistent,
-                                      model=None, thinking=None, max_prompt_bytes=None,
-                                      packet=None, run=True, max_calls=1, timeout=1)
-            with patch("resolve.model_response", return_value=(ANSWER, 100)):
-                self.assertEqual(run(args), 0)
-            self.assertFalse((output / "cache").exists())
-            self.assertEqual(len(list((persistent / "cache").glob("*.json"))), 1)
-            regenerated = root / "fresh-compile" / "topology-resolution"
-            with patch("resolve.model_response", side_effect=AssertionError("unexpected model call")):
-                self.assertEqual(refresh_resolution([PACKET], regenerated, cache_dir=persistent)[0]["status"],
-                                 "hypotheses_require_review")
-            self.assertTrue((regenerated / "resolution-status.jsonl").exists())
+    def test_cache_refresh_and_invalidation(self):
+        write_text(self.cache / "config.json", '{"v":1,"model":"old","thinking":false}')
+        with patch("resolve.model_response", side_effect=AssertionError("unexpected model call")):
+            rows = refresh_resolution(self.bundles, self.out, cache_dir=self.cache)
+        self.assertEqual(rows[0]["model"], MODEL)
+        self.assertTrue(rows[0]["thinking"])
+        self.args.max_calls = 1
+        with patch("resolve.model_response", return_value=(answer(self.bundles[0]), {})) as mocked:
+            self.assertEqual(check_complexes(self.args, self.bundles)[1], 1)
+            files = mocked.call_args.args[0]
+            self.assertEqual(files["task.md"], (Path(__file__).resolve().parents[1] / "station_benchmark/task.md").read_text())
+        fresh = self.root / "fresh"
+        rows = refresh_resolution(self.bundles, fresh, cache_dir=self.cache)
+        self.assertEqual(rows[0]["status"], "hypotheses_require_review")
+        self.assertEqual(rows[1]["status"], "pending_topology_resolution")
+        self.assertTrue((fresh / "predictions/120/prediction.json").exists())
+        self.args.run = False
+        self.args.thinking = False
+        changed = check_complexes(self.args, self.bundles)[0]
+        self.assertNotEqual(changed[0]["key"], rows[0]["key"])
+        self.assertFalse((self.out / "predictions/120/prediction.json").exists())
+        self.assertEqual(len(list((self.cache / "cache").glob("*.json"))), 1)
 
-    def test_failure_remains_visible_offline(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            compiled = Path(tmp)
-            output = compiled / "topology-resolution"
-            jsonl(compiled / "resolution-packets.jsonl", [PACKET])
-            args = argparse.Namespace(compiled=compiled, out=output, model=None, thinking=None,
-                                      max_prompt_bytes=None, packet=None, run=True, max_calls=1, timeout=1)
-            with patch("resolve.model_response", side_effect=ValueError("invalid answer")):
-                self.assertEqual(run(args), 1)
-            with patch("resolve.model_response", side_effect=AssertionError("unexpected model call")):
-                self.assertEqual(refresh_resolution([PACKET], output)[0]["status"], "inference_failed")
+    def test_invalid_graph_and_timeout_retry(self):
+        for error in (subprocess.TimeoutExpired("kimi", 1), (dict(answer(self.bundles[0]), bundle="wrong"), {})):
+            with patch("resolve.model_response", side_effect=[error]):
+                statuses, calls = check_complexes(self.args, self.bundles, ["120"])
+            self.assertEqual(calls, 1)
+            self.assertEqual(statuses[0]["status"], "inference_failed")
+            self.assertFalse((self.out / "predictions/120/prediction.json").exists())
+            self.assertEqual(refresh_resolution(self.bundles, self.out, cache_dir=self.cache)[0]["status"],
+                             "inference_failed")
+        with patch("resolve.model_response", return_value=(answer(self.bundles[0]), {})):
+            status = check_complexes(self.args, self.bundles, ["120"])[0][0]
+        self.assertEqual(status["status"], "hypotheses_require_review")
+        self.assertNotIn("error", status)
+
+    def test_packet_selector_and_inventory(self):
+        jsonl(self.root / "resolution-packets.jsonl", [{"id": "parent:A51", "complexIds": ["621"]}])
+        jsonl(self.root / "station-inventory.jsonl", [
+            {"id": "621", "topologyResolution": topology_status([], None),
+             "equipmentInference": {"status": "not_checked"}, "deterministic": {"status": "ok"}}])
+        write_text(self.root / "coverage.json", "{}")
+        self.args.packet = ["parent:A51"]
+        with patch("resolve.load_bundles", return_value=self.bundles), patch(
+                "resolve.model_response", return_value=(answer(self.bundles[1]), {})) as mocked:
+            self.assertEqual(run(self.args), 0)
+            mocked.assert_called_once()
+            self.args.ids = ["999"]
+            with self.assertRaises(ValueError):
+                run(self.args)
+            mocked.assert_called_once()
+        row = json.loads((self.root / "station-inventory.jsonl").read_text())
+        self.assertEqual(row["topologyResolution"]["status"], "hypotheses_require_review")
+        self.assertFalse(row["topologyResolution"]["publishedByTopologyWorker"])
+        self.assertEqual(row["equipmentInference"]["status"], "not_checked")
