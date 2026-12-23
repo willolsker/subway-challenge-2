@@ -1,0 +1,6 @@
+version: 1
+agent:
+  name: station-topology-hypotheses
+  system_prompt_path: ./resolution-system.md
+  tools: []
+  subagents: {}

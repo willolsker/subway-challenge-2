@@ -1,5 +1,4 @@
 import argparse
-import hashlib
 import json
 import os
 import subprocess
@@ -9,35 +8,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from compile import compile_stations
+from artifacts import compact, digest, write_text, jsonl
 
 HERE = Path(__file__).resolve().parent
 MODEL = "moonshot-ai/kimi-k2.7-code"
-
-
-def compact(value):
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
-
-
-def digest(text):
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
-
-def write_text(path, text):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(
-        dir=path.parent, mode="w", encoding="utf-8", delete=False
-    ) as handle:
-        temp = Path(handle.name)
-        try:
-            handle.write(text)
-            handle.close()
-            temp.replace(path)
-        finally:
-            temp.unlink(missing_ok=True)
-
-
-def jsonl(path, rows):
-    write_text(path, "".join(compact(row) + "\n" for row in rows))
 
 
 def read_packet(path, records):
@@ -250,68 +224,63 @@ def positive(value):
     return number
 
 
-def run_all_stations(records, args):
-    """Extract auditable proposals from local equipment notes, checkpointing each stop."""
-    args.agent_file = HERE / "station-agent.yaml"
-    system = (HERE / "station-system.md").read_text(encoding="utf-8")
-    agent = args.agent_file.read_text(encoding="utf-8")
-    directory = args.out / "station-results"
-    directory.mkdir(parents=True, exist_ok=True)
-    jobs, counts = [], {"cached": 0, "completed": 0, "failed": 0, "no_evidence": 0, "queued": 0}
-    for record in records.values():
-        notes = [[row[1], row[2]] for row in record["equipment"]]
-        payload = compact({"complex": record["id"], "stops": [s["name"] for s in record["stops"]], "equipment": notes})
-        key = digest(compact([args.model, args.thinking, system, agent, payload]))
-        path = directory / (record["id"] + ".json")
-        if path.exists():
-            try:
-                previous = json.loads(path.read_text(encoding="utf-8"))
-                if previous.get("key") == key and previous.get("status") in ("completed", "no_evidence"):
-                    counts["cached"] += 1
-                    continue
-            except (ValueError, OSError, AttributeError):
-                pass
-        if not notes:
-            write_text(path, compact({"id": record["id"], "key": key, "status": "no_evidence", "proposals": []}) + "\n")
-            counts["no_evidence"] += 1
-        elif len(payload.encode()) > args.max_prompt_bytes:
-            write_text(path, compact({"id": record["id"], "key": key, "status": "error", "error": "prompt exceeds --max-prompt-bytes"}) + "\n")
-            counts["failed"] += 1
-        else:
-            jobs.append((record["id"], notes, payload, key, path))
-    limit = args.max_calls if args.max_calls is not None else len(jobs)
-    counts["queued"] = max(0, len(jobs) - limit)
-    jobs = jobs[:limit]
-    total = len(records)
-    def report():
-        print(f"Stations: {sum(counts.values()) - counts['queued']}/{total} accounted for | " +
-              " | ".join(f"{k}: {v}" for k, v in counts.items()), file=sys.stderr, flush=True)
-    report()
-    def work(job):
-        station, notes, payload, key, path = job
-        try:
-            result, _ = model_response(payload, args)
-            codes = {row[0] for row in notes}
-            if not isinstance(result, list):
-                raise ValueError("expected a JSON array")
-            for item in result:
-                if not isinstance(item, dict) or set(item) != {"source", "from", "to", "mode", "claim"} or any(not isinstance(v, str) or not v.strip() for v in item.values()):
-                    raise ValueError("invalid proposal fields")
-                if item["source"] not in codes or item["mode"] != ("elevator" if item["source"].startswith("EL") else "escalator" if item["source"].startswith("ES") else None):
-                    raise ValueError("invalid equipment reference or mode")
-            output = {"id": station, "key": key, "status": "completed", "proposals": result}
-        except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
-            output = {"id": station, "key": key, "status": "error", "error": str(exc)}
-        write_text(path, compact(output) + "\n")
-        return output["status"]
-    with ThreadPoolExecutor(max_workers=args.workers) as executor:
-        futures = [executor.submit(work, job) for job in jobs]
-        for future in as_completed(futures):
-            status = future.result()
-            counts["completed" if status == "completed" else "failed"] += 1
-            report()
-    return 1 if counts["failed"] else 0
+def refresh_equipment(records, args):
+    from station_status import EquipmentCache
+    cache = EquipmentCache.configured(args.out, MODEL,
+        model=args.model if args.equipment_only else None,
+        thinking=args.thinking if args.equipment_only else None,
+        max_prompt_bytes=args.max_prompt_bytes if args.equipment_only else None)
+    statuses, jobs = cache.refresh_all(records)
+    print(f"Equipment cache refresh: {len(statuses)} complexes; "
+          f"{cache.stats['stale']} stale entries archived; {cache.stats['restored']} restored.",
+          file=sys.stderr, flush=True)
+    return cache, statuses, jobs
 
+
+def run_equipment_only(cache, statuses, jobs, args):
+    """Explicit opt-in to the legacy equipment extractor; never a topology resolver."""
+    from collections import Counter
+    from station_status import status_record, validate_proposals, READY, EMPTY, FAILED, BLOCKED
+
+    total_jobs = len(jobs)
+    limit = args.max_calls if args.max_calls is not None else total_jobs
+    scheduled = list(jobs.values())[:limit] if args.run else []
+    finished = 0
+
+    def report():
+        counts = Counter(item["status"] for item in statuses.values())
+        print(f"Equipment worker: {finished}/{len(scheduled)} scheduled calls completed | "
+              + " | ".join(f"{k}: {v}" for k, v in sorted(counts.items())),
+              file=sys.stderr, flush=True)
+
+    report()
+    if not args.run:
+        return 0
+    args.agent_file = HERE / "station-agent.yaml"
+    args.model, args.thinking = cache.model, cache.thinking
+
+    def work(job):
+        try:
+            raw, _ = model_response(job["payload"], args)
+            proposals = validate_proposals(raw, job["notes"])
+            result = status_record(job, READY if proposals else EMPTY, proposals=proposals)
+        except subprocess.TimeoutExpired:
+            result = status_record(job, FAILED, error=f"Kimi timed out after {args.timeout}s")
+        except (OSError, RuntimeError, ValueError) as exc:
+            result = status_record(job, FAILED, error=str(exc))
+        return job, result
+
+    with ThreadPoolExecutor(max_workers=args.workers) as executor:
+        futures = [executor.submit(work, job) for job in scheduled]
+        for future in as_completed(futures):
+            job, result = future.result()
+            # Keep the failed receipt if retrying; pending is just a placeholder.
+            cache.save(job, result, archive_previous=statuses[job["id"]]["status"] == FAILED)
+            statuses[job["id"]] = result
+            finished += 1
+            cache.write_index(statuses)
+            report()
+    return int(any(s["status"] in (FAILED, BLOCKED) for s in statuses.values()))
 
 def main():
     ap = argparse.ArgumentParser(description="Compile station evidence and optionally run local Kimi workers.")
@@ -320,19 +289,19 @@ def main():
     ap.add_argument("--evidence", type=Path, default=HERE / "evidence")
     ap.add_argument("--packet", action="append", help="run only these packet IDs; apply any cached packets")
     ap.add_argument("--kimi", default=os.environ.get("KIMI_BIN", "kimi"))
-    ap.add_argument("--model", default=os.environ.get("KIMI_STATION_MODEL", MODEL))
+    ap.add_argument("--model", default=os.environ.get("KIMI_STATION_MODEL"))
     ap.add_argument("--thinking", action=argparse.BooleanOptionalAction,
                     help="override thinking mode (enabled by default for K2.7 Code)")
-    ap.add_argument("--run", action="store_true", help="submit uncached source packets to Kimi")
-    ap.add_argument("--max-calls", type=positive, default=None, help="maximum model calls (default: 2 for packets, unlimited for --all-stations)")
-    ap.add_argument("--all-stations", action="store_true", help="extract proposals from local equipment notes for every complex")
+    ap.add_argument("--run", action="store_true", help="explicitly submit uncached packets or equipment jobs to Kimi")
+    ap.add_argument("--max-calls", type=positive, default=None, help="maximum model calls (default: 2 for packets, unlimited for explicit --run --equipment-only)")
+    ap.add_argument("--equipment-only", "--all-stations", "--refresh-status", dest="equipment_only",
+                    action="store_true", help="refresh the legacy equipment cache offline; add --run to call Kimi")
     ap.add_argument("--workers", type=positive, default=2)
     ap.add_argument("--timeout", type=positive, default=60)
-    ap.add_argument("--max-prompt-bytes", type=positive, default=12000)
+    ap.add_argument("--max-prompt-bytes", type=positive)
     args = ap.parse_args()
-    if args.thinking is None:
-        args.thinking = args.model == MODEL
-
+    if args.equipment_only and args.packet:
+        ap.error("--packet is for curated evidence review, not equipment extraction")
     print("Loading station and track data...", file=sys.stderr, flush=True)
     def progress(count, total, stop):
         if count == 1 or count == total or count % 10 == 0:
@@ -340,8 +309,12 @@ def main():
                   file=sys.stderr, flush=True)
 
     records, paths = compile_stations(args.data, progress=progress)
-    if args.all_stations:
-        return run_all_stations(records, args)
+    cache, statuses, jobs = refresh_equipment(records, args)
+    if args.equipment_only:
+        return run_equipment_only(cache, statuses, jobs, args)
+    args.model = args.model or MODEL
+    args.thinking = args.model == MODEL if args.thinking is None else args.thinking
+    args.max_prompt_bytes = args.max_prompt_bytes or 12000
     if args.max_calls is None:
         args.max_calls = 2
     packets = [read_packet(path, records) for path in sorted(args.evidence.glob("*.json"))]

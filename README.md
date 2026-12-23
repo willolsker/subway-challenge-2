@@ -76,10 +76,12 @@ The manifest also lists the original per-file hashes for the track geodatabase. 
 
 ```sh
 python3 station_harness/harness.py
+# Offline citywide reconstruction, cache reconciliation and resolution packets
+python3 station_harness/coverage_pipeline.py --citywide --date 2025-10-15 --gtfs data/raw/gtfs/gtfs_subway-2025.zip --station-cache outputs/stations --out outputs/coverage/reconstruction-citywide
 python3 station_harness/coverage_pipeline.py --date 2025-10-15 --gtfs data/raw/gtfs/gtfs_subway-2025.zip --route L --out outputs/solver/L/compiled
 python3 subway_solver/run.py outputs/solver/L/compiled --out outputs/solver/L
 python3 -B -m unittest discover -s subway_solver -v
 python3 -B -m unittest discover -s station_harness -p test_coverage.py -v
 ```
 
-The harness accepts `--data` for a different input directory and `--out` for outputs. See the [station harness README](station_harness/README.md) and [solver README](subway_solver/README.md) for citywide and replay commands. Some coverage tests require the local MTA inputs. Existing model-worker results are preserved in the ignored `outputs/stations/` directory; they may not be exactly reproducible and should be backed up separately.
+The harness accepts `--data` for a different input directory and `--out` for outputs. See the [station harness README](station_harness/README.md) and [solver README](subway_solver/README.md) for citywide and replay commands. Some coverage tests require the local MTA inputs. The current equipment-worker cache and content-addressed archive are preserved in the ignored `outputs/stations/` directory. They may not be exactly reproducible and should be backed up separately. The citywide `station-inventory.jsonl` distinguishes deterministic geometry, legacy equipment inference, and topology resolution. Model calls require explicit `--run`; see the station harness README for the independent resolver.

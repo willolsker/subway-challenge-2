@@ -6,7 +6,7 @@ from math import dist
 from pyproj import Transformer
 from shapely import from_wkt
 
-from compile import read_csv
+from compile import normalize_mrn, read_csv
 from harness import apply_packets, digest, read_packet, validate_answers
 from pilots.grand_st import pilot
 from routing import validate_cost
@@ -123,7 +123,7 @@ def equipment_candidates(paths, local, portal_records):
     by_mrn = defaultdict(list)
     for candidates in local.values():
         for item in candidates:
-            by_mrn[item["stationId"]].append(item["id"])
+            by_mrn[normalize_mrn(item["stationId"])].append(item["id"])
     portals = defaultdict(list)
     for p in portal_records.values():
         portals[(p["stop"], p["kind"])].append((p["id"], project(*p["lonLat"])))
@@ -138,10 +138,10 @@ def equipment_candidates(paths, local, portal_records):
     assets = []
     for number, row in enumerate(read_csv(paths["equipment"]), start=2):
         mrn, code, kind = (row[key] for key in ("Station MRN", "Equipment Code", "Elevator or Escalator"))
-        matches = by_mrn.get(mrn, [])
+        matches = sorted(set(by_mrn.get(normalize_mrn(mrn), []))) if normalize_mrn(mrn) else []
         stop = matches[0] if len(matches) == 1 else None
         source = f"equipment#{code}:row{number}"
-        item = {"id": code, "stop": stop, "stationId": mrn, "kind": kind, "evidence": source,
+        item = {"id": code, "stop": stop, "stationId": normalize_mrn(mrn), "stationIdRaw": mrn, "kind": kind, "evidence": source,
                 "serviceStatus": row["Service Status Code"], "joinCandidates": matches,
                 "flags": {key: row[key] or None for key in fields}}
         if row["Street Access"] == "YES" and row["Service Status Code"] == "IFIS":

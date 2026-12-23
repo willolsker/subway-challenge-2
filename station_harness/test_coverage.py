@@ -8,6 +8,9 @@ from datetime import date
 from pathlib import Path
 from zipfile import ZipFile
 
+from compile import normalize_mrn
+from reconstruction import parallel_spacing, transfer_reconstruction
+from shapely.geometry import LineString
 from routing import StationRouter
 from service import dated_service
 from topology import Topology, add_reviewed_walks
@@ -79,6 +82,41 @@ L12,L08,3,
         }
         for table, content in tables.items():
             feed.writestr(table + ".txt", content)
+
+
+class ReconstructionTests(unittest.TestCase):
+    def test_normalization(self):
+        self.assertEqual(normalize_mrn("021"), "21")
+        self.assertEqual(normalize_mrn("000"), "0")
+        self.assertEqual(normalize_mrn(""), "")
+        self.assertEqual(normalize_mrn("A01"), "A01")
+
+    def test_parallel_tracks_not_crossings_or_coincident(self):
+        first = LineString([(0, 0), (300, 0)])
+        parallel = LineString([(0, 25), (300, 25)])
+        crossing = LineString([(150, -150), (150, 150)])
+        self.assertEqual(parallel_spacing(first, parallel), [7.62, 7.62])
+        self.assertIsNone(parallel_spacing(first, crossing))
+        self.assertIsNone(parallel_spacing(first, first))
+        self.assertIsNone(parallel_spacing(first, LineString([(0, 200), (300, 200)])))
+
+    def test_transfer_projection_respects_portal_permissions(self):
+        def row(key, origin, portals):
+            return {"id": key, "originStatePlaneFt": origin, "portals": portals,
+                    "tracks": [{"id": key, "segmentsM": [[[0, 0], [100, 0]]]}],
+                    "geometryMethod": "matched_envelope", "evidence": [key]}
+        a = row("a", [0, 0], [{"id": "out", "positionM": [0, 0], "entry": False, "exit": True}])
+        b = row("b", [0, 100], [{"id": "in", "positionM": [0, 0], "entry": True, "exit": False}])
+        relation = {"id": "a~b", "stops": ["a", "b"], "status": "unknown", "fare": None,
+                    "basis": ["shared_complex"], "evidence": []}
+        result, = transfer_reconstruction([a, b], [relation])
+        self.assertEqual(result["portalPairCandidates"], [{"exitPortal": "out", "entryPortal": "in",
+                                                           "planSeparationM": 30.48}])
+        self.assertFalse(result["routable"])
+        self.assertIsNone(result["walkingTimeS"])
+        missing, = transfer_reconstruction([a], [relation])
+        self.assertEqual(missing["status"], "unknown")
+        self.assertEqual(missing["missingParents"], ["b"])
 
 
 class DatedInventoryTests(unittest.TestCase):
@@ -158,6 +196,41 @@ class PublishedGraphTests(unittest.TestCase):
             nodes = {node[0]: node for row in rows for node in row["nodes"]}
             edges = load_rows(destination / "transitions.jsonl")
             cls.results[name] = (nodes, edges, json.loads((destination / "coverage.json").read_text()))
+
+    def test_citywide_reconstruction_is_separate_and_recovers_padded_ids(self):
+        destination = self.directory / "citywide"
+        rows = load_rows(destination / "reconstruction.jsonl")
+        report = self.results["citywide"][2]
+        self.assertEqual(len(rows), 475)
+        self.assertEqual(report["baseline"]["complexesWithEquipmentNotes"], 156)
+        self.assertEqual(report["deterministicReconstruction"]["withTrackGeometry"], 475)
+        self.assertEqual(report["deterministicReconstruction"]["matchedEnvelopeGeometry"], 399)
+        self.assertTrue(all(not row["routable"] for row in rows))
+        self.assertTrue(all(p["selectedLayout"] is None for row in rows for p in row["parallelTrackPairs"]))
+        self.assertEqual(report["publishedGraph"]["exploratoryTransitions"], 0)
+        self.assertEqual(report["publishedGraph"]["observedTransitions"], 270)
+        equipment = {r["id"]: r for r in load_rows(destination / "equipment.jsonl")}
+        self.assertEqual(equipment["EL17X"]["stationIdRaw"], "021")
+        self.assertEqual(equipment["EL17X"]["stationId"], "21")
+        self.assertIsNotNone(equipment["EL17X"]["stop"])
+        self.assertIsNone(equipment["ES116"]["stop"])
+        self.assertEqual(set(equipment["ES116"]["joinCandidates"]), {"A12", "D13"})
+        grand = next(row for row in rows if row["id"] == "L12")
+        self.assertEqual({a["asset"] for a in grand["equipmentAccessCandidates"]}, {"EL785", "EL786"})
+        self.assertEqual(len(grand["parallelTrackPairs"]), 1)
+        self.assertEqual(grand["reviewedFare"]["fare"], "separate")
+        self.assertTrue(all(not row["routable"] for row in load_rows(destination / "reconstruction-transfers.jsonl")))
+        inventory = load_rows(destination / "station-inventory.jsonl")
+        self.assertEqual(len(inventory), 424)
+        self.assertTrue(all(r["deterministic"]["status"] == "all_parents_have_track_candidates"
+                            for r in inventory))
+        packets = load_rows(destination / "resolution-packets.jsonl")
+        grand_packet = next(p for p in packets if p["id"] == "parent:L12") if any(
+            p["id"] == "parent:L12" for p in packets) else None
+        if grand_packet:
+            self.assertFalse(any(q["kind"] in ("platform_layout", "reversal_fare", "entrance_direction_access")
+                                 for q in grand_packet["questions"]))
+        self.assertEqual(len(packets), len(load_rows(destination / "topology-resolution/resolution-status.jsonl")))
 
     def test_grand_st_approaches_and_reversals(self):
         nodes, edges, report = self.results["L"]

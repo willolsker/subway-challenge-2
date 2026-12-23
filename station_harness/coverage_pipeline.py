@@ -12,6 +12,11 @@ from coverage import audit, nearby
 from harness import compact, jsonl, positive, read_packet, run_packets, write_text, MODEL
 from topology import Topology, add_reviewed_walks, compile_layouts, compile_penn, equipment_candidates
 from service import dated_service, fallback
+from reconstruction import annotate_reconstruction, reconstruction_metrics, transfer_reconstruction
+from inventory import build_inventory, inventory_summary
+from station_status import EquipmentCache
+from resolution import build_packets
+from resolve import refresh_resolution
 
 HERE = Path(__file__).resolve().parent
 
@@ -100,7 +105,8 @@ def model_pass(args, records):
 
 def run(args):
     print("Compiling local stations, entrances and track clips…", file=sys.stderr, flush=True)
-    records, paths = compile_stations(args.data, progress=lambda count, total, stop: (
+    spatial = {}
+    records, paths = compile_stations(args.data, spatial_candidates=spatial, progress=lambda count, total, stop: (
         print(f"Spatial inventory {count}/{total}", file=sys.stderr, flush=True)
         if count == total or count % 100 == 0 else None))
     baseline = {"complexes": len(records), "constituentStops": sum(len(r["stops"]) for r in records.values()),
@@ -212,6 +218,17 @@ def run(args):
              "serviceDate": args.date.isoformat(), "feedKind": args.feed_kind,
              "nearbyPortalRadiusM": args.nearby_meters,
              "provisionalLocalScope": service["status"] != "dated_schedule"}
+    reconstructions = list(annotate_reconstruction(spatial, service, assets, topology, kept_stops))
+    reconstructed_transfers = list(transfer_reconstruction(reconstructions, relationships))
+    statuses = None
+    if getattr(args, "station_cache", None) is not None:
+        cache = EquipmentCache.configured(args.station_cache, MODEL)
+        statuses, _ = cache.refresh_all(records)
+        print(f"Equipment status refresh: {cache.stats['stale']} stale records archived; "
+              f"{cache.stats['restored']} restored.", file=sys.stderr, flush=True)
+    resolution_packets = list(build_packets(reconstructions, assets, reconstructed_transfers, edges))
+    resolution_receipts = refresh_resolution(resolution_packets, args.out / "topology-resolution")
+    inventory = list(build_inventory(kept, reconstructions, statuses, resolution_packets, resolution_receipts))
     evidence_counts = dict(Counter(item["status"] for item in claims + candidates + relationships))
     manifest = {
         "v": 2, "scope": scope, "serviceStatus": service["status"], "baseline": baseline, "metrics": metrics,
@@ -224,6 +241,16 @@ def run(args):
         "publishedGraph": {"complexes": len(kept), "nodes": len(node_ids), "observedTransitions": sum(e["status"] == "observed" for e in edges),
                            "exploratoryTransitions": sum(e["status"] == "inferred" for e in edges),
                            "connectorRecords": len(connector_rows)},
+        "deterministicReconstruction": {**reconstruction_metrics(reconstructions, selected),
+                                        "transferPairs": len(reconstructed_transfers),
+                                        "transferPairsWithTrackCandidates": sum(
+                                            r["minimumCandidateTrackPlanSeparation"] is not None
+                                            for r in reconstructed_transfers),
+                                        "transferPairsWithPortalCandidates": sum(bool(r["portalPairCandidates"])
+                                                                                for r in reconstructed_transfers)},
+        "stationInventory": inventory_summary(inventory),
+        "resolutionWork": {"packets": len(resolution_packets),
+                           "questions": sum(len(p["questions"]) for p in resolution_packets)},
         "claimCounts": {status: evidence_counts.get(status, 0) for status in ("observed", "inferred", "conflicting", "unknown")},
         "gapCounts": dict(sorted(Counter(gap["kind"] for gap in gaps).items())),
         "serviceIssues": service["issues"], "grandPilotChecks": grand_checks,
@@ -234,6 +261,11 @@ def run(args):
     binding_rows = service["directions"] if service["status"] == "dated_schedule" else []
     graph = {"v": 2, "scope": scope, "stationRecords": "stations.jsonl", "connectorRecords": "connectors.jsonl",
              "transitionRecords": "transitions.jsonl",
+             "stationInventory": "station-inventory.jsonl",
+             "resolutionPackets": "resolution-packets.jsonl",
+             "resolutionStatus": "topology-resolution/resolution-status.jsonl",
+             "reconstructionRecords": "reconstruction.jsonl",
+             "reconstructionTransferRecords": "reconstruction-transfers.jsonl",
              "boardingFaces": {key: item for key, item in sorted(topology.boardings.items()) if item["id"] in node_ids},
              "serviceBindings": {item["id"]: endpoint_status[item["id"]]["face"] for item in binding_rows},
              "fareAreas": {key: value for key, value in sorted(topology.areas.items()) if key in node_ids},
@@ -246,6 +278,10 @@ def run(args):
     jsonl(args.out / "transitions.jsonl", sorted(edges, key=lambda edge: edge["id"]))
     jsonl(args.out / "claims.jsonl", claims + candidates)
     jsonl(args.out / "equipment.jsonl", relevant_assets)
+    jsonl(args.out / "station-inventory.jsonl", inventory)
+    jsonl(args.out / "resolution-packets.jsonl", resolution_packets)
+    jsonl(args.out / "reconstruction.jsonl", reconstructions)
+    jsonl(args.out / "reconstruction-transfers.jsonl", reconstructed_transfers)
     jsonl(args.out / "relationships.jsonl", relationships)
     jsonl(args.out / "gap-queue.jsonl", gaps)
     jsonl(args.out / "route-checks.jsonl", checks)
@@ -273,6 +309,7 @@ def main():
     scope.add_argument("--citywide", action="store_true", help="All subway routes. This is the default.")
     parser.add_argument("--nearby-meters", type=positive, default=180)
     parser.add_argument("--walks", type=Path, action="append", default=[], help="Versioned reviewed walk inputs.")
+    parser.add_argument("--station-cache", type=Path, help="Refresh legacy equipment status in this cache and join it into the inventory (offline).")
     parser.add_argument("--model-packets", type=Path, help="Opt in to bounded Kimi review of existing packet-format candidates.")
     parser.add_argument("--kimi", default="kimi")
     parser.add_argument("--model", default=MODEL)

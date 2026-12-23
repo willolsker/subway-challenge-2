@@ -3,32 +3,74 @@
 Run from the project directory with Python 3.9+ and the packages in
 `station_harness/requirements.txt`. The five local inputs are read in place.
 
+The station pipeline has three independent stages:
+
+1. **Compile:** normalize IDs and join the local station, entrance, envelope,
+   track and equipment evidence.
+2. **Reconstruct:** derive deterministic geometry candidates and audit reviewed
+   physical topology with the coverage compiler.
+3. **Resolve:** prepare targeted geometry-based hypothesis questions, and
+   optionally ask a model to resolve them. Hypotheses require review and do not
+   automatically become graph transitions.
+
+The preferred full offline run (including legacy cache reconciliation) is:
+
+```sh
+python3 station_harness/coverage_pipeline.py --citywide --date 2025-10-15 \
+  --gtfs data/raw/gtfs/gtfs_subway-2025.zip \
+  --station-cache outputs/stations --out outputs/coverage/reconstruction-citywide
+```
+
+The legacy compiler and curated text-packet reviewer remain available:
+
 ```sh
 python3 station_harness/harness.py
 python3 station_harness/harness.py --run --packet penn --max-calls 1
-python3 station_harness/harness.py --run --max-calls 2
-python3 station_harness/harness.py --all-stations
+python3 station_harness/harness.py --equipment-only  # offline refresh
+python3 station_harness/harness.py --equipment-only --run --max-calls 1
 ```
 
-`--all-stations` compiles every complex and sends its local elevator and
-escalator notes to Kimi. Results are saved individually in
-`outputs/stations/station-results/` and reused on subsequent runs when inputs and
-model configuration match. Progress reports cached, completed, failed,
-no-evidence and queued counts. Use `--max-calls 10` to limit calls, `--workers`
-to control concurrency, and `--timeout` to set the per-call time limit. Failed
-results are retried on the next run. Complexes with no equipment notes are
-recorded as no-evidence without a model call.
+**Behavior change:** `--all-stations` is now an alias for `--equipment-only`
+and is offline by default. A model call always requires explicit `--run`.
+The legacy equipment-only mode does not reconstruct stations and its proposals
+are not consumed as verified topology. The ordinary legacy compile also
+refreshes status and reapplies valid curated text-packet caches.
 
-These are model-generated proposals, not validated graph edges: source IDs and
-shape are checked, but support for each claim is not independently verified.
-This mode does not discover external documents or resolve the gap queue.
+The configured Kimi CLI defaults to `moonshot-ai/kimi-k2.7-code`; use
+`--model` or `KIMI_STATION_MODEL` for another configured alias.
+`--kimi` or `KIMI_BIN` locates an executable outside PATH for the legacy
+harness. Use `--workers`, `--max-calls`, and `--timeout` to bound legacy runs.
+Kimi requires its normal account and network configuration.
 
-The first command compiles the downloads and lists the remaining gaps. The second
-uses the configured local Kimi CLI and the `moonshot-ai/kimi-k2.7-code` model on
-the Penn packet. The third also processes Metropolitan–Lorimer. Use `--model`
-or `KIMI_STATION_MODEL` for a different configured model alias. Use `--kimi` or
-`KIMI_BIN` if the executable is outside PATH. Kimi requires its usual account
-configuration and network access.
+## Current status and cache migration
+
+`outputs/stations/station-results/<complexId>.json` now contains the current
+legacy equipment-worker state, with its exact prompt/configuration fingerprint.
+Each offline refresh revalidates matching historical proposals and atomically
+archives superseded or malformed entries byte-for-byte to
+`station-results-archive/<complexId>/<sha256>.json` before writing the new state.
+Matching successful archived results can be restored after switching model
+configurations. The equipment worker's configuration is saved independently of
+the curated packet worker in `equipment-cache-config.json`.
+
+| Active equipment status | Meaning |
+| --- | --- |
+| `no_equipment_evidence` | No eligible in-service equipment notes, not “no station evidence”. |
+| `pending_inference` | Current notes/configuration have no compatible completed result. |
+| `equipment_proposals_ready` | Current, shape-validated nonempty notes-only proposals, not verified. |
+| `equipment_inference_empty` | A compatible model response explicitly contained no proposals. |
+| `inference_failed` | Current model job failed and is retryable under explicit `--run`. |
+| `inference_blocked` | Prompt exceeds the configured byte budget. |
+
+`equipment-status.jsonl` indexes these states. The reconstruction compiler
+adds `station-inventory.jsonl` (one row per scoped complex) with independent
+`deterministic`, `equipmentInference`, and `topologyResolution` objects,
+plus parent-level geometry and reviewed-face coverage. With no
+`--station-cache`, legacy equipment cache statuses are reported as
+`not_checked` rather than implicitly pending/completed. Supplying
+`--station-cache` refreshes the complete local roster's cache offline, even
+in a route-scoped run; the generated inventory is scoped to the stations in
+the compilation. Cache refresh does not submit model jobs.
 
 ## Worker and cache
 
@@ -198,3 +240,105 @@ work. Retries count toward the call limit. Accepted responses checkpoint
 under `cache/` and can be resumed in the same output directory. Results in
 `model-proposals/` require a reviewed source claim before graph publication.
 Workers do not run in an ordinary offline compile.
+
+## Deterministic reconstruction candidates
+
+The coverage compiler also writes a non-routable reconstruction for each
+in-scope GTFS parent and relevant complex member. It uses the existing local
+datasets only; no model calls or external lookups are required. To run the full
+dated citywide experiment without replacing the historical solver outputs:
+
+```sh
+python3 station_harness/coverage_pipeline.py --citywide --date 2025-10-15 \
+  --gtfs data/raw/gtfs/gtfs_subway-2025.zip --out outputs/coverage/reconstruction-citywide
+```
+
+The new files referenced by `graph.json` are:
+
+- **`reconstruction.jsonl`**: track centerline clips, source feature GlobalIDs,
+  projected portal positions and offsets to each candidate track, sample-based
+  parallel track spacing and hypothetical island midlines, candidate layouts,
+  entrance permissions, complex-member portal context, street elevator landing
+  flags and potential direction access, and GTFS neighbor track-name support.
+  Reviewed layouts, directional boarding faces and fare judgments are included
+  where available, independently of the hypotheses.
+- **`reconstruction-transfers.jsonl`**: for the existing audited relationship
+  pairs, nearest candidate track separation in plan and nearest eligible
+  exit/entry portal pairs in each direction. These are not pedestrian routes.
+- **`coverage.json` → `deterministicReconstruction`**: counts per selected
+  GTFS parent, split by envelope and point-search evidence. Candidate coverage
+  is deliberately a separate measure from verified routability.
+
+Coordinates in the parent records are meters relative to the station-point
+origin in EPSG:2263 State Plane (US survey feet). The origin and CRS are included.
+Tracks are clipped to the uniquely matched station envelope when possible.
+If an envelope is unmatched, ambiguous or contains no track clips, a 120 m
+station-centered search region supplies weaker candidates within 75 m of the
+station point. This region is **not** a reconstructed station footprint. Track
+clips can include passing, crossing, adjacent or vertically separated tracks.
+A sampled parallel-pair test (at least 25 m of clip length, plausible 2.5–25 m
+plan spacing, stable spacing and longitudinal overlap) emits alternative
+island/side/non-boarding hypotheses without selecting any. The midpoint trace
+locates only the geometric island hypothesis, not a measured platform.
+
+Street elevator matches require a unique normalized station MRN and nearby
+same-type portal match. The observed equipment flags and service direction are
+preserved as constraints; they do not determine gate position or a complete
+accessible path. Complex-member portals retain their original parent and
+entry/exit flags. Adjacent dated GTFS calls provide shared track-name hints
+per route, not proof of continuous track use or train-to-platform assignment.
+Geometric separations are planar offsets, not measured walking distances or
+valid traversal-time bounds.
+
+No hypothesis in either file is a walking transition. The existing
+`transitions.jsonl`, `serviceBindings`, verified route checks and solver remain
+authoritative; no paid paths, grade, gate locations, step-free connections,
+or platform assignments are manufactured from geometry alone. A future
+review/inference stage can resolve the candidates before integrating them
+into the station graph.
+
+Both equipment joins normalize numeric station MRNs (e.g. `021` → `21`).
+The legacy notes inventory retains shared-MRN assets once per complex
+without assigning them to a particular parent; the V2 equipment records
+preserve the raw MRN and all ambiguous parent candidates.
+
+## Geometry-aware topology resolver
+
+The coverage compiler writes `resolution-packets.jsonl` containing scoped,
+compact questions for unresolved layouts, directional track assignments,
+entrance-direction access, fare reversals, and transfer relationships. Each
+packet retains the distinction between source records, inferred plan geometry,
+and reviewed topology. Known reviewed fare decisions and reviewed entrance paths
+are not reopened. Parent packets contain track clips sampled for the prompt,
+parallel-track spacing, portal offsets, directional service/neighbor evidence,
+and equipment landing flags and notes. Full geometry stays in
+`reconstruction.jsonl`. Transfer packets retain the uncertainty around
+portal-to-portal paths and fare relationships.
+
+The compiler refreshes the topology resolver's current status with **zero**
+model calls. To inspect or optionally execute the prepared work:
+
+```sh
+python3 station_harness/resolve.py outputs/coverage/reconstruction-citywide
+# Explicit opt-in: only a bounded pilot, with original model cache untouched.
+python3 station_harness/resolve.py outputs/coverage/reconstruction-citywide \
+  --run --packet parent:R43 --max-calls 1
+```
+
+Use `--model`, `--thinking`, `--kimi`, `--max-prompt-bytes` (default 32000)
+and `--timeout` to configure the resolver independently of the legacy worker.
+The default run is an offline status refresh. A live run defaults to at most
+two calls; `--packet` can restrict those calls. The resolver accepts only the
+supplied question IDs, at most three distinct listed options per question,
+scoped evidence references and short reasons; an empty array abstains. Model
+results are cached by the entire packet, model, thinking and agent/system
+configuration, so changed inputs cannot retain an obsolete status. Prior
+compatible answers remain available in `topology-resolution/cache/`;
+failed attempts have distinct current receipts and are retryable.
+The current packet states in `topology-resolution/resolution-status.jsonl`
+are reflected in the unified station inventory and coverage report for the
+default resolver output directory; an alternate `--out` is independent.
+
+Model output is **hypotheses requiring review**, not verified facts, distances,
+times, paid paths or station edges. No hypothesis is published into the routing
+graph. The older equipment extraction cache is independent of this resolver.

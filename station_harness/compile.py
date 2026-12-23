@@ -36,6 +36,12 @@ def index(rows, field):
     return by_key
 
 
+def normalize_mrn(value):
+    """MRNs are numeric in the MTA inventories; preserve nonnumeric identifiers."""
+    value = str(value or "").strip()
+    return str(int(value)) if value.isascii() and value.isdigit() else value
+
+
 def prepare_spatial(paths):
     import pyogrio
     from pyproj import Transformer
@@ -51,10 +57,10 @@ def prepare_spatial(paths):
         envelopes[key].append((row["Shape ID"], transform(project, from_wkt(row["Shape"]))))
 
     network = pyogrio.read_dataframe(
-        paths["tracks"], layer="DOS_Track_Network", columns=["RouteName", "ToDate"],
+        paths["tracks"], layer="DOS_Track_Network", columns=["RouteName", "ToDate", "GlobalID"],
     )
     network = network.loc[
-        network["ToDate"].isna() & network.geometry.notna(), ["RouteName", "geometry"]
+        network["ToDate"].isna() & network.geometry.notna(), ["RouteName", "GlobalID", "geometry"]
     ].reset_index(drop=True)
     if network.crs is None or network.crs.to_epsg() != 2263:
         raise ValueError("Expected Track LRS in New York Long Island state-plane feet")
@@ -92,14 +98,21 @@ def portal_fields(stop, row):
     return portal_id, kind, lon_lat, enter, leave
 
 
-def compile_stations(data, progress=None):
+def compile_stations(data, progress=None, spatial_candidates=None):
     from shapely.geometry import Point
 
     paths = sources(data)
     project, envelopes, network = prepare_spatial(paths)
     stations = read_csv(paths["stations"])
     portals = index(read_csv(paths["portals"]), "GTFS Stop ID")
-    equipment = index(read_csv(paths["equipment"]), "Station MRN")
+    equipment = defaultdict(list)
+    for asset in read_csv(paths["equipment"]):
+        mrn = normalize_mrn(asset["Station MRN"])
+        if mrn:
+            equipment[mrn].append(asset)
+    by_mrn = defaultdict(list)
+    for row in stations:
+        by_mrn[normalize_mrn(row["Station ID"])].append(row)
     records = {}
     for count, row in enumerate(stations, 1):
         stop, station, complex_id = (row[k] for k in ("GTFS Stop ID", "Station ID", "Complex ID"))
@@ -130,10 +143,26 @@ def compile_stations(data, progress=None):
             portal_row = [portal_id, kind, enter, leave]
             if portal_row not in stop_row.setdefault("portals", []):
                 stop_row["portals"].append(portal_row)
-        for asset in equipment[station]:
+        # Shared MRNs are not evidence for any particular GTFS parent. Keep
+        # each asset once at complex level rather than attributing it twice.
+        matches_mrn = by_mrn[normalize_mrn(station)]
+        for asset in equipment[normalize_mrn(station)]:
+            # Do not assign a reused identifier across distinct complexes.
+            if len({r["Complex ID"] for r in matches_mrn}) != 1:
+                continue
             notes = asset["Notes"].strip()
-            if notes and asset["Service Status Code"] == "IFIS":
-                record["equipment"].append([stop, asset["Equipment Code"], notes, f'equipment#{asset["Equipment Code"]}'])
+            if not notes or asset["Service Status Code"] != "IFIS":
+                continue
+            parent = stop if len(matches_mrn) == 1 else None
+            item = [parent, asset["Equipment Code"], notes, f'equipment#{asset["Equipment Code"]}']
+            if item not in record["equipment"]:
+                record["equipment"].append(item)
+
+        if spatial_candidates is not None:
+            from reconstruction import reconstruct_spatial
+            spatial_candidates[stop] = reconstruct_spatial(
+                stop_row, row, location, matches, network, project,
+                {node[0]: node[4] for node in record["nodes"]})
 
         record["unknown"].extend([stop, field, "needs_plan"] for field in
                                  ("platform_faces", "portal_landings", "paid_connectivity"))
