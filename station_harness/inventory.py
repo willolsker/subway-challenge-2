@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 import json
 from artifacts import jsonl, write_text
 
-from station_status import summarize, unchecked_equipment
+from historical_equipment import summarize, unchecked_equipment
 
 
 def build_inventory(records, reconstructed, statuses=None, resolution_packets=None, resolution_receipts=None):

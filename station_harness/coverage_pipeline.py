@@ -9,12 +9,13 @@ from pathlib import Path
 
 from compile import compile_stations, portal_fields, read_csv
 from coverage import audit, nearby
-from harness import compact, jsonl, positive, read_packet, run_packets, write_text, MODEL
+from artifacts import compact, jsonl, write_text
+from model_client import positive
 from topology import Topology, add_reviewed_walks, compile_layouts, compile_penn, equipment_candidates
 from service import dated_service, fallback
 from reconstruction import annotate_reconstruction, reconstruction_metrics, transfer_reconstruction
 from inventory import build_inventory, inventory_summary
-from station_status import EquipmentCache
+from historical_equipment import load_historical_equipment
 from resolution import build_packets
 from resolve import refresh_resolution
 
@@ -66,43 +67,6 @@ def station_and_portal_index(records, paths):
     return local, portals
 
 
-def model_pass(args, records):
-    # Legacy success cache uses model, prompt, thinking and agent settings. The
-    # coverage path uses its own destination and never promotes worker answers.
-    if not args.model_packets:
-        return
-    packets = [read_packet(path, records) for path in sorted(args.model_packets.glob("*.json"))]
-    if not packets or len({item["id"] for item in packets}) != len(packets):
-        raise ValueError("Model packet directory needs packets with unique IDs")
-    if len(packets) > args.max_calls:
-        print(f"Reviewing up to {args.max_calls} uncached items; {len(packets)} packets available.", file=sys.stderr)
-    args.packet = None
-    args.thinking = args.model == MODEL if args.thinking is None else args.thinking
-    budget = args.max_calls
-    receipts = []
-    for packet in packets:
-        attempt = 0
-        args.cache_context = "coverage-model-v1"
-        args.max_calls = min(1, budget)
-        args.run = budget > 0
-        while True:
-            answers, result = run_packets([packet], args)
-            receipt = result[0]
-            if receipt["status"] in ("kimi", "error"):
-                budget -= 1
-            attempt += 1
-            receipts.append(dict(receipt, attempt=attempt))
-            if receipt["status"] != "error" or attempt > args.retries or budget <= 0:
-                break
-        if answers:
-            json_file(args.out / "model-proposals" / (hashlib.sha256(packet["id"].encode()).hexdigest() + ".json"),
-                      {"packet": packet["id"], "packetSha256": hashlib.sha256(compact(packet).encode()).hexdigest(),
-                       "status": "requires_review", "answers": answers[packet["id"]]})
-        print(f"Model review {len({item['packet'] for item in receipts})}/{len(packets)} "
-              f"– {packet['id']}: {receipt['status']}", file=sys.stderr)
-    jsonl(args.out / "model-runs.jsonl", receipts)
-
-
 def run(args):
     print("Compiling local stations, entrances and track clips…", file=sys.stderr, flush=True)
     spatial = {}
@@ -141,7 +105,7 @@ def run(args):
     review = json.loads(review_path.read_text())
     pinned["layouts"] = fingerprint(review_path)
     source_index = review["sources"]
-    source_index["grandReview"] = {"path": "pilots/grand_st/reference.json", "version": "reviewed fixture",
+    source_index["grandReview"] = {"path": "reviews/grand_st.json", "version": "reviewed fixture",
                                    "locator": "Approach inventory, notices and references"}
     assets = equipment_candidates(paths, local, portals)
     topology = Topology(records, portals)
@@ -150,7 +114,7 @@ def run(args):
         penn_path = HERE / "evidence" / "penn.json"
         compile_penn(topology, records, penn_path, source_index)
         pinned["pennPacket"] = fingerprint(penn_path)
-    pinned["grandReview"] = fingerprint(HERE / "pilots" / "grand_st" / "reference.json")
+    pinned["grandReview"] = fingerprint(HERE / "reviews" / "grand_st.json")
     walk_items = []
     for path in args.walks:
         item = json.loads(path.read_text())
@@ -165,7 +129,6 @@ def run(args):
     add_reviewed_walks(topology, walk_items, source_index, selected)
     pinned["reviewedWalks"] = [fingerprint(path) for path in args.walks]
     pinned["compiler"] = {path.name: fingerprint(path) for path in sorted(HERE.glob("*.py"))}
-    pinned["compiler"]["grandPilot"] = fingerprint(HERE / "pilots" / "grand_st" / "pilot.py")
 
     near = nearby(portals, stops, selected, args.nearby_meters)
     metrics, gaps, reversals, relationships, checks, endpoint_status = audit(
@@ -221,13 +184,11 @@ def run(args):
     reconstructions = list(annotate_reconstruction(spatial, service, assets, topology, kept_stops))
     reconstructed_transfers = list(transfer_reconstruction(reconstructions, relationships))
     statuses = None
-    if getattr(args, "station_cache", None) is not None:
-        cache = EquipmentCache.configured(args.station_cache, MODEL)
-        statuses, _ = cache.refresh_all(records)
-        print(f"Equipment status refresh: {cache.stats['stale']} stale records archived; "
-              f"{cache.stats['restored']} restored.", file=sys.stderr, flush=True)
+    if args.legacy_inference is not None:
+        statuses = load_historical_equipment(args.legacy_inference, records)
     resolution_packets = list(build_packets(reconstructions, assets, reconstructed_transfers, edges))
-    resolution_receipts = refresh_resolution(resolution_packets, args.out / "topology-resolution")
+    resolution_receipts = refresh_resolution(resolution_packets, args.out / "topology-resolution",
+                                             cache_dir=args.resolution_cache)
     inventory = list(build_inventory(kept, reconstructions, statuses, resolution_packets, resolution_receipts))
     evidence_counts = dict(Counter(item["status"] for item in claims + candidates + relationships))
     manifest = {
@@ -254,7 +215,7 @@ def run(args):
         "claimCounts": {status: evidence_counts.get(status, 0) for status in ("observed", "inferred", "conflicting", "unknown")},
         "gapCounts": dict(sorted(Counter(gap["kind"] for gap in gaps).items())),
         "serviceIssues": service["issues"], "grandPilotChecks": grand_checks,
-        "modelCallsRequested": bool(args.model_packets),
+        "modelCallsRequested": False,
         "optimalTimeEstablished": False,
         "topGaps": gaps[:20],
     }
@@ -292,14 +253,13 @@ def run(args):
         for key, p in sorted(portals.items()) if key in node_ids
     }})
     json_file(args.out / "coverage.json", manifest)
-    model_pass(args, records)
     return manifest
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=HERE.parent / "data" / "raw")
-    parser.add_argument("--out", type=Path, required=True, help="Use a separate directory from the legacy harness.")
+    parser.add_argument("--out", type=Path, required=True, help="Generated compilation destination.")
     parser.add_argument("--date", type=date.fromisoformat, required=True, help="New York local service date (YYYY-MM-DD).")
     parser.add_argument("--gtfs", type=Path, help="Local MTA static GTFS ZIP for the chosen date.")
     parser.add_argument("--feed-kind", choices=("regular", "supplemented"), default="regular")
@@ -309,18 +269,11 @@ def main():
     scope.add_argument("--citywide", action="store_true", help="All subway routes. This is the default.")
     parser.add_argument("--nearby-meters", type=positive, default=180)
     parser.add_argument("--walks", type=Path, action="append", default=[], help="Versioned reviewed walk inputs.")
-    parser.add_argument("--station-cache", type=Path, help="Refresh legacy equipment status in this cache and join it into the inventory (offline).")
-    parser.add_argument("--model-packets", type=Path, help="Opt in to bounded Kimi review of existing packet-format candidates.")
-    parser.add_argument("--kimi", default="kimi")
-    parser.add_argument("--model", default=MODEL)
-    parser.add_argument("--thinking", action=argparse.BooleanOptionalAction)
-    parser.add_argument("--max-calls", type=positive, default=2)
-    parser.add_argument("--max-prompt-bytes", type=positive, default=12000)
-    parser.add_argument("--timeout", type=positive, default=60)
-    parser.add_argument("--retries", type=int, choices=(0, 1, 2), default=1)
+    parser.add_argument("--legacy-inference", type=Path,
+                        help="Optionally inspect frozen equipment results from a historical snapshot (read-only).")
+    parser.add_argument("--resolution-cache", type=Path,
+                        help="Persistent topology cache directory; defaults to the compiled topology-resolution directory.")
     args = parser.parse_args()
-    if args.out.resolve() == (HERE.parent / "outputs" / "stations").resolve():
-        parser.error("Use a different output path to preserve the legacy harness directory")
     manifest = run(args)
     metrics = manifest["metrics"]
     represented = metrics["stopsRepresented"]

@@ -237,7 +237,7 @@ class PublishedGraphTests(unittest.TestCase):
         router = StationRouter(nodes, edges)
         step_free = StationRouter(nodes, edges, step_free=True)
         self.assertEqual(sum(report["grandPilotChecks"].values()), 28)
-        reference = json.loads((HERE / "pilots" / "grand_st" / "reference.json").read_text())
+        reference = json.loads((HERE / "reviews" / "grand_st.json").read_text())
         for portal, (_, direction, lift) in reference["portals"].items():
             face = "L12.face-" + direction
             own = router.route(portal, face)

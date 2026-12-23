@@ -14,27 +14,10 @@
 /data/raw/gtfs/*
 !/data/raw/gtfs/gtfs_subway-2025.zip
 
-# Generated output stays local. Preserve nondeterministic model results,
-# their archives and their independent worker configurations.
-/outputs/*
-!/outputs/stations/
-/outputs/stations/*
-!/outputs/stations/station-results/
-!/outputs/stations/station-results-archive/
-!/outputs/stations/cache/
-!/outputs/stations/equipment-cache-config.json
-
-# Preserve topology hypotheses for the canonical citywide reconstruction.
-# Packet queues, derived status indexes and compiled graphs are regenerable.
-!/outputs/coverage/
-/outputs/coverage/*
-!/outputs/coverage/reconstruction-citywide/
-/outputs/coverage/reconstruction-citywide/*
-!/outputs/coverage/reconstruction-citywide/topology-resolution/
-/outputs/coverage/reconstruction-citywide/topology-resolution/*
-!/outputs/coverage/reconstruction-citywide/topology-resolution/cache/
-!/outputs/coverage/reconstruction-citywide/topology-resolution/archive/
-!/outputs/coverage/reconstruction-citywide/topology-resolution/config.json
+# Generated graphs, inspectors, packet queues and derived status are disposable.
+# Persistent research artifacts live under data/inference/.
+/outputs/
+/data/inference/topology/failures/
 
 # Local tooling and transient files.
 .DS_Store

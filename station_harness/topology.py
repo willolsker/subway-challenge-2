@@ -7,8 +7,9 @@ from pyproj import Transformer
 from shapely import from_wkt
 
 from compile import normalize_mrn, read_csv
-from harness import apply_packets, digest, read_packet, validate_answers
-from pilots.grand_st import pilot
+from artifacts import digest
+from reviewed_packets import apply_packets, read_packet, validate_answers
+import grand_st
 from routing import validate_cost
 
 US_FOOT_M = 1200 / 3937
@@ -163,9 +164,9 @@ def equipment_candidates(paths, local, portal_records):
 
 
 def import_grand(topology, data, record, source_index, assets):
-    reference = pilot.HERE / "reference.json"
+    reference = grand_st.REFERENCE
     try:
-        result = pilot.run(data, None, json.loads(reference.read_text()), baseline=record)
+        result = grand_st.run(data, json.loads(reference.read_text()), baseline=record)
     except (ValueError, StopIteration) as exc:
         topology.claims.append({"id": "L12:pilot-input", "status": "conflicting", "kind": "pilot_inputs",
                                 "evidence": ["grandReview"], "reason": str(exc)})

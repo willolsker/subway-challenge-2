@@ -6,9 +6,9 @@ The solver overlays dated NYC Subway GTFS calls on the station harness's directe
 
 | Input | Use and limits |
 | --- | --- |
-| Station roster and compiled station complexes | Supply stable station, complex and GTFS parent IDs, names, and coordinates. The local roster has 445 complexes, 496 member records and equipment notes for 135 complexes. The dated regular feed joins cleanly to all required NYC Subway stations. |
+| Station roster and compiled station complexes | Supply stable station, complex and GTFS parent IDs, names, and coordinates. The local roster has 445 complexes, 496 member records and equipment notes for 156 complexes (after station-ID normalization). The dated regular feed joins cleanly to all required NYC Subway stations. |
 | Entrance CSV, station envelopes, and Track LRS | The compiler places entrances and clips candidate tracks to envelopes. The solver uses station coordinates for provisional cost bounds and mapped entrance and exit coordinates for the targeted reconstruction. Track clips and envelope matches supply no platform assignments or paid passages. |
-| Equipment notes, amenity CSV, reviewed layouts and walks | The compiler uses equipment notes and source-reviewed layouts to establish physical transitions where supported. General amenities do not establish walk paths. The legacy station worker results and its cache remain outside the solver. |
+| Equipment notes, amenity CSV, reviewed layouts and walks | The compiler uses equipment notes and source-reviewed layouts to establish physical transitions where supported. General amenities do not establish walk paths. The frozen legacy station worker results in `data/inference/legacy/` remain outside the solver. |
 | Existing coverage output | The December 8, 2026 reports used the local inventory because the compiler had no matching feed. The citywide report had 270 reviewed directed transitions and no timed check with measured or bounded walking cost. |
 | Downloaded GTFS | The pinned regular archive in `data/raw/gtfs/` covers August 11–November 1, 2025. The two supplemented archives were inventoried. The experiments use the regular archive, SHA-256 `268af523e9a4ffa3a6ae43958893a4559fbaa19f8d1596ed89ad730e7444ede1`. Physical inputs include later snapshots and reviews, so their use with a historical timetable is exploratory. |
 
@@ -29,8 +29,8 @@ python3 -B subway_solver/run.py "$out/city/compiled" --next-day "$out/city/2025-
 python3 -B subway_solver/run.py "$out/L/compiled" --check "$out/L/result.json"
 python3 -B subway_solver/run.py "$out/city/compiled" --next-day "$out/city/2025-10-16" --check "$out/city/result.json"
 python3 -B -m unittest discover -s subway_solver -v
-python3 -B -m unittest discover -s station_harness -p test_coverage.py -v
-python3 -B station_harness/pilots/grand_st/pilot.py --out /tmp/subway-solver-grand-st.json
+python3 -B -m unittest discover -s station_harness -v
+python3 -B station_harness/grand_st.py --out /tmp/subway-solver-grand-st.json
 ```
 
 The run exits with status 1 if the baseline leaves targets unvisited. It still exports the partial route and missing IDs. Open either `inspector.html` locally to inspect each ride, its first visits, preceding transfer, modeled fare events, and connection margin. The map draws straight lines through station coordinates in call order. Each result JSON includes exact trips and call indices, physical path edge IDs where available, transfer time assumptions, and the ranked transfer list.

@@ -8,9 +8,11 @@ A proof-of-concept NYC Subway Challenge planner. The station harness compiles ph
 - `subway_solver/`: timetable graph, search, replay, experiments, inspector, and tests.
 - `data/manifest.json`: fingerprints for the existing input snapshots.
 - `data/raw/`: versioned historical input snapshots, including the GTFS archive; unused amenities and unpinned downloads stay local.
-- `outputs/`: ignored generated graphs, runs and inspectors, with exceptions for model inference caches, archives and configurations.
+- `data/inference/`: persistent model hypotheses and frozen historical inference snapshots.
+- `outputs/`: ignored, regenerable graphs, runs, status indexes and inspectors.
 - `examples/results/`: selected L and citywide results from the historical proof of concept.
-- `docs/`: coverage report and implementation handoff.
+- `examples/reconstruction/`: selected historical reconstruction fixtures.
+- `docs/archive/`: dated reports and historical pilot documentation.
 
 ## Setup
 
@@ -24,14 +26,14 @@ python -m pip install -r station_harness/requirements.txt
 
 ### Restore input data
 
-The required snapshots in `data/raw/` are eligible for Git tracking. To reproduce the published results, use the **exact snapshots** listed in `data/manifest.json`, restoring any missing files from your backup into the following locations. The original historical GTFS ZIP was copied from `~/Downloads/gtfs_subway.zip`.
+The required snapshots in `data/raw/` are versioned in Git. To reproduce the published results, use the **exact snapshots** listed in `data/manifest.json`, restoring any missing files from your backup into the following locations. The original historical GTFS ZIP was copied from `~/Downloads/gtfs_subway.zip`.
 
 ```text
 data/raw/
 ├── MTA_Subway_Stations.csv
 ├── MTA_Subway_Entrances_and_Exits__2024_20261208.csv
 ├── MTA_Subway_and_Rail_Station_Envelopes_20261208.csv
-├── MTA_Subway_Station_Amenities__Beginning_May_2026.csv
+├── MTA_Subway_Station_Amenities__Beginning_May_2026.csv  (optional, ignored)
 ├── export.csv
 ├── Subways_Track_LRS.gdb/
 └── gtfs/gtfs_subway-2025.zip
@@ -74,14 +76,32 @@ The manifest also lists the original per-file hashes for the track geodatabase. 
 
 ## Run
 
+The two active station entry points are the offline coverage compiler and the
+opt-in topology resolver.
+
 ```sh
-python3 station_harness/harness.py
-# Offline citywide reconstruction, cache reconciliation and resolution packets
-python3 station_harness/coverage_pipeline.py --citywide --date 2025-10-15 --gtfs data/raw/gtfs/gtfs_subway-2025.zip --station-cache outputs/stations --out outputs/coverage/reconstruction-citywide
-python3 station_harness/coverage_pipeline.py --date 2025-10-15 --gtfs data/raw/gtfs/gtfs_subway-2025.zip --route L --out outputs/solver/L/compiled
-python3 subway_solver/run.py outputs/solver/L/compiled --out outputs/solver/L
+feed=data/raw/gtfs/gtfs_subway-2025.zip
+city=outputs/coverage/reconstruction-citywide
+cache=data/inference/topology
+
+# Compile dated citywide geometry and prepare topology questions (zero model calls).
+python3 -B station_harness/coverage_pipeline.py --citywide --date 2025-10-15 \
+  --gtfs "$feed" --resolution-cache "$cache" --out "$city"
+# Inspect existing topology status, or add --run --packet <id> --max-calls 1 for a bounded model run.
+python3 -B station_harness/resolve.py "$city" --resolution-cache "$cache"
+
+# L-line solver and offline regressions.
+python3 -B station_harness/coverage_pipeline.py --date 2025-10-15 --gtfs "$feed" --route L --out outputs/solver/L/compiled
+python3 -B subway_solver/run.py outputs/solver/L/compiled --out outputs/solver/L
 python3 -B -m unittest discover -s subway_solver -v
-python3 -B -m unittest discover -s station_harness -p test_coverage.py -v
+python3 -B -m unittest discover -s station_harness -v
 ```
 
-The harness accepts `--data` for a different input directory and `--out` for outputs. See the [station harness README](station_harness/README.md) and [solver README](subway_solver/README.md) for citywide and replay commands. Some coverage tests require the local MTA inputs. Git ignore exceptions preserve the equipment-worker cache, current results, content-addressed archive and configuration under `outputs/stations/`, as well as topology resolver caches, archives and configuration under `outputs/coverage/reconstruction-citywide/topology-resolution/`. These nondeterministic results are not verified topology. Generated reconstruction files remain ignored; selected milestone versions can be saved under `examples/reconstruction/`. The citywide `station-inventory.jsonl` distinguishes deterministic geometry, legacy equipment inference, and topology resolution. Model calls require explicit `--run`; see the station harness README for the independent resolver.
+Supply the same `--resolution-cache` to the compiler and resolver to share
+persistent hypotheses across fresh output directories. Omit it for independent,
+disposable experiments. Historical equipment-worker results are frozen in
+`data/inference/legacy/`; optionally add `--legacy-inference data/inference/legacy`
+to the compiler to inspect matching historical results without changing them.
+Neither historical notes nor model hypotheses automatically become graph edges.
+See the [station harness README](station_harness/README.md) and
+[solver README](subway_solver/README.md) for the schema, citywide replay and limitations.

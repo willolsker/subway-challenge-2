@@ -13,94 +13,44 @@ The station pipeline has three independent stages:
    optionally ask a model to resolve them. Hypotheses require review and do not
    automatically become graph transitions.
 
-The preferred full offline run (including legacy cache reconciliation) is:
+## Current workflow
 
 ```sh
-python3 station_harness/coverage_pipeline.py --citywide --date 2025-10-15 \
-  --gtfs data/raw/gtfs/gtfs_subway-2025.zip \
-  --station-cache outputs/stations --out outputs/coverage/reconstruction-citywide
+feed=data/raw/gtfs/gtfs_subway-2025.zip
+city=outputs/coverage/reconstruction-citywide
+cache=data/inference/topology
+python3 -B station_harness/coverage_pipeline.py --citywide --date 2025-10-15 \
+  --gtfs "$feed" --resolution-cache "$cache" --out "$city"
+python3 -B station_harness/resolve.py "$city" --resolution-cache "$cache"
 ```
 
-The legacy compiler and curated text-packet reviewer remain available:
+The coverage compiler performs zero model calls. The resolver calls a model
+only with explicit `--run`. Both commands accept the same persistent
+`--resolution-cache` directory; without it, the generated compilation contains
+an independent, disposable resolver cache. The legacy notes-only extraction
+worker and excerpt-review CLI are retired. Reviewed source excerpts for Penn
+and Metropolitan–Lorimer remain in `evidence/`; the Penn reviewed patch is
+compiled deterministically via `reviewed_packets.py`, never from a live model.
 
-```sh
-python3 station_harness/harness.py
-python3 station_harness/harness.py --run --packet penn --max-calls 1
-python3 station_harness/harness.py --equipment-only  # offline refresh
-python3 station_harness/harness.py --equipment-only --run --max-calls 1
-```
+### Historical equipment inference
 
-**Behavior change:** `--all-stations` is now an alias for `--equipment-only`
-and is offline by default. A model call always requires explicit `--run`.
-The legacy equipment-only mode does not reconstruct stations and its proposals
-are not consumed as verified topology. The ordinary legacy compile also
-refreshes status and reapplies valid curated text-packet caches.
+The original model results, superseded records, configuration and prompt files
+are frozen in `data/inference/legacy/`. They remain unverified research
+artifacts. The optional compiler flag
+`--legacy-inference data/inference/legacy` inspects the active v2 snapshot
+against the original prompt fingerprint and current input records, without
+writing to the snapshot, restoring older answers, or scheduling jobs. Matching
+records retain their historical statuses. Incompatible records report
+`historical_snapshot_mismatch`; missing or uninspected results report
+`not_checked` (or `no_equipment_evidence` when no eligible notes exist).
+Historical `pending_inference` or `inference_failed` statuses are not an
+active work queue. The `station-inventory.jsonl` report distinguishes them
+from deterministic reconstruction and active topology resolution.
 
-The configured Kimi CLI defaults to `moonshot-ai/kimi-k2.7-code`; use
-`--model` or `KIMI_STATION_MODEL` for another configured alias.
-`--kimi` or `KIMI_BIN` locates an executable outside PATH for the legacy
-harness. Use `--workers`, `--max-calls`, and `--timeout` to bound legacy runs.
-Kimi requires its normal account and network configuration.
+## Station record schema
 
-## Current status and cache migration
-
-`outputs/stations/station-results/<complexId>.json` now contains the current
-legacy equipment-worker state, with its exact prompt/configuration fingerprint.
-Each offline refresh revalidates matching historical proposals and atomically
-archives superseded or malformed entries byte-for-byte to
-`station-results-archive/<complexId>/<sha256>.json` before writing the new state.
-Matching successful archived results can be restored after switching model
-configurations. The equipment worker's configuration is saved independently of
-the curated packet worker in `equipment-cache-config.json`.
-
-| Active equipment status | Meaning |
-| --- | --- |
-| `no_equipment_evidence` | No eligible in-service equipment notes, not “no station evidence”. |
-| `pending_inference` | Current notes/configuration have no compatible completed result. |
-| `equipment_proposals_ready` | Current, shape-validated nonempty notes-only proposals, not verified. |
-| `equipment_inference_empty` | A compatible model response explicitly contained no proposals. |
-| `inference_failed` | Current model job failed and is retryable under explicit `--run`. |
-| `inference_blocked` | Prompt exceeds the configured byte budget. |
-
-`equipment-status.jsonl` indexes these states. The reconstruction compiler
-adds `station-inventory.jsonl` (one row per scoped complex) with independent
-`deterministic`, `equipmentInference`, and `topologyResolution` objects,
-plus parent-level geometry and reviewed-face coverage. With no
-`--station-cache`, legacy equipment cache statuses are reported as
-`not_checked` rather than implicitly pending/completed. Supplying
-`--station-cache` refreshes the complete local roster's cache offline, even
-in a route-scoped run; the generated inventory is scoped to the stations in
-the compilation. Cache refresh does not submit model jobs.
-
-## Worker and cache
-
-Each evidence file is a small batch for one source or related source slices.
-The worker receives numbered excerpts and questions. The candidate graph changes
-stay in Python. Kimi returns the supporting excerpt IDs for each question, with
-an empty list for unsupported claims. Workers run independently in fresh
-directories with a short system prompt and zero tools. The default K2.7 Code
-model requires thinking. Other model aliases use no thinking by default. Use
-`--thinking` or `--no-thinking` to override the mode for a model. Calls,
-concurrency, payload bytes and timeouts have separate limits. The run log reports
-payload bytes. It does not estimate billed tokens.
-
-Successful answers are cached by prompt, model, thinking mode, and agent
-configuration. An offline run reapplies any cached answers. Worker errors
-are recorded in `runs.jsonl` and leave the failed packet retryable. Positive
-patches are validated locally before publication. The included Penn packet asks
-two negative controls about an in-fare passage and a purported published walking
-distance.
-
-## Output schema v1
-
-| File | Contents |
-| --- | --- |
-| `stations.jsonl` | One record for every source complex. Contains member stops, known nodes and edges, platform faces, equipment evidence and unresolved fields. |
-| `connectors.jsonl` | Graph records for supported connections between separate complexes. |
-| `sources.json` | Local filenames and external excerpt locators with SHA-256 hashes. |
-| `gap-queue.jsonl` | Remaining reconstruction gaps by complex and subject. |
-| `evidence-queue.jsonl` | Candidate statements with no positive answer, including negative controls. |
-| `runs.jsonl` | One receipt per supplied packet in this run. |
+The deterministic compiler retains the original node and face tuples alongside
+the authoritative directed transition graph.
 
 - Node tuple `[id, kind, stopId, level, lonLat, evidence]`.
 - Edge tuple `[from, to, mode, direction, fare, meters, evidence]`. A gate
@@ -118,9 +68,8 @@ proximity are used together to match an envelope. Unmatched or ambiguous
 envelopes stay in the gap queue. The Track LRS read uses planar lengths, ignores
 its measure dimension, and selects rows without an end date.
 
-This initial implementation uses curated source packets. Discovery of additional
-documents, automatic extraction of figure regions, full resolution of each
-platform approach, and GTFS-based boarding and fare policy are follow-on work.
+Additional source discovery, automatic extraction of figure regions, detailed
+platform approaches, and fare policy remain follow-on work.
 
 ## Service-date graph and coverage
 
@@ -131,13 +80,12 @@ The service date is a New York service day. GTFS times after midnight can exceed
 24:00 and are retained in seconds.
 
 ```sh
-python3 station_harness/coverage_pipeline.py --date 2026-12-08 --feed-kind regular --route L --out outputs/coverage/l
-python3 station_harness/coverage_pipeline.py --date 2026-12-08 --feed-kind regular --citywide --out outputs/coverage/citywide
-python3 -B -m unittest discover -s station_harness -p test_coverage.py -v
+python3 -B station_harness/coverage_pipeline.py --date 2025-10-15 --gtfs data/raw/gtfs/gtfs_subway-2025.zip --route L --out outputs/coverage/l
+python3 -B station_harness/coverage_pipeline.py --date 2025-10-15 --gtfs data/raw/gtfs/gtfs_subway-2025.zip --citywide --out outputs/coverage/citywide
+python3 -B -m unittest discover -s station_harness -v
 ```
 
-Add `--gtfs /path/to/gtfs_subway.zip` to either command for a dated run. For a
-supplemented archive pass `--feed-kind supplemented` explicitly. An absent
+For a supplemented archive pass `--feed-kind supplemented` explicitly. An absent
 archive, a date outside the archive calendar, and a scope with no active trips
 are reported as distinct reasons for fallback to the provisional local inventory.
 The citywide scope covers NYCT subway by default. `--include-sir` extends the
@@ -196,10 +144,13 @@ Costs apply per directed transition and are never derived from track lengths
 or from the GTFS minimum transfer time.
 
 `reviews/layouts.json` contains the source-located Canarsie station review.
-The Grand St fixture replays against the current local inputs. The published
+The Grand St reviewed layout (`reviews/grand_st.json`) and compiler
+(`grand_st.py`) replay against the current local inputs and are exercised by
+the coverage regression tests. Run `python3 -B station_harness/grand_st.py`
+for a standalone diagnostic built from raw data. The published
 Grand St street crossing uses both equipment alternate-route records and the
-identified elevator portals. The simulated crossing inside the legacy pilot
-remains a test fixture. The Penn packet uses independently reviewed excerpts.
+identified elevator portals. The simulated crossing inside the Grand St replay
+remains a test fixture, not a published path. The Penn packet uses independently reviewed excerpts.
 The documented Penn route can cross two subway gates while its fare-policy
 result and walking time remain open.
 
@@ -232,14 +183,8 @@ plan revision and exact figure or crop locator. The accepted input shape is
 }
 ```
 
-For text evidence review, opt in with `--model-packets station_harness/evidence`.
-The packet format is the legacy excerpt-and-candidate-question schema. The
-worker answers with supporting evidence IDs or an empty list. Use
-`--max-calls`, `--retries`, `--timeout`, and `--max-prompt-bytes` to bound
-work. Retries count toward the call limit. Accepted responses checkpoint
-under `cache/` and can be resumed in the same output directory. Results in
-`model-proposals/` require a reviewed source claim before graph publication.
-Workers do not run in an ordinary offline compile.
+Source-authored walk records and reviewed patches are deterministic inputs.
+Model hypotheses are handled by the separate topology resolver below.
 
 ## Deterministic reconstruction candidates
 
@@ -250,7 +195,8 @@ dated citywide experiment without replacing the historical solver outputs:
 
 ```sh
 python3 station_harness/coverage_pipeline.py --citywide --date 2025-10-15 \
-  --gtfs data/raw/gtfs/gtfs_subway-2025.zip --out outputs/coverage/reconstruction-citywide
+  --gtfs data/raw/gtfs/gtfs_subway-2025.zip \
+  --resolution-cache data/inference/topology --out outputs/coverage/reconstruction-citywide
 ```
 
 The new files referenced by `graph.json` are:
@@ -293,9 +239,8 @@ valid traversal-time bounds.
 No hypothesis in either file is a walking transition. The existing
 `transitions.jsonl`, `serviceBindings`, verified route checks and solver remain
 authoritative; no paid paths, grade, gate locations, step-free connections,
-or platform assignments are manufactured from geometry alone. A future
-review/inference stage can resolve the candidates before integrating them
-into the station graph.
+or platform assignments are manufactured from geometry alone. The resolver below generates hypotheses about these candidates. Independently
+reviewed evidence is still required before integrating transitions.
 
 Both equipment joins normalize numeric station MRNs (e.g. `021` → `21`).
 The legacy notes inventory retains shared-MRN assets once per complex
@@ -315,30 +260,36 @@ and equipment landing flags and notes. Full geometry stays in
 `reconstruction.jsonl`. Transfer packets retain the uncertainty around
 portal-to-portal paths and fare relationships.
 
-The compiler refreshes the topology resolver's current status with **zero**
-model calls. To inspect or optionally execute the prepared work:
+The compiler refreshes topology status with **zero** model calls. To inspect
+or optionally execute the prepared work:
 
 ```sh
-python3 station_harness/resolve.py outputs/coverage/reconstruction-citywide
-# Explicit opt-in: only a bounded pilot, with original model cache untouched.
-python3 station_harness/resolve.py outputs/coverage/reconstruction-citywide \
+city=outputs/coverage/reconstruction-citywide
+cache=data/inference/topology
+python3 -B station_harness/resolve.py "$city" --resolution-cache "$cache"
+# Explicit opt-in: a bounded run of one packet.
+python3 -B station_harness/resolve.py "$city" --resolution-cache "$cache" \
   --run --packet parent:R43 --max-calls 1
 ```
 
-Use `--model`, `--thinking`, `--kimi`, `--max-prompt-bytes` (default 32000)
-and `--timeout` to configure the resolver independently of the legacy worker.
+Use `--model`, `--thinking`, `--kimi` (or `KIMI_BIN`),
+`--max-prompt-bytes` (default 32000), and `--timeout` to configure the
+worker. The default model is `moonshot-ai/kimi-k2.7-code`; this requires
+a configured local Kimi CLI for live runs.
 The default run is an offline status refresh. A live run defaults to at most
-two calls; `--packet` can restrict those calls. The resolver accepts only the
-supplied question IDs, at most three distinct listed options per question,
-scoped evidence references and short reasons; an empty array abstains. Model
-results are cached by the entire packet, model, thinking and agent/system
-configuration, so changed inputs cannot retain an obsolete status. Prior
-compatible answers remain available in `topology-resolution/cache/`;
-failed attempts have distinct current receipts and are retryable.
-The current packet states in `topology-resolution/resolution-status.jsonl`
-are reflected in the unified station inventory and coverage report for the
-default resolver output directory; an alternate `--out` is independent.
+two calls; `--packet` can restrict those calls. The resolver accepts only
+supplied question IDs, up to three listed options per question, scoped
+evidence references and short reasons; an empty array abstains.
+
+Cache keys include the packet, model, thinking and agent/system configuration,
+so changed inputs cannot retain obsolete status. With the persistent cache
+selected, compatible hypotheses and their archives remain under
+`data/inference/topology/cache/` and `data/inference/topology/archive/`,
+independent of the compiled graph. Failed attempts are local, retryable
+receipts. Generated `topology-resolution/resolution-status.jsonl` is always
+written to the compilation's output directory unless `--out` is given;
+the default output updates the unified station inventory and coverage report.
 
 Model output is **hypotheses requiring review**, not verified facts, distances,
-times, paid paths or station edges. No hypothesis is published into the routing
-graph. The older equipment extraction cache is independent of this resolver.
+times, paid paths or station edges. No hypothesis is automatically published
+into the routing graph.

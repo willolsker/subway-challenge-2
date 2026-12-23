@@ -6,7 +6,7 @@ from collections import defaultdict
 from datetime import date
 from zipfile import ZipFile
 
-from harness import digest
+from artifacts import digest
 
 
 def rows(archive, name, required=False):

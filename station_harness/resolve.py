@@ -1,13 +1,14 @@
 """Prepare or explicitly execute topology-hypothesis packets; no graph promotion."""
 import argparse
 import json
+import os
 import subprocess
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 
 from artifacts import compact, jsonl, write_bytes, write_text
-from harness import MODEL, model_response, positive
+from model_client import MODEL, model_response, positive
 from resolution import resolution_key, validate_hypotheses
 from inventory import refresh_resolution_inventory
 
@@ -16,8 +17,8 @@ MAX_PROMPT_BYTES = 32000
 
 
 def configure(args):
-    """Keep topology resolver configuration independent of legacy workers."""
-    path = args.out / "config.json"
+    """Load the topology worker configuration from its persistent cache."""
+    path = args.cache_dir / "config.json"
     saved = json.loads(path.read_text()) if path.exists() else {}
     args.model = args.model or saved.get("model", MODEL)
     if args.thinking is None:
@@ -38,6 +39,7 @@ def archive(out, path):
 
 
 def check_packets(args, packets):
+    args.cache_dir = getattr(args, "cache_dir", None) or args.out
     configure(args)
     system = (HERE / "resolution-system.md").read_text()
     args.agent_file = HERE / "resolution-agent.yaml"
@@ -50,8 +52,8 @@ def check_packets(args, packets):
     statuses, calls = [], 0
     for packet in packets:
         key = resolution_key(packet, args.model, args.thinking, system, agent)
-        path = args.out / "cache" / (key + ".json")
-        failure = args.out / "failures" / (key + ".json")
+        path = args.cache_dir / "cache" / (key + ".json")
+        failure = args.cache_dir / "failures" / (key + ".json")
         prompt = compact(packet)
         receipt = {"id": packet["id"], "key": key, "promptBytes": len(prompt.encode()),
                    "questions": len(packet["questions"]), "status": "pending_topology_resolution"}
@@ -63,7 +65,7 @@ def check_packets(args, packets):
                     raise ValueError("cache fingerprint mismatch")
                 answers = validate_hypotheses(raw["answers"], packet)
             except (ValueError, TypeError, KeyError, AttributeError):
-                archive(args.out, path)
+                archive(args.cache_dir, path)
                 path.unlink()
         if answers is None and receipt["promptBytes"] > args.max_prompt_bytes:
             receipt["status"] = "prompt_too_large"
@@ -75,7 +77,7 @@ def check_packets(args, packets):
             if args.run and calls < args.max_calls and (not args.packet or packet["id"] in args.packet):
                 calls += 1
                 if failure.exists():
-                    archive(args.out, failure)
+                    archive(args.cache_dir, failure)
                     failure.unlink()
                 try:
                     raw, _ = model_response(prompt, args)
@@ -97,9 +99,9 @@ def check_packets(args, packets):
     return statuses, calls
 
 
-def refresh_resolution(packets, out):
+def refresh_resolution(packets, out, *, cache_dir=None):
     """Refresh against the emitted packet fingerprints without invoking a model."""
-    args = argparse.Namespace(out=out, model=None, thinking=None, max_prompt_bytes=None,
+    args = argparse.Namespace(out=out, cache_dir=cache_dir, model=None, thinking=None, max_prompt_bytes=None,
                               packet=None, run=False, max_calls=0)
     statuses, calls = check_packets(args, packets)
     assert calls == 0
@@ -119,12 +121,14 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("compiled", type=Path)
-    parser.add_argument("--out", type=Path)
+    parser.add_argument("--out", type=Path, help="Destination for generated status.")
+    parser.add_argument("--resolution-cache", dest="cache_dir", type=Path,
+                        help="Persistent topology cache directory; defaults to the generated status directory.")
     parser.add_argument("--run", action="store_true", help="explicitly call Kimi; otherwise only refresh status")
     parser.add_argument("--packet", action="append", help="restrict model calls to these packet IDs")
     parser.add_argument("--model")
     parser.add_argument("--thinking", action=argparse.BooleanOptionalAction)
-    parser.add_argument("--kimi", default="kimi")
+    parser.add_argument("--kimi", default=os.environ.get("KIMI_BIN", "kimi"))
     parser.add_argument("--timeout", type=positive, default=120)
     parser.add_argument("--max-calls", type=positive, default=2)
     parser.add_argument("--max-prompt-bytes", type=positive)

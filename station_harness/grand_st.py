@@ -1,21 +1,21 @@
-"""Replay the curated Grand St (L) example on the project's MTA downloads."""
+"""Compile and regression-check the reviewed Grand St (L) layout."""
 import argparse
 from collections import defaultdict, deque
 from copy import deepcopy
 import json
 from pathlib import Path
-import sys
 
 from shapely import from_wkt
 from shapely.geometry import Point
 from shapely.ops import unary_union
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-sys.path.insert(0, str(ROOT / "station_harness"))
+ROOT = HERE.parent
+REFERENCE = HERE / "reviews" / "grand_st.json"
 
-from compile import prepare_spatial, read_csv, sources
-from harness import apply_packets, write_text
+from compile import compile_stations, prepare_spatial, read_csv, sources
+from artifacts import write_text
+from reviewed_packets import validate_graph
 
 # NYC State Plane EPSG:2263 is in US survey feet.
 METERS_PER_FOOT = 1200 / 3937
@@ -62,15 +62,15 @@ def fare_path(graph, start, goal, *, paid, elevator_only=False, street=None):
     return None
 
 
-def run(data, compiled, review, *, baseline=None):
+def run(data, review, *, baseline=None):
     complex_id, stop_id = review["id"], review["stop"]
     if baseline is None:
-        with (compiled / "stations.jsonl").open() as file:
-            baseline = next(row for row in map(json.loads, file) if row["id"] == complex_id)
+        records, _ = compile_stations(data)
+        baseline = records[complex_id]
     graph = deepcopy(baseline)
     stop, = graph["stops"]
     require(stop["id"] == stop_id and not graph["edges"] and not graph["faces"],
-            "Expected the notes-only Grand St baseline. Use an unpatched compiler output.")
+            "Expected an unpatched Grand St source record.")
 
     paths = sources(data)
     project, envelopes, network = prepare_spatial(paths)
@@ -154,7 +154,7 @@ def run(data, compiled, review, *, baseline=None):
         [stop_id, "physical_portal_landing_positions", "logical_landings_only"],
         [stop_id, "opposite_direction_street_walk", "requires_pedestrian_network"],
     ]
-    apply_packets({complex_id: graph}, [], {})
+    validate_graph({complex_id: graph})
 
     verified = []
     for portal, (_, direction, code) in review["portals"].items():
@@ -179,8 +179,6 @@ def run(data, compiled, review, *, baseline=None):
                 "A route via the street must cross both fare boundaries")
         verified.extend(["no-in-station-reversal", "street-reversal-exit-and-enter"])
 
-    result_path = compiled / "station-results" / f"{complex_id}.json" if compiled else None
-    previous = json.loads(result_path.read_text()) if result_path and result_path.exists() else {}
     return {
         "station": graph,
         "boarding": review["directions"],
@@ -200,9 +198,7 @@ def run(data, compiled, review, *, baseline=None):
             for key in ("tracks", "equipment", "portals")
         }},
         "trackAssignmentStatus": "geometry_inference_corroborated_by_directional_elevators",
-        "baseline": {"modelStatus": previous.get("status", "missing"),
-                     "modelProposals": len(previous.get("proposals", [])),
-                     "routableEntrances": 0, "boardingFaces": len(baseline["faces"])},
+        "baseline": {"routableEntrances": 0, "boardingFaces": len(baseline["faces"])},
         "checks": dict(sorted((name, verified.count(name)) for name in set(verified))),
     }
 
@@ -210,11 +206,10 @@ def run(data, compiled, review, *, baseline=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=ROOT / "data" / "raw")
-    parser.add_argument("--compiled", type=Path, default=ROOT / "outputs" / "stations")
     parser.add_argument("--out", type=Path, default=ROOT / "outputs" / "grand-st-graph.json")
     args = parser.parse_args()
-    review = json.loads((HERE / "reference.json").read_text())
-    result = run(args.data, args.compiled, review)
+    review = json.loads(REFERENCE.read_text())
+    result = run(args.data, review)
     write_text(args.out, json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(f'{len(result["approaches"])} mapped approaches, {len(result["station"]["faces"])} '
           f'boarding faces, {sum(result["checks"].values())} routing checks passed.')

@@ -59,6 +59,26 @@ class ResolutionTests(unittest.TestCase):
                                  "pending_topology_resolution")
             self.assertEqual(len(list((output / "cache").glob("*.json"))), 1)
 
+    def test_persistent_cache_survives_fresh_compilation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            compiled = root / "first-compile"
+            output = compiled / "topology-resolution"
+            persistent = root / "persistent"
+            jsonl(compiled / "resolution-packets.jsonl", [PACKET])
+            args = argparse.Namespace(compiled=compiled, out=output, cache_dir=persistent,
+                                      model=None, thinking=None, max_prompt_bytes=None,
+                                      packet=None, run=True, max_calls=1, timeout=1)
+            with patch("resolve.model_response", return_value=(ANSWER, 100)):
+                self.assertEqual(run(args), 0)
+            self.assertFalse((output / "cache").exists())
+            self.assertEqual(len(list((persistent / "cache").glob("*.json"))), 1)
+            regenerated = root / "fresh-compile" / "topology-resolution"
+            with patch("resolve.model_response", side_effect=AssertionError("unexpected model call")):
+                self.assertEqual(refresh_resolution([PACKET], regenerated, cache_dir=persistent)[0]["status"],
+                                 "hypotheses_require_review")
+            self.assertTrue((regenerated / "resolution-status.jsonl").exists())
+
     def test_failure_remains_visible_offline(self):
         with tempfile.TemporaryDirectory() as tmp:
             compiled = Path(tmp)
