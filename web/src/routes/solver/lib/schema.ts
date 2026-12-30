@@ -1,0 +1,40 @@
+export type Scope = 'L' | 'city'
+export type Status = 'queued' | 'loading' | 'running' | 'completed' | 'partial' | 'cancelled' | 'failed'
+export interface Options { scope: Scope; ready: number; start: string; width: number; maxSeconds: number; inferred: boolean; seedIncumbent: boolean }
+export interface Run {
+  id: string; status: Status; options: Options; createdAt: string; finishedAt?: string
+  phase?: string; dates?: string[]; required?: number; error?: string; reason?: string
+  transferCounts?: Record<string, number>
+}
+export interface Direction { parent: string; target: string | null; complexId: string | null; canBoard: boolean; name: string; routes: string[] }
+export interface Station { id: string; target: string | null; name: string; lonLat: [number, number] | null; complexId: string | null }
+export interface Network { stations: Station[]; directions: Record<string, Direction>; edges: [string, string][]; required: number }
+export interface Movement {
+  low: number; high: number; floor: number; source: string; path: string[]; gates: string[]; evidence: string[]
+  complexId?: string; predictionHash?: string; batch?: string; fromPlatform?: string; toPlatform?: string
+}
+export interface Transfer { from: string; to: string; marginS: number; waitS: number; timeS: number; movement: Movement }
+export interface Leg {
+  trip: string; board: number; alight: number; route: string; from: string; to: string;
+  depart: number; arrive: number; new: string[]; calls: string[]; callTimes: [number, number][]; transfer: Transfer | null
+}
+export interface Visit { target: string; stop: string; trip: string; time: number }
+export interface Itinerary {
+  start: string; strategy?: 'beam' | 'greedy' | 'beam_rollout'; required: number; visited: number; missing: string[]; ready: number;
+  depart: number; arrive: number; elapsedS: number; legs: Leg[]; visits: Visit[]; transferCounts: Record<string, number>
+}
+export interface Summary {
+  sequence: number; depth: number; expanded: number; generated: number; beamSize: number; runtimeS: number
+  score: number | null; frontierCoverage: number; partialVisited: number; completeElapsedS: number | null
+}
+export interface Checkpoint extends Omit<Summary, 'partialVisited' | 'completeElapsedS'> { partial: Itinerary | null; complete: Itinerary | null }
+export const active = (run: Run | null | undefined) => !!run && ['queued', 'loading', 'running'].includes(run.status)
+export const clock = (seconds: number) => {
+  const day = Math.floor(seconds / 86400)
+  const minutes = Math.floor((seconds % 86400) / 60)
+  return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}${day ? ' +' + day + 'd' : ''}`
+}
+export const duration = (seconds: number) => {
+  const n = Math.round(seconds)
+  return n >= 3600 ? `${Math.floor(n / 3600)}h ${Math.floor(n % 3600 / 60)}m` : n >= 60 ? `${Math.floor(n / 60)}m ${n % 60}s` : `${n}s`
+}

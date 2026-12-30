@@ -61,10 +61,17 @@ def scan(graph, time, start, remaining, previous=None):
     return best[1] if best else ()
 
 
-def solve(graph, start_time, start_platforms, *, extend=True):
+def solve(graph, start_time, start_platforms, *, extend=True, prefix=()):
+    """Greedy construction, optionally completing an independently valid prefix."""
     remaining = graph.required.copy()
-    legs = []
+    legs = list(prefix)
     time, start = start_time, tuple(start_platforms)
+    for leg in legs:
+        remaining -= public_targets(graph, graph.trips[leg.trip], leg.board, leg.alight)
+    if legs:
+        last = legs[-1]
+        trip = graph.trips[last.trip]
+        time, start = trip.times[last.alight][0], trip.calls[last.alight][0]
     while remaining:
         patch = scan(graph, time, start, remaining, legs[-1] if legs else None)
         if not patch:
@@ -137,12 +144,17 @@ def replay(graph, legs, start_time, start_platforms):
             movement = graph.moves[previous].get(start)
             if movement is None:
                 raise ValueError(f"No transfer {previous} to {start}")
-            face = graph.faces.get(previous)
+            inferred = movement.source in ("inferred_paid", "inferred_reentry")
+            face = movement.fromPlatform if inferred else graph.faces.get(previous)
             gates = []
             for key in movement.path:
                 edge = graph.edges[key]
-                if edge["status"] != "observed" or edge["from"] != face:
+                if edge["status"] != ("inferred" if inferred else "observed") or edge["from"] != face:
                     raise ValueError(f"Broken physical path at {key}")
+                if inferred and (edge["record"] != movement.complexId or
+                                 (not edge["gateEvent"] and edge["fare"] !=
+                                  ("public" if len(gates) == 1 else "paid"))):
+                    raise ValueError(f"Invalid inferred fare path at {key}")
                 face = edge["to"]
                 if edge["gateEvent"]:
                     gates.append(edge["gateEvent"])
@@ -150,6 +162,9 @@ def replay(graph, legs, start_time, start_platforms):
                 face != graph.faces.get(start) or tuple(gates) != movement.gates
             ):
                 raise ValueError(f"Physical path endpoints or gate sequence mismatch {leg}")
+            if inferred and (face != movement.toPlatform or tuple(gates) != movement.gates
+                             or tuple(gates) not in ((), ("exit", "enter"))):
+                raise ValueError(f"Inferred path endpoints or gate sequence mismatch {leg}")
             seconds = movement.duration(graph.crowd)
             margin = dep - time - seconds
             if margin < -1e-8:

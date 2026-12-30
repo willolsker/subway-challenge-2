@@ -1,0 +1,15 @@
+.panel { padding: 17px 0; border-top: 1px solid var(--line); }
+.heading { display: flex; justify-content: space-between; align-items: center; }
+.heading h2 { font-size: 13px; font-weight: 650; margin: 0 0 10px; }
+.heading button { padding: 0; color: var(--accent); font-size: 12px; }
+.fields { display: grid; gap: 8px; }
+.fields label { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; gap: 4px; }
+.fields span { color: var(--muted); font-size: 12px; }
+.fields select { width: 100%; min-width: 0; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 8px; }
+.muted { font-size: 12px; color: var(--muted); margin: 9px 0 0; }
+.result { color: var(--accent); font-weight: 600; margin: 12px 0 8px; }
+.steps { list-style: none; padding: 0; margin: 0; max-height: 200px; overflow: auto; }
+.steps li { border-left: 2px solid #8aac9b; margin-left: 4px; }
+.steps button { display: flex; flex-direction: column; align-items: start; width: 100%; text-transform: capitalize; padding: 4px 10px; text-align: left; }
+.steps button:hover { background: var(--accent-soft); }
+.steps small { font-size: 11px; color: var(--muted); text-transform: none; overflow-wrap: anywhere; }
