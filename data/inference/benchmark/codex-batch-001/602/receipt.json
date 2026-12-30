@@ -1,0 +1,19 @@
+{
+  "id": "602",
+  "bundle": "4fc331dd2a37b433b934e765b1b86d7a11f94faa2f8623f965b8c6c4d8815143",
+  "status": "unverified_hypothesis",
+  "predictionSha256": "8dc1639f5b139bc57319729dc8410220938bb4a8b93d92f162d321022b1c04e8",
+  "metrics": {
+    "backend": "codex-cli",
+    "elapsedS": 145.09,
+    "effort": "high",
+    "model": null,
+    "usage": {
+      "input_tokens": 266630,
+      "cached_input_tokens": 241191,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 5247,
+      "reasoning_output_tokens": 816
+    }
+  }
+}

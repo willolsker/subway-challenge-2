@@ -110,3 +110,125 @@ Every arm must submit one file per selected complex. Use `--ids` on compare
 to select a subset. Changed bundles, missing predictions and invalid graphs
 fail the comparison. Keep reference data and reports outside worker directories.
 Persist expensive hypotheses under data/inference and regenerable runs under outputs.
+
+## Codex reconstruction batch (unverified hypotheses)
+
+`codex_batch.py` prepares a deterministic queue using the same blind v1
+evidence exporter. Batch 001 selects every remaining multi-parent complex
+plus 50 underground, 30 elevated, and 15 other single-parent complexes,
+round-robin across route/structure strata. The six pilot predictions are
+excluded. The manifest freezes the selected complexes, input digests, prompt
+digest, and remaining queue; rerunning preparation is idempotent and refuses
+changed inputs. Generated worker directories are ignored; the manifest,
+predictions and receipts are persistent under `data/inference/benchmark/`.
+
+From the repository root:
+
+```sh
+python3 -B station_benchmark/codex_batch.py prepare outputs/coverage/reconstruction-citywide
+python3 -B station_benchmark/codex_batch.py status --next 12
+
+# Start independent, non-interactive Codex sessions (requires normal local CLI
+# access and authentication; does not run reference comparisons).
+python3 -B station_benchmark/codex_batch.py run --workers 3 --max-calls 12
+# Resume, skipping collected/pending-output and failed jobs.
+python3 -B station_benchmark/codex_batch.py run --workers 3 --max-calls 128
+# Retry failed sessions without existing predictions.
+python3 -B station_benchmark/codex_batch.py run --retry --workers 3 --max-calls 128
+```
+
+The executable defaults to `codex` on PATH or the macOS desktop app's bundled
+binary; override with `run --codex PATH`. Each CLI invocation starts an
+ephemeral session outside the repository, ignores user configuration, uses
+workspace-write sandboxing with approvals disabled, and receives only the
+station task files as its initial working directory. This is context isolation,
+not a guarantee of read isolation from the host filesystem. Model selection defaults to Codex's CLI default;
+`--model` pins a specific accessible model. The runner requests low,
+medium or high reasoning effort based on deterministic evidence complexity.
+CLI usage metrics are retained when the JSON event stream provides them.
+Normal local CLI permissions are required; the nested CLI could not initialize
+in the restricted desktop agent environment. If the CLI reports
+`failed to decode models response` (for example, an unknown reasoning-effort
+variant `max`), the bundled CLI is incompatible with the current model
+catalog. Install a current standalone CLI from a normal terminal:
+
+```sh
+npm install -g @openai/codex@latest
+codex --version
+python3 -B station_benchmark/codex_batch.py run --codex "$(command -v codex)" --retry --workers 1 --max-calls 1
+# Once a single worker succeeds, resume the remainder:
+python3 -B station_benchmark/codex_batch.py run --codex "$(command -v codex)" --retry --workers 8 --max-calls 128
+```
+
+Catalog decoding failures now stop launching new jobs immediately; in-flight
+workers are allowed to finish. Previously collected predictions are preserved.
+
+Native fresh-context agents can use the equivalent work directory:
+
+```text
+outputs/benchmark/codex-batch-001/<complex-id>/
+```
+
+Read `task.md` and `summary.json` first; inspect the unmodified full
+`evidence.json` or `plan.svg` only where needed. The summary deduplicates
+identical track coordinate arrays within the complex, retaining parent and
+track IDs; includes bearings, track bounds, sampled nearest track distances,
+portal coordinates, equipment and schedule constraints; and does not make
+topology decisions. A summary may omit detail, so the raw evidence remains
+authoritative. Native agents share the surrounding workspace: isolation is
+instruction-level, not a read-access boundary. Each must write only
+`prediction.json` in its assigned directory.
+
+```sh
+python3 -B station_benchmark/codex_batch.py collect
+python3 -B station_benchmark/codex_batch.py status --next 12
+```
+
+The collector checks unchanged inputs, station identity, JSON contract, and
+references to input IDs, but **does not evaluate factual correctness or
+compare with existing reviews**. Invalid outputs remain in the ignored
+worker directory for diagnosis; move them aside before retrying. No batch
+prediction is published into the station or solver graph. Each accepted
+prediction is explicitly recorded as an unverified hypothesis.
+
+### Batch 002: finish the frozen citywide inventory
+
+Batch 002 is the exact 290-complex deferred queue from completed Batch 001.
+It excludes the six pilot complexes and all 128 collected Batch 001
+complexes. Preparation checks the prior manifest's partition of the inventory,
+revalidates every prior batch prediction against the current evidence and
+checks its receipt digest. It preserves the original worker inputs and
+predictions. A digest of Batch 001's manifest is recorded in Batch 002.
+The following is safe to rerun with unchanged inputs:
+
+```sh
+python3 -B station_benchmark/codex_batch.py \
+  --batch data/inference/benchmark/codex-batch-002 \
+  --work outputs/benchmark/codex-batch-002 \
+  prepare outputs/coverage/reconstruction-citywide \
+  --remaining-from data/inference/benchmark/codex-batch-001
+```
+
+Use the same explicit batch/work directories for every operation (otherwise
+the CLI defaults to Batch 001):
+
+```sh
+python3 -B station_benchmark/codex_batch.py \
+  --batch data/inference/benchmark/codex-batch-002 \
+  --work outputs/benchmark/codex-batch-002 \
+  run --workers 8 --max-calls 290
+
+python3 -B station_benchmark/codex_batch.py \
+  --batch data/inference/benchmark/codex-batch-002 \
+  --work outputs/benchmark/codex-batch-002 \
+  status --next 12
+```
+
+Use `run --retry --workers 8 --max-calls 290` with the same global
+arguments if failures remain. `--max-calls` now caps the number of eligible
+jobs dispatched per invocation (rather than merely documenting a cap).
+Start with a smaller value if desired. Batch 002 uses the same task contract
+and blind evidence exporter as Batch 001. All submissions remain unverified.
+
+See [connectivity repair plan](connectivity-repair-plan.md) for the targeted
+audit after the initial batches.

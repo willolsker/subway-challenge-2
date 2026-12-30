@@ -5,7 +5,7 @@ A proof-of-concept NYC Subway Challenge planner. The station harness compiles ph
 ## Repository layout
 
 - `station_harness/`: station and service compiler, reviewed evidence, routing, and tests.
-- [Station benchmark](station_benchmark/README.md) compares blind per-complex agent reconstructions with a track-spacing baseline. Includes six replayable proposals and a separate graph validator.
+- [Station benchmark](station_benchmark/README.md) compares blind per-complex agent reconstructions with a track-spacing baseline. Includes six replayable proposals and a separate graph validator. The [Codex batch runner](station_benchmark/README.md#codex-reconstruction-batch-unverified-hypotheses) prepares and resumes a larger independent reconstruction arm without factual verification.
 - `subway_solver/`: timetable graph, search, replay, experiments, inspector, and tests.
 - `data/manifest.json`: fingerprints for the existing input snapshots.
 - `data/raw/`: versioned historical input snapshots, including the GTFS archive; unused amenities and unpinned downloads stay local.

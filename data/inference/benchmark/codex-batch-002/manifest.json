@@ -1,0 +1,5075 @@
+{
+  "v": 1,
+  "arm": "codex-blind",
+  "promptSha256": "2190111c469ec1cafc5314a013cfe18f0ba31c9bc1a8090d160f0724a8e011fd",
+  "jobs": [
+    {
+      "id": "313",
+      "names": [
+        "72 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "e95853789ce197dff2e720ff551acbfdedab9849e492bf3d8f49adb60874c0d8",
+      "inputs": {
+        "evidence.json": "acd756fd61e842cebb2ea6885fbafa7306d54c3c667661db0d3e8adb89bbadb5",
+        "plan.svg": "7543764abb8cd703d41af37a5e594ff47ae3d3277adab6cfe390d6dcfd228873",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "24fafce6aca6dafe197cf4eaa840a88fab7042c97e418977274b0f75b06faf0d"
+      },
+      "evidenceBytes": 12319,
+      "summaryBytes": 7320
+    },
+    {
+      "id": "325",
+      "names": [
+        "Canal St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "1ee6c6494ea921c30b788855fb5407ba92ab2b3d00903cb1ca50cd5373f2a27d",
+      "inputs": {
+        "evidence.json": "85dc99c1d2b647e20394e92672e9de1723ebff2cdb0ec781294512370c25ca16",
+        "plan.svg": "232ddc6e0d8a46c539f7bb339f72dd0e2d73703b0e764aaca8187a190df8dcce",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "f3e17d72ecae6a2a227e11328057144b1da8216ba24ccf5a674a567074f5dbe6"
+      },
+      "evidenceBytes": 3212,
+      "summaryBytes": 3457
+    },
+    {
+      "id": "441",
+      "names": [
+        "110 St-Malcolm X Plaza"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "c9b54166a8eaa464771a688fac2207dde7f53c6c0e372c894becd0af3b65f6ce",
+      "inputs": {
+        "evidence.json": "d1600bb84009c37b10507f8ed67033d2267b92b4b892fc8c34dc6e236c5a3065",
+        "plan.svg": "4dc35ffc828349f07ff974b1e2fd2743f887982f5b296b91286c3ef14784540f",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "33622e06f9cf838e03864145880d2b702959e1629412084016a9c51c5874b108"
+      },
+      "evidenceBytes": 2521,
+      "summaryBytes": 2322
+    },
+    {
+      "id": "294",
+      "names": [
+        "238 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "f5a0aab39e2e838d08a76d6d50062e103b908233588b433e55a477de5505ebf0",
+      "inputs": {
+        "evidence.json": "d710e2b6e3b7f79c12640be9e49221ef138334624094e3f461f3343cef4bfd38",
+        "plan.svg": "4e385276092fb3d47ee6590f2e48c2f0eff9d65341024b2fca88c61c37de8808",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "0979da89533eaf5eb8fefdaf4a95557787a7ade14fb4e807b1ce49d5c7522cb2"
+      },
+      "evidenceBytes": 7815,
+      "summaryBytes": 3997
+    },
+    {
+      "id": "425",
+      "names": [
+        "Bronx Park East"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "bc5bff5bc6c8a0966268210bbd3125edec7d80851ee0fe04a7d0806942938cd7",
+      "inputs": {
+        "evidence.json": "405ce04f54a912b03a748beb1c5c243190f20c4664f06fc0226d4a9b0da8aac9",
+        "plan.svg": "97041b11c428fddbb0b433703dce39cd5198a816f05d460669bdb089baaf5b2f",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "2105af77b62c597dd4bc39d66ce6f5780c28e4cb8d13cef5b59a680a12731dad"
+      },
+      "evidenceBytes": 6545,
+      "summaryBytes": 3047
+    },
+    {
+      "id": "350",
+      "names": [
+        "Pennsylvania Av"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "9cbc74885fbbb7861e42697dc9838c54598d1cb7eac7c7cc87f5ae7d08d3515d",
+      "inputs": {
+        "evidence.json": "a03b24ea0b0665039dbf38f6b423fcd7b2352d9aee0775a892c4d1d74c3d1980",
+        "plan.svg": "675679122d830c22bd2a783b4e10d87ad3506715e3deadea1899cf51ddcfcef3",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "bc1db40254fd469251e193d7c9645c913e878617136b731642dec2492d71c547"
+      },
+      "evidenceBytes": 4344,
+      "summaryBytes": 3063
+    },
+    {
+      "id": "444",
+      "names": [
+        "Gun Hill Rd"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "a05ff1843a9a0f62b0051e85eca102fab00ee39ea032aeeed0d9921774e1de87",
+      "inputs": {
+        "evidence.json": "df0e9f81a9c80781988d2d12a38faea0848b22938ac066297895c536c6ec0919",
+        "plan.svg": "f6f1d3c0c5bf9790c969960380459e0c5bf8cb600fad90f5a17c3b5bed6698dd",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "70b3f1fd83595ff99c8a97d6e9c8a1b7db28397c2b1242251087e908305b33aa"
+      },
+      "evidenceBytes": 8949,
+      "summaryBytes": 4393
+    },
+    {
+      "id": "199",
+      "names": [
+        "Broad Channel"
+      ],
+      "category": "other",
+      "effort": "low",
+      "bundle": "f2675b20eadd88adceb7f70cce5535933bf2cbd2898f60bd0e819df92354efd0",
+      "inputs": {
+        "evidence.json": "fa803fb1ce7568347a7e9c6bd5e18947cb30dc4c694861c1b30d10ee2a58948d",
+        "plan.svg": "7427960e813252eadeee0984d366028b86092383dd66549136121c7c0cc6c3b6",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "c9ca9a9cfc3e259e4a191954d937856f3602ea9ce5a0c83fc4da3b9ed9dbd102"
+      },
+      "evidenceBytes": 11425,
+      "summaryBytes": 2394
+    },
+    {
+      "id": "202",
+      "names": [
+        "Beach 105 St"
+      ],
+      "category": "other",
+      "effort": "low",
+      "bundle": "88a1df96d830b7c6b31716aa99bff56de4277ee6e3e1d72a2e7ef8fb7225d549",
+      "inputs": {
+        "evidence.json": "4cfb61b14acf19422108dd0301a515b1353e11c3bfcd56e1e4b33af5973d7664",
+        "plan.svg": "a4176e41c654567ea6ba46d9cc01b8eb857cd24a73ab6d985bfc95a0af71e22c",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "de06dab2d5229c3ec7a1c9ebc2f6703cd3dde45a7fda201cc5bd1c289cc01c6c"
+      },
+      "evidenceBytes": 4237,
+      "summaryBytes": 2610
+    },
+    {
+      "id": "355",
+      "names": [
+        "Winthrop St"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "6816d8929fdf37e085fe5a9237974e0f2e49d5bacb47a78fe4626d592db89fde",
+      "inputs": {
+        "evidence.json": "0dc6681c161f32be05ab274ab2663305123d7031056e8704a45a359d15ee83c0",
+        "plan.svg": "ebafcb356689122bd0aec36c88df745fa653bfd6edc42235e38897ce9f05c601",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "f3662099a8724295452d1adf9d6bff6883509fa2ea9b51170b28d4a817a16814"
+      },
+      "evidenceBytes": 7446,
+      "summaryBytes": 2510
+    },
+    {
+      "id": "381",
+      "names": [
+        "Kingsbridge Rd"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "f17b08a96c84e053af0e9435ee70cf4311d1ab8ecb66775de3d102411ef62e8b",
+      "inputs": {
+        "evidence.json": "a85ef164e7770cb4733c50523de1eec9a4bdb5fa9a35b9f2947d5a1dd3b4236c",
+        "plan.svg": "542597f381ca5423337fbf3f83d2042c78d4fb8d1884838065ed1623c87805d7",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "02e8b0e3265086648dd914ef104420dcbb9de1801904b6d8c5d9135cdb901e57"
+      },
+      "evidenceBytes": 6472,
+      "summaryBytes": 2574
+    },
+    {
+      "id": "196",
+      "names": [
+        "Aqueduct Racetrack"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "c5c739cd058afc99cbec1181a933745d71e27d8155aaeee29d3d3fc8d5cde8b3",
+      "inputs": {
+        "evidence.json": "0a6a686e7044cf69826ab11621bbc28974ccef6a286101d6648e4213ece152d6",
+        "plan.svg": "01e4e4d50ed7af60130a7d9bf5cc90aec50314cc0f444f56d088e5abb30f4a7d",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "a2b83349fd9029cf064305ee11984bd6fbaf5e892825758a3223b40ac8949132"
+      },
+      "evidenceBytes": 5512,
+      "summaryBytes": 3926
+    },
+    {
+      "id": "436",
+      "names": [
+        "Harlem-148 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "cef9f8486ea57d929ef024c75e12829b7accd05cbb9d599770876e538f3e71f7",
+      "inputs": {
+        "evidence.json": "e7a66cafd888bd2348688d9ecdce7d36e4dbdc1b6a1dab45b8d6e720fea1ff2c",
+        "plan.svg": "a16df5eb88374333ca1ac590b7da3498034481fbffeac09269a0f78699e5c540",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "eae41244d3bf6de89215a9227fb4506ebe353583bf2e26ebc4eed46bc3a297f2"
+      },
+      "evidenceBytes": 4849,
+      "summaryBytes": 5701
+    },
+    {
+      "id": "363",
+      "names": [
+        "Westchester Sq-E Tremont Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "cd7baf413dd9c5473c00f922320dd8c615ccd7fde38f4ba0b81e03dbcd95de63",
+      "inputs": {
+        "evidence.json": "cce0cae979a0fb25e0a2f2057236a8ea659b54a975a4dfded9de414045265978",
+        "plan.svg": "a40f8056055934269a27a765801bac5bf168815a124c59ea6712fee2e19505fb",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "17240b69ee35e9c2394853f37c94dcc35e40da1688007d10e92d4cdd002fef5d"
+      },
+      "evidenceBytes": 8527,
+      "summaryBytes": 6349
+    },
+    {
+      "id": "207",
+      "names": [
+        "Beach 36 St"
+      ],
+      "category": "other",
+      "effort": "low",
+      "bundle": "3da427afd0bb7a6cb475652e8002ab0b9e4796936810219372b59a063d24dfbd",
+      "inputs": {
+        "evidence.json": "ce4ef1a17fe6180201de05441083128136e6a52f08644a81b61f5ba8b7830eac",
+        "plan.svg": "96d033b53c71a46232f88d90a5242fcadd1e49816baad3b1eca19983598cefdc",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "12c0ce52d27ed47f43b932246165b1a29ad7d98ddedbb557242360df37d77b21"
+      },
+      "evidenceBytes": 4154,
+      "summaryBytes": 2354
+    },
+    {
+      "id": "413",
+      "names": [
+        "Wall St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "985e492ae5c7babd2585270e2465f7e9eff56b373ced4dd3b2471cc4a8554cf5",
+      "inputs": {
+        "evidence.json": "a201e3eeb559c0e6149ea57da4c8b89987c38e0b393964488feb0117fa627458",
+        "plan.svg": "e51a96162f267f1cd4903cca2fe211e8581826b45672bdf7b3a01c65241f09b2",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "19836c1ccfd85f5b111ea24d55a246fd887f73f0fbba9cd99c202a1c0125f624"
+      },
+      "evidenceBytes": 12970,
+      "summaryBytes": 3770
+    },
+    {
+      "id": "453",
+      "names": [
+        "82 St-Jackson Hts"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "a7ca9ef8b13f8fbe2924cb165744d8ac6448a6dffbdc2632b17d55794fc403f3",
+      "inputs": {
+        "evidence.json": "44ff746a5d2173c33bd9c848ad4fd1e2c4adf8a07dfa9b366e4d4307603d0d6e",
+        "plan.svg": "953361daa11f7f60d97b89286c5663850a6e5abf86e38984f6346df9ea7ad3dd",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "c07662f273ba1f237b1c45efc244472cd161c456e6395c6009af2be54fb8853e"
+      },
+      "evidenceBytes": 2336,
+      "summaryBytes": 2411
+    },
+    {
+      "id": "51",
+      "names": [
+        "Kings Hwy"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "3e25369a9d99f101282543032c388e52faac4e4b0750ffd6fac876bdf2e99757",
+      "inputs": {
+        "evidence.json": "bc0f49644ac0b244c2390fa9860971f0936c68460a8ba9c90f0fe119d3622721",
+        "plan.svg": "ff631cdfccc0e48c963fc7837e4d395ab61e58aef32a849ee7d34652ab26a0be",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "6b6aed5615cf20f55025014f1363df99f4358f03b4a3f3840b55e46223445a00"
+      },
+      "evidenceBytes": 10537,
+      "summaryBytes": 5769
+    },
+    {
+      "id": "392",
+      "names": [
+        "125 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "dcb6f115bf9c211dcd33766e003a08f5230849493f16544505a368eb0268418b",
+      "inputs": {
+        "evidence.json": "aaa85c4a8aefacc2ccd7ea525a13453a1c748b6f19f388c5e721eeab8f22c75c",
+        "plan.svg": "4d8cccfc4e6a3598287fbe4e3e167d5f485c8e41eb24a3946f61687865b0842b",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "39c2ca0bf857525cf77de02634a7a4984b9e62f8a427213a7797b771fd7a718a"
+      },
+      "evidenceBytes": 14336,
+      "summaryBytes": 9870
+    },
+    {
+      "id": "191",
+      "names": [
+        "88 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "a47961c4ae0dbd6bf699d57b938e9bf6f7dc018c605501f773c289da8d47e1db",
+      "inputs": {
+        "evidence.json": "26820759eea4eb1bc194ea0592d1d8f718d02db0e526cf6822a31a2c62bdf4ba",
+        "plan.svg": "cb35e016ac9fc432beca98bbe978138c8cff747e6f68b8ac2fc1141d8475959a",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "e6d27503706b3934f858e89b970daacf1fb1b310b8971467022082b242bc3662"
+      },
+      "evidenceBytes": 3301,
+      "summaryBytes": 2508
+    },
+    {
+      "id": "138",
+      "names": [
+        "Canarsie-Rockaway Pkwy"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "74571e9e8564c99a19073a711ebc6117c987f191e8b886ec488a86e6ebd48bb2",
+      "inputs": {
+        "evidence.json": "17bb9feab31af621a8e254f7be11fb79a9f1c10e99b8a2be2a4274558d599d4e",
+        "plan.svg": "2284129cd5cb972b533d04d7175fd6e76621713c577813356b2fb910a22fdd86",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "ac17fcc61e1945c66698d78c1ac73caec7f58a299691142842e0070fb00a5577"
+      },
+      "evidenceBytes": 4602,
+      "summaryBytes": 5324
+    },
+    {
+      "id": "404",
+      "names": [
+        "28 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "cb08246e5d4b8c12aeb2bc2e9cb462ad18340a3a67e611b95f2328b65171674c",
+      "inputs": {
+        "evidence.json": "1a706a0c68ef58a7245939b7681ff246c4379f13ce77a75cfb26e5ea62cea815",
+        "plan.svg": "d849c7aea6199c0c1861bce62e3302527e1dc942d39f5631ce036f02648ad16d",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "c3d2facca1c65ff3c799b48083561ad4196affd4a79e01387685585aedab8155"
+      },
+      "evidenceBytes": 12733,
+      "summaryBytes": 5606
+    },
+    {
+      "id": "61",
+      "names": [
+        "50 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "866506915098f9c6bc99494ac0a8c1028357a1835f45cf78a4c381d843b5714a",
+      "inputs": {
+        "evidence.json": "0d5fab5d6b9e781a2f6aed5b0a491e24de278e703073480afa6bb39f7564d0dc",
+        "plan.svg": "abfb0e951bd55fde0eef84fb83abccf2788424881b119d8a9848bb10a86eea08",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "f1d6a140ea34ccfe87560dc7e85dfd6cc973ce1fc6a5c17fa7ed366037a83ad8"
+      },
+      "evidenceBytes": 3668,
+      "summaryBytes": 2639
+    },
+    {
+      "id": "76",
+      "names": [
+        "Bay Pkwy"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "ed695bb50abfe46e1ab5c3871a60fc0fe1c639ef40b9e3162108140a228f12c6",
+      "inputs": {
+        "evidence.json": "e2b515b83f61de498778ec27699648b27bee48975a2782932ba9ef4434303f3c",
+        "plan.svg": "c3b54e8f7dbd06d9071fd1c69a43f9efeccba1facf07e904b1ba8860ab825575",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "d1e6c20c5d7fcf0f3723472bcf3a859482674dcfcc02a1c38802029d5bab22cb"
+      },
+      "evidenceBytes": 4137,
+      "summaryBytes": 2864
+    },
+    {
+      "id": "464",
+      "names": [
+        "Vernon Blvd-Jackson Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "0ff06e51a566216714c9454a31e9bea1dcc965a5cf03535f858de4b618cc35f3",
+      "inputs": {
+        "evidence.json": "89535f4d78b69deb58b6b7a6b248e6072bf418ff7e2fd808387f3dbd24586526",
+        "plan.svg": "3c6e197223392270793238974f41778d22d603c7322013c431917fb7e0752f99",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "60e6f8c2f284fed8596607f134b91f3e4dbe3cc0f48c6e94a5a9aa305272228d"
+      },
+      "evidenceBytes": 10369,
+      "summaryBytes": 3649
+    },
+    {
+      "id": "248",
+      "names": [
+        "Avenue N"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "e3e83f361450e438bf6cd0057ee413b3ca884d3c2da29e21313d91bd14769ff8",
+      "inputs": {
+        "evidence.json": "f765d800219ad4d15ce655df7e725286a176c71f41d5e35c138eb053758da595",
+        "plan.svg": "7dd4af610e3cf5e57985a3e0ac751fedb3ba7efc2926a6b65a42ff202f37cded",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "09da1b0604fd3edd87af7740e1527f0f2521b6c6f79437a23b033bbde15bb868"
+      },
+      "evidenceBytes": 4689,
+      "summaryBytes": 3141
+    },
+    {
+      "id": "50",
+      "names": [
+        "Avenue M"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "2d507c682502e8ffb144e6dcb2369fb16395015782d5af9348806c23ce1e864a",
+      "inputs": {
+        "evidence.json": "68b49d30629a2394e3bfb3b711ba1ed7e8ed4c8fb54d7f417e75a5b67fe56085",
+        "plan.svg": "1041a4e77325612b579f81b98335a725daa8d5db8c3730f456d5576d781af430",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "7162193d9a5de3d8292699aaf9d83282184c94a1d6601701b1dff9ba2a06004b"
+      },
+      "evidenceBytes": 6111,
+      "summaryBytes": 2939
+    },
+    {
+      "id": "173",
+      "names": [
+        "High St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "4ecba12ed392bcc2403ec15a05a09bbebfa46cd33f075055bac2e3d101f4b566",
+      "inputs": {
+        "evidence.json": "15d0f49ca022a50ace8f96e17df1db6e6745698eccd1cb90d3cd360f6f6e723a",
+        "plan.svg": "cb4bacca10f159ff9906e25aa5d409b387edadc572f56a8a7464289a8a1fdcc2",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "7b6583b0e874860b532a873447237438f238323c08bc5dcb5b81568a59aae9b9"
+      },
+      "evidenceBytes": 9543,
+      "summaryBytes": 5090
+    },
+    {
+      "id": "100",
+      "names": [
+        "Hewes St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "9d403fa8e0788dc0dd3c217c71c5762201f74d56b3587b6cb9dfe5d5d5ab57b6",
+      "inputs": {
+        "evidence.json": "9356b80cfbf5251141979b081388c65e29a1223fd3e6c4aef9a7ea98c865c22f",
+        "plan.svg": "e54f81e67c6976d8696cf1e305619b979bd9010e0f5e4918188af16adc95e8d0",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "3c0c8da85cd89784ef7d21dee73151fd408e3fbb8fd84ba22e0d8520d9b8d080"
+      },
+      "evidenceBytes": 4785,
+      "summaryBytes": 3618
+    },
+    {
+      "id": "446",
+      "names": [
+        "Morris Park"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "3dc0a5cb768eddc51ea3e872d4fed83d0353f10499e093b5c88712dac8126ac0",
+      "inputs": {
+        "evidence.json": "f6059dc31ba9b2ba2ed552b94c8f6dcd4e31ca167145724fb047e2ac20bf13d6",
+        "plan.svg": "937a9d265d4dc9ab92307fd015e5a6de35280c40c31e6267942621725809340c",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "e22e0d895f480d6b3037aa5e676ecd8f213a9923861ebb8b59a834b1eda8f3e7"
+      },
+      "evidenceBytes": 6134,
+      "summaryBytes": 2654
+    },
+    {
+      "id": "169",
+      "names": [
+        "Canal St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "2c68a35b464cfcb430faea458fe799d5156afbc86b243f6b88cd6863270505f6",
+      "inputs": {
+        "evidence.json": "13b7a435f0836f391702f501744cc22bb442397e2226df6328c12ee59c30a563",
+        "plan.svg": "afa8ee580492986cf551d7d6fbb11460b9602bb3387d1613f804fce4655fcf88",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "8a34d5978d7cbac1ea297a264ae6ac682844c8197a4fd835d56855c8dacdb739"
+      },
+      "evidenceBytes": 9073,
+      "summaryBytes": 5899
+    },
+    {
+      "id": "97",
+      "names": [
+        "Myrtle Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "9f245f6b1262eeee035d72f29db105153ecc43921fa6717dc0c7709a5967cdfc",
+      "inputs": {
+        "evidence.json": "7058d78b0b7714f27fc7606bab294430d222bcb3df14e9581e9b6fce854d7fbd",
+        "plan.svg": "d194019dc5a0ff5c1c257b53776b8068488baf5cbecf5a7cd84b8698265f5c72",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "dce859ed0d31678794e6ce270423ac4567075b12a46c5ecff3581df5bd309fdb"
+      },
+      "evidenceBytes": 7565,
+      "summaryBytes": 4676
+    },
+    {
+      "id": "201",
+      "names": [
+        "Beach 98 St"
+      ],
+      "category": "other",
+      "effort": "low",
+      "bundle": "390ff1936ff353e91ca6b2192060a31b2c909cf9539f9aea27ec305549781750",
+      "inputs": {
+        "evidence.json": "a4678777f5508d48cc0ba9c9da5634786c4a6c83712ab31596a44c9228ce9a7a",
+        "plan.svg": "30d74e19279120fc802296717ca418abb2f06f957bcf7ccab9f2d4dbe678c988",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "3067b463be0edcbe2d5f17278a13a568e6ee2c75844f09a8de4508d9772221a9"
+      },
+      "evidenceBytes": 4354,
+      "summaryBytes": 2610
+    },
+    {
+      "id": "143",
+      "names": [
+        "Inwood-207 St"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "5adde85e46cff093a3c8b0e0ae54d1cd7b6bb7f8a13916822aafaa43c5ad75cc",
+      "inputs": {
+        "evidence.json": "2eace55c23c38ec97e5a0f3a301515d0ebb5ab1b1c910ca061863fca14f89f1e",
+        "plan.svg": "2d253f468cf471e5f734cbc44c602e767ab6bd2c105005d2591e7725e9751afe",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "55f8aad8b650b5f20e8668a76b3354724c91d52033188ac851f4a627bfb10fad"
+      },
+      "evidenceBytes": 5573,
+      "summaryBytes": 4530
+    },
+    {
+      "id": "80",
+      "names": [
+        "121 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "01fb72fa4536779d9308c04af18bb3b0a9c2bed4127c6f03731d2096f2106424",
+      "inputs": {
+        "evidence.json": "03835a3ddd489f2f91cfa3eab16ac612a20ff9f44364b3a7cc08b938b7b397f7",
+        "plan.svg": "46276554fe30fb43456e95cabdbec125032ab8ba406a828695deed9b6e8b82d4",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "af42868b85aef93496150e32fe07c9b4d43c84dfa10e011eeaf2f203b4b3f4fa"
+      },
+      "evidenceBytes": 6719,
+      "summaryBytes": 3485
+    },
+    {
+      "id": "198",
+      "names": [
+        "Howard Beach-JFK Airport"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "63f490b5f108d0c21f459a0da65a9975ee3b2e33eab0e86aac320ebfd1980db9",
+      "inputs": {
+        "evidence.json": "69272aa31e259f2241b431e35abe0fee83069effa1fe9d25da428dbade636746",
+        "plan.svg": "12212c87944a2164be5434e64b961129ef770d913c2463ddd65c92daba78b534",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "7607f5ee1250efac3e75db41734bafdb2607c05c8ffd26d24d8964f829ccb9c1"
+      },
+      "evidenceBytes": 19865,
+      "summaryBytes": 9009
+    },
+    {
+      "id": "155",
+      "names": [
+        "Cathedral Pkwy (110 St)"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "ce61033c214bd59f52e2a98ac5a350aefd363799ef460b2bb67bcce6ee405fc8",
+      "inputs": {
+        "evidence.json": "211bba38bd091e2cfea053fcd5d5200084f30d8f82e281daf78b2c98b4ec1ee4",
+        "plan.svg": "bbfe256e5468c9f1afc7e0062fc4f1b86c5b1127e7b18552e4b07f0756097a18",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "8631ab7edbbce76508a1c027cbae630335509df965667431ccf638c01a87586b"
+      },
+      "evidenceBytes": 6762,
+      "summaryBytes": 3974
+    },
+    {
+      "id": "84",
+      "names": [
+        "85 St-Forest Pkwy"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "d055f27c8ce93c7d3767ccdb2824278b4324bc6e71b77966ab84063d576ecfac",
+      "inputs": {
+        "evidence.json": "e20a400bb465f1d4ae91733517290295d537fe86c751d1e6b66c9825b69884b0",
+        "plan.svg": "6c7ee2c0f0b9ee387ad07a109a26084ff5f0194bc6497747dcc00ce4f09e5fd9",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "a9a80e9e4f82ab56ca6c44030058724b3af356b39d8176ce50a5df989633052d"
+      },
+      "evidenceBytes": 5836,
+      "summaryBytes": 2208
+    },
+    {
+      "id": "206",
+      "names": [
+        "Beach 44 St"
+      ],
+      "category": "other",
+      "effort": "low",
+      "bundle": "f5d3fdcd03a79507374d76788a45fbcceabf7090834254a4512978532df0cc33",
+      "inputs": {
+        "evidence.json": "cb0c3c28f6c0e28e73d4a74aa524faaf78ab23a7d01f80bf67d69c338bfa09bb",
+        "plan.svg": "28af5059307467597ad8a2ea6b64f80804b5c0ddc94892ba3a2eae78b8381a82",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "227d54d02ccfb8b24738420b33dff7ead71d7ee499539200796ec6a55cf6cc3c"
+      },
+      "evidenceBytes": 4109,
+      "summaryBytes": 2356
+    },
+    {
+      "id": "214",
+      "names": [
+        "182-183 Sts"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "5682f44a55e02229c870b16c5927cef9a9189612975cfb383b4bc06a7bdd631d",
+      "inputs": {
+        "evidence.json": "ee6c34b6bec1daaffe043683bf8648fceaf7b2f40aad513d9be6607da222c344",
+        "plan.svg": "7724dc2af691efc0234a0c75136954f7ff7fc939d0470cf47b1135ddf1a4c929",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "7bd6a3cc7881226d5b43bccb2f47c285817c52d805cc246298d379529a013581"
+      },
+      "evidenceBytes": 13274,
+      "summaryBytes": 3134
+    },
+    {
+      "id": "134",
+      "names": [
+        "Sutter Av"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "920ab9691276a1433b3c05b01418f2b82e630c7ee5a6b564acf0dd73a68179e7",
+      "inputs": {
+        "evidence.json": "778e9b52a530671b75ea0e372be4aa2844f7331f7c39dd79ac9866eb5017a6d1",
+        "plan.svg": "8fa2ed14e9a9bf930c6f211279313feaae62009e48d533f98e0bb49ceb40b700",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "68fe8bbba2773564e0515c03322c297a6565fa122ba3b0e861db139577f5d634"
+      },
+      "evidenceBytes": 3035,
+      "summaryBytes": 1889
+    },
+    {
+      "id": "54",
+      "names": [
+        "Sheepshead Bay"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "3ed93c9e8f40919b91a3c33ac62a70b22ea6ce70d622172f4c288eae6f138f3d",
+      "inputs": {
+        "evidence.json": "cb0eeebbf592b7e77b7d23cd65580523ac52334788c0ae7f8a2851db8b84ff76",
+        "plan.svg": "f9a5a8e4492e05bca42d02f86dac150b54c564b6657d49de7e8fd71e6229623e",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "4e45f16f49d9ea4a9091b105751d543e1aa86649016c2e32269a171c7b2c4fed"
+      },
+      "evidenceBytes": 12251,
+      "summaryBytes": 5449
+    },
+    {
+      "id": "162",
+      "names": [
+        "50 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "89664a28b2f460fd6aeb109b708844e181563ef4397ed7a604140d537438a7f8",
+      "inputs": {
+        "evidence.json": "8109d3994c0113551adfe6448d5be2dfee36b97f15d876d7523ee998ec91715e",
+        "plan.svg": "da281a189a688940e43f258f60f6d1b6b10b33e85fda5b979161b83ad38bcfa9",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "59df59ed36bb54a68274ec6285de617101b94df8363d668537ed87ab0d78ae46"
+      },
+      "evidenceBytes": 20552,
+      "summaryBytes": 8489
+    },
+    {
+      "id": "109",
+      "names": [
+        "Fresh Pond Rd"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "f8bce3c84370673ba967abc79d66fb05e839a426d78e0e69747cbc0105056258",
+      "inputs": {
+        "evidence.json": "d13dd6a817adb72b8158be64775d9498b5d208cdd5a00597fd7591488f71d9b2",
+        "plan.svg": "301a264531a392d047cccd238c0aa0865a3e28bc2236c6d78fab87b9173f1fe8",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "3ba1cb1ba46341f3d969f1724f341ed652efcc8c06d627f7ff81d5372c29d296"
+      },
+      "evidenceBytes": 4530,
+      "summaryBytes": 2575
+    },
+    {
+      "id": "77",
+      "names": [
+        "Kings Hwy"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "9f1ff0838c4e300131170803c29fad194040e101f221913f675bfcf7f1d44177",
+      "inputs": {
+        "evidence.json": "77cd3994ae1b1c3db56dafbc7e23524f067755414619aa8cc1fa4c89bd916bea",
+        "plan.svg": "9d5b87a32ea781ce8a28d8092bf408189a902dad493ba69573b357c4d3574258",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "eed5e90a38d13bd5e0299a8f6ccfbb537770c2219e1428f829bcd35242787c10"
+      },
+      "evidenceBytes": 4188,
+      "summaryBytes": 3779
+    },
+    {
+      "id": "182",
+      "names": [
+        "Ralph Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "3ebe42c81de208c050b1c5c9f140c2c4268f0f81a7f6728301e1796f097fbb9b",
+      "inputs": {
+        "evidence.json": "087477274aab52c2a0aa7e258cc474e6960e7a40a77a822a50bc984736295488",
+        "plan.svg": "3eaa0644e239fb9b398fc76dae5ed0f21b1f5b621257c1b1784d0af2861e300c",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "c66ec8f6046826cef4ce7ba0f999c3f25de0b291069f3c96ec58a308b14cd7da"
+      },
+      "evidenceBytes": 10127,
+      "summaryBytes": 3404
+    },
+    {
+      "id": "4",
+      "names": [
+        "Broadway"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "a1424debb0ceeedf047c165b7157ba6fe43a1dae20d8abc75e3e304bf110fc14",
+      "inputs": {
+        "evidence.json": "3710cde61e1c11506597e51b8b51af50c0a7a2c1c3b5752b8c79f38a1ac6e740",
+        "plan.svg": "e9284728fd9762b3d0ff457d54fa3072999dca73488ddd3d28d7d8d2983c7083",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "b9a7607fa696b14efe2bbaec49334dca03163e7d8fe8fafe025e03f826ca7154"
+      },
+      "evidenceBytes": 7204,
+      "summaryBytes": 3285
+    },
+    {
+      "id": "53",
+      "names": [
+        "Neck Rd"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "9a0e74c926b748578a3d2768feb70600680c0be97741d4061d9aec1bf0df4b7a",
+      "inputs": {
+        "evidence.json": "a44a765c1e7ffebf2992a90dde44fea6583c5d8f66445a7d50bd742d99a3441b",
+        "plan.svg": "a57d28ef32d93f481043b2231d3b43f7eda0797a49e633353027f3cf62c2a99c",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "494649c60a00e76c90f28166208b34918a85b3bc4fd6b7c41b388dde97be89e6"
+      },
+      "evidenceBytes": 3723,
+      "summaryBytes": 2950
+    },
+    {
+      "id": "260",
+      "names": [
+        "75 Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "9cbada8be0b5b371c104060e7513c0b56088dfed52d05a8d3c85577acdf85ce6",
+      "inputs": {
+        "evidence.json": "708b26789b14221566fdb2f77f81a8b45a78a2fd9d823e254a97ae32fe83c070",
+        "plan.svg": "76e89bc7c1ebd74687948f41558252516d99e546711d1a99d980d10fa8f9916e",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "4d361337f593d1458d5da342105fe796976e3914b50de9cf905eb2fbbe827f02"
+      },
+      "evidenceBytes": 10683,
+      "summaryBytes": 4714
+    },
+    {
+      "id": "298",
+      "names": [
+        "207 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "9461beb70d342f8ac1ca113dbe372407278ae9316fde34b81902fa104da57a89",
+      "inputs": {
+        "evidence.json": "030ec1a6e310edac6615bc80d1d170a0dcc25d014f36827afc9c6a2c03f322a9",
+        "plan.svg": "c596d3d7451729184dd61d52ae8b7368a1ba437fac8fefef0d6a9d2267b715eb",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "51f71d9493a31252e7a29c635d307d2bb5ca4d51222cd67a6f743d42af1048b9"
+      },
+      "evidenceBytes": 8044,
+      "summaryBytes": 3699
+    },
+    {
+      "id": "445",
+      "names": [
+        "Pelham Pkwy"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "b4d73e6f688a9e6df2d89dba076e130775a719e016b67a1cce63bde71cdee448",
+      "inputs": {
+        "evidence.json": "86906e577ffe7d5173a253eca9302ffcfdf9de7888a0bb9e2dcd41b15a9831cc",
+        "plan.svg": "7b70522d2474759ba959996d0ee0b4efad06e63a25631f63abdde357fc31ad7c",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "10c1bf62c97af4082b3ceecfa7d1c7e76fcb92b97668a37c2b35566f8c1a4f55"
+      },
+      "evidenceBytes": 3184,
+      "summaryBytes": 2720
+    },
+    {
+      "id": "278",
+      "names": [
+        "Jamaica Center-Parsons/Archer"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "838fba5e4b25d2144600ecb08c01194973713002b98219b090348bf6dae3b1ef",
+      "inputs": {
+        "evidence.json": "fde2d6afb5e8b19f023f10e6ac1cf4957c87dd8fc78d5d1806ec9df1b330fe95",
+        "plan.svg": "92a68e6829d60675c104002b5c45cded6be075bb1e282daa68575dba5887fe07",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "9acc2a045e92e00064cf757b47c22aad183b1ce7e142f5e1b767cc121ab961f9"
+      },
+      "evidenceBytes": 16214,
+      "summaryBytes": 10957
+    },
+    {
+      "id": "432",
+      "names": [
+        "Prospect Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "c36fc90b926d7dd1969c0c91d3a2386f2e32269de128dc8ff578db53a3b2ae46",
+      "inputs": {
+        "evidence.json": "871e47c748ac21f1061f6ef03807f041683318441563ba1dd1871079d5532ef0",
+        "plan.svg": "cc82c08d3395f7aa6d093df9bd6fd5b36ff4405e0e912bc47b3f09b88e568512",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "1b5a1632a9271a4f7b0885a4e173c6005c0430b96c0819b98c5c2c4027e675ad"
+      },
+      "evidenceBytes": 8037,
+      "summaryBytes": 3323
+    },
+    {
+      "id": "205",
+      "names": [
+        "Beach 60 St"
+      ],
+      "category": "other",
+      "effort": "low",
+      "bundle": "688dae3344bf3ef7831568cd8fd08165c2043a29350257e344b4e3f6d7820da3",
+      "inputs": {
+        "evidence.json": "ec305f965028a94f7cdf23b90ef84edc17fe1e8a6826093202dc5fa8322234ca",
+        "plan.svg": "6c73b8b38606841be0fca93df5c2d197f9fec45f3f326de32efe4b2fffa62cf9",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "07b7b99c4df7c195db73eea0d58dbc8915c041fee5379bad18fe6a434d816481"
+      },
+      "evidenceBytes": 7036,
+      "summaryBytes": 2489
+    },
+    {
+      "id": "236",
+      "names": [
+        "Bergen St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "acb42f6e651734608be456261dba04d8002a48d6a1e447bd17a4b6ed25c24b3e",
+      "inputs": {
+        "evidence.json": "b7d15169c0bf82e8e8bfd084d5ba0f12f8bc903b4cf86944fb808dccadbe0e01",
+        "plan.svg": "742fbca39e4b83c87cd9c8db7407112d2eb745f32c389769cb803b6a99f6a8f7",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "84a7d9765f602508739253d4ae4983a9192d01e82660ef62d7095a3984870a12"
+      },
+      "evidenceBytes": 10443,
+      "summaryBytes": 4419
+    },
+    {
+      "id": "352",
+      "names": [
+        "New Lots Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "b863e3f73c37cb6f353306bfcca832b30218b1d8c44a4782b18cf861c332b884",
+      "inputs": {
+        "evidence.json": "0fda61127d84df1b271bdc1aab0f47c4c2feb7761f2c31a12e99832d46ff8b8f",
+        "plan.svg": "d06d03487a64c0a5a9e3c6eeb42b7639e22da0160bdcae4ea1e3b615a352ab69",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "9847390e8848014d5796e286fb62bbae5839a414b742b53a7189de0e38808cc4"
+      },
+      "evidenceBytes": 4375,
+      "summaryBytes": 4017
+    },
+    {
+      "id": "44",
+      "names": [
+        "Church Av"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "626c94703b468c3890b448b287a6bc5dbfc4b170494939bf1340101241dc325d",
+      "inputs": {
+        "evidence.json": "946da4371c66fef0c64ecfd74c6c9ec3146ef699767b37dc00d56fa66d4caed6",
+        "plan.svg": "b32ea8834b9a73dce3a817cb688aeba571ba735e339eea2aea74ab7134459a30",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "d6833ca8d62e2d6b8e057c03bc738fbb3fbbb283b53a5f439f1d8b7850f51337"
+      },
+      "evidenceBytes": 7325,
+      "summaryBytes": 5397
+    },
+    {
+      "id": "235",
+      "names": [
+        "York St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "430c27bc6a25be7fd50203d72b59eaa716e3bae449eb5ebc1f9394b4d6372249",
+      "inputs": {
+        "evidence.json": "bc7bc1b60e3c6a1773aac0cdd5f1aaa2f25cc4544bc225bef9f9cf1613cdb14f",
+        "plan.svg": "b0990c9d1756641b1b0088fc8656f696eaba7d171a42d729d1d3aff7e6642ca0",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "f204d6ce664e2d456a5256829b2d7cde27bb0954b864717d2f512ecc6bf7a31b"
+      },
+      "evidenceBytes": 4417,
+      "summaryBytes": 3449
+    },
+    {
+      "id": "384",
+      "names": [
+        "Burnside Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "5d14d636f23fdf3c4b95581b874cca4b8c379387adc5b18c949577b23d340768",
+      "inputs": {
+        "evidence.json": "ea67d8f1208c39a28021cfa08da15bc571c4cfc9ebbca25a728c060586849aa2",
+        "plan.svg": "2ef912c293703f7e48c0584b5ccd17c85dfe3a4b6cbf2be18bfd8c091a7c9bf0",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "8bcf351416de2df8ad32d40aeaf29a7b544d46bbe40e60aa6c8fa073ee5bd479"
+      },
+      "evidenceBytes": 6099,
+      "summaryBytes": 2830
+    },
+    {
+      "id": "79",
+      "names": [
+        "86 St"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "cc4871e909caa7bf25944ebaeae270b83aadbdbc0ac0120617256d3b6308b965",
+      "inputs": {
+        "evidence.json": "893a6d9a3b40219f34205a173dc6957427e75bbc87c5680a229415f985a915b0",
+        "plan.svg": "90e0e8416b1a00c82c85171e448e76ab6bb3ff79c4a49cb9bd86daf5925c305d",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "765758bfed4d38e1022860043b590596251524472ea4a35e6aa6eef8b28ada55"
+      },
+      "evidenceBytes": 8506,
+      "summaryBytes": 5875
+    },
+    {
+      "id": "291",
+      "names": [
+        "Clinton-Washington Avs"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "9212391535778f992db59bd9ae3360082a7034562e1409ae726aea4368317a5d",
+      "inputs": {
+        "evidence.json": "8989d965448e465860e617f17b4b722907a5195e63cb23625fc4ec653e80739d",
+        "plan.svg": "385f8aac4f58f3dad317b63e2704b23f5fd32536d906f6d685c2dd4ff31b352e",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "212551a70be11707c0544245d38e6425ef5e79ed1ea5e32fa0c4d5e5dc5e2896"
+      },
+      "evidenceBytes": 7067,
+      "summaryBytes": 2269
+    },
+    {
+      "id": "369",
+      "names": [
+        "Elder Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "f050ff1fd486ce6689fb6d096f8c7981134031299875fafb590caa088a772d0c",
+      "inputs": {
+        "evidence.json": "935edbba5464583ff22ac0280dc5c4313a5fa858ab391a267f6f6f41be04ced6",
+        "plan.svg": "462e281cd77317005c04c1f7afb7e8decf73c1af59a2fd50658f3cd86eaeb195",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "17ca9f6039ce5e3c4c6bcb02c1d34dda0264fd31fed97d2c0119d49d24875769"
+      },
+      "evidenceBytes": 5703,
+      "summaryBytes": 2392
+    },
+    {
+      "id": "45",
+      "names": [
+        "Beverley Rd"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "b98f323a0de5ee20745eeb40faaa6990486e439776fe2ebba66c503fc197b897",
+      "inputs": {
+        "evidence.json": "8c0bd0db1312eba0faa945c48a4a347b3b9634b68d40356aae19bfb01a1946d2",
+        "plan.svg": "eff3ba8d2a5ca8da16fa1a261143fbda7cef24c1f5183df62f26ccedcbaefd40",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "434d7c2d9cd66002b739dc6e4a1ad1f5fd604e4cdeac4a205cb3930e1967abfb"
+      },
+      "evidenceBytes": 5768,
+      "summaryBytes": 2671
+    },
+    {
+      "id": "107",
+      "names": [
+        "Broad St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "ad969e4a30419476002568b1db68e43756448cd86cc63b97f40947be712f90c4",
+      "inputs": {
+        "evidence.json": "13fae313f0de2194d291469090f391e9ea5b42e2fc43c3a88b37b3135c2485b0",
+        "plan.svg": "532ee7d1e385dd5ab9e548c7f4dd056d5431234f5aad526d455a8eda6bb29951",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "e82aed72f36a715a22014f86906b1bdab4dcbc6666133fce92b0992743d4ac1f"
+      },
+      "evidenceBytes": 7397,
+      "summaryBytes": 3419
+    },
+    {
+      "id": "451",
+      "names": [
+        "Junction Blvd"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "24c9853b27ce8a4fb48f0dd6edd385608a581ea68423f8e8d935f8c29591e319",
+      "inputs": {
+        "evidence.json": "4135c4b667ddbf22a69f0983db1aefb9b3d71411bcf643140e09c53ec805e02b",
+        "plan.svg": "2d751f6e893a6570d646870dea5a02e98d4d0fd881f0cb00d980600168abce89",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "02fe87b30afe54c2f6a4350ae98179c43d52e451c4a6e6b65ef2c2931c91890a"
+      },
+      "evidenceBytes": 9472,
+      "summaryBytes": 6882
+    },
+    {
+      "id": "208",
+      "names": [
+        "Beach 25 St"
+      ],
+      "category": "other",
+      "effort": "low",
+      "bundle": "34c37d49e7dc923d4c160ae49624398656f38b04ec28b2e706c9da0c66c3c40f",
+      "inputs": {
+        "evidence.json": "8ce17d325a57532093640159965b03f37b939daa1f44de167dc7a734cab8f679",
+        "plan.svg": "a1131f4f5c0e4a8890c99f5c35db5671a1a145b5e9ee8878b0d51974b6fc17ff",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "1be67d280500a37d6828ae0cb99952b3d3220c72409b58182bbf58ec3bbc2850"
+      },
+      "evidenceBytes": 4021,
+      "summaryBytes": 2237
+    },
+    {
+      "id": "125",
+      "names": [
+        "Morgan Av"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "f61f1b900562b7fe7d85e7724e1ae47477138eb6bdb73e58bf579057c476ba99",
+      "inputs": {
+        "evidence.json": "c3189a0e05911ee33a3e6ede58b3f9e66a81e03d2d37a5c9f7930d78a1f7c99a",
+        "plan.svg": "b480802eaa4a31bcd1d66ca4b97f31d77b8d0117f23b53b622e9941111f3b290",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "b977f980241872db8e6cd234df29b61cec3770d817ef3fe498b46639a92fca31"
+      },
+      "evidenceBytes": 6828,
+      "summaryBytes": 2179
+    },
+    {
+      "id": "190",
+      "names": [
+        "80 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "a7d0d3eb02963e6ef59edbb6e88c56e606af3d13cad4cb871d78adca7a6a2a8c",
+      "inputs": {
+        "evidence.json": "fdaeac95fdfa438886d49bf7747859e11f17ff2f449ed5c6b28c050ca6208538",
+        "plan.svg": "8f825cfc23d4b1579388253d3530a7dedbb6aae919808fa750d28d942843e25a",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "6c6563dc4d9601c0c489ee7bbce801e72c671f18391a1681497acc2951b1c0ff"
+      },
+      "evidenceBytes": 4032,
+      "summaryBytes": 3132
+    },
+    {
+      "id": "78",
+      "names": [
+        "Avenue U"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "c5451f8887b841aaa9dd2cc8bd59415b49a82dda15463974625323d4c33f0f1c",
+      "inputs": {
+        "evidence.json": "88bf717758aae13de1741836ff7efbb3658a2006ec10b875810ed40a2d51cc52",
+        "plan.svg": "c8926a2f0f6a2a27d485ee1e71bd9f6ec96ff013f98d336ccba9877f83a433b4",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "72fe0f90cb0571b88330fa5de2a5f3f86a865b1e2ca8c48612085a209be666f5"
+      },
+      "evidenceBytes": 4108,
+      "summaryBytes": 3318
+    },
+    {
+      "id": "266",
+      "names": [
+        "Elmhurst Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "d369c9a111492c3aa82679bc3411e056f2fa9c3163fc2844f2e0ad53c140d3d8",
+      "inputs": {
+        "evidence.json": "e9e09a03afaac19f2fd665c93c99d85fb42e69052f3e6c7cd5528f0f0b3b6652",
+        "plan.svg": "0c228888a267c33acb7f0addecd9075856b067e9280d75bfb2de21eca6f4206e",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "7bb60651d2c2d9e9772ad71272bef0f2c3b24f6c77217471d17a9230c9f069c8"
+      },
+      "evidenceBytes": 10632,
+      "summaryBytes": 4735
+    },
+    {
+      "id": "69",
+      "names": [
+        "25 Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "fa74973b96299edae2a9fd12032a226cbb18084303f035c9b458e06860655b07",
+      "inputs": {
+        "evidence.json": "29880981c485ae171e435bb401056f88ef0679bca673724f43e542efd9dffd75",
+        "plan.svg": "617925adca9c383f562f4b7360700e446c93df3c7900f412daee9e5c8f45b42a",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "93962d672822c5c036cbe9e4aa03d40e8669627bbf9780ff11d67d0fa8a8b4f4"
+      },
+      "evidenceBytes": 4306,
+      "summaryBytes": 2633
+    },
+    {
+      "id": "43",
+      "names": [
+        "Parkside Av"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "596b290443c289389d51a050e937d4c095534a17d6b5381c8382c0ccf50998c1",
+      "inputs": {
+        "evidence.json": "db9d38995dfff1c5b020741d7065d9ae2db932499056e092710bb487286ba1b1",
+        "plan.svg": "932e07a6116b34b6eb5facefff8866c5938d382f2562b19e4f8ca00597c3ab18",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "20216ef9abc935e082a4f491a3c74cfac46dac7cc481b17502fd73d31bbd304c"
+      },
+      "evidenceBytes": 5884,
+      "summaryBytes": 2799
+    },
+    {
+      "id": "221",
+      "names": [
+        "21 St-Queensbridge"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "98e1c4b20e5407f97efba9969ef613be518b0177f62defee24b8c583f8f4d9a4",
+      "inputs": {
+        "evidence.json": "bd7faf1c9b3bbc1973676bdfe19524356e9079304f7d4c3bb96a5ea1b9987e29",
+        "plan.svg": "1a559c679856221f27e6ca19aeec24ad76855532f82572237c870bbd9ac5787a",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "b550af64cb32f57e2a61cae2b82f15da6e219ca53c4e78b7150dabda12470c1d"
+      },
+      "evidenceBytes": 14837,
+      "summaryBytes": 8742
+    },
+    {
+      "id": "247",
+      "names": [
+        "Bay Pkwy"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "db83f3b9028583afef4a4ce47ab991b3d5111909f8e9163b60e7d9ef24615785",
+      "inputs": {
+        "evidence.json": "114b8c92692966cf615af34eadeced9cc8f822e299ed2a083e4561953809658f",
+        "plan.svg": "a2fbf71a525853875f3471c179befbeb2fd3480c95bf0634aa90b489b2d8d78c",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "d6ad85a89348853d32a768ea63d2c317de74a649993191f211a24c416280bd09"
+      },
+      "evidenceBytes": 4505,
+      "summaryBytes": 3013
+    },
+    {
+      "id": "204",
+      "names": [
+        "Beach 67 St"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "7cc438860f1e3c787d10391b6f253f34271bf5155505481271290b1875fbf7a5",
+      "inputs": {
+        "evidence.json": "5137f2e2225ffa99e957c5024ab101ab6a93d44ecc0183893b4356be09f86c2b",
+        "plan.svg": "862a00c637bb6a890b4a89752185a24fe3f18192e01db2a641938e67ee0b2bb1",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "792bff1de7545e6e7c4fb62c6e6ea9f8083352288bfa9beedea989f7d3d5ddc6"
+      },
+      "evidenceBytes": 9940,
+      "summaryBytes": 5497
+    },
+    {
+      "id": "8",
+      "names": [
+        "5 Av/59 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "b19f6d42c9aac62e3255a2b728ccfb4896bc2f7c838db501da82067869cccdc2",
+      "inputs": {
+        "evidence.json": "c34e1b74682b1fa24d84e41276c2c8255ceb5355f6758d4cb801599730fc38da",
+        "plan.svg": "ac95fb22574f415186bfd2db9078ed32494cbf3988a4716a091ac9d66797bc37",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "e1fc8fa12dc4b046156e9439b157c914d8f8906a16e10e98b69ac0e0210d7306"
+      },
+      "evidenceBytes": 9631,
+      "summaryBytes": 3559
+    },
+    {
+      "id": "83",
+      "names": [
+        "Woodhaven Blvd"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "69ce399c08279a9925b975f45b0478fe844c9da6421ed69637eb04c01be40f9e",
+      "inputs": {
+        "evidence.json": "16e844ab9ed9f08e7e4289bad7a6bcab97ca802a2dfc296c22dc743182f4c8cc",
+        "plan.svg": "7496e5f09dd81e0a5247f8e10cc3585ab50533cba91b024e572af12bf223de9e",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "38915eeb849de265b9e59f2ce1a6089d8c173d2c4d0e6c4d625fa03fb9286a75"
+      },
+      "evidenceBytes": 9796,
+      "summaryBytes": 5037
+    },
+    {
+      "id": "75",
+      "names": [
+        "20 Av"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "e4588c31634b8bf5f29db498e017f77806623b7131d48d0718ce7076701f74cc",
+      "inputs": {
+        "evidence.json": "dd38f6aada5c86d7354512965b3a4c2f03ba0247c63834dca30f98f002528723",
+        "plan.svg": "8abac03c309bd7675629cbe63f7297b3330f47e6cf4a893f76dc818a4d97e7d9",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "d5c432263a6c87477cdc749d10e1d5e10a2dfa71b6661e4168bde06fc91c7a18"
+      },
+      "evidenceBytes": 4223,
+      "summaryBytes": 2722
+    },
+    {
+      "id": "477",
+      "names": [
+        "72 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "24965a5e05f53a85b233acde6407e16f789991b8d301bccc73f8c2f0603eefee",
+      "inputs": {
+        "evidence.json": "4a76ab4b477a9559d2a968e35425169bd8d85847ffc8fc98623e0167f3d377cf",
+        "plan.svg": "b28a494696d6639e6f59a50007368d270523ef679911e7b1c6e2a573c3495ea4",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "63e0e7bb7c7f0b6fc1e040b976b7892c1d558062b3f3656f602153c3e511b66c"
+      },
+      "evidenceBytes": 19755,
+      "summaryBytes": 12971
+    },
+    {
+      "id": "86",
+      "names": [
+        "Cypress Hills"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "5147736c9fc4f1a55f81238a4c116a4ad973ca28d584bed256dcd6ac2c03fc0f",
+      "inputs": {
+        "evidence.json": "7b61af833761a6180f32dec65db0e7e70dc4a1a01d94c15b4c5be3fa147cc3b4",
+        "plan.svg": "1beb018de12a9322393f74c3fa612547483b28f089c1e20b31a07402906cc8c1",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "6d6b12614ffeb82d0b2faaa12253a2001cea8683f7b426049c966e5426e2db9b"
+      },
+      "evidenceBytes": 6280,
+      "summaryBytes": 2332
+    },
+    {
+      "id": "52",
+      "names": [
+        "Avenue U"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "cab71059fb56debe9e31ed6decda8d9280597e5a64acf41e10684c02ae8b3d0e",
+      "inputs": {
+        "evidence.json": "b806389593ff3e35439b6098a73b359239a446860411d022597f410c654c711c",
+        "plan.svg": "155d93fc502133c9b3bd6a2f1cb9caafc4dd2a61cf823804b6a2a52701aa8cb6",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "e33459839940cc64a2dcfe6985d64831ae9f66cb4e61c0f4b9e73e43ab041342"
+      },
+      "evidenceBytes": 6431,
+      "summaryBytes": 2803
+    },
+    {
+      "id": "13",
+      "names": [
+        "28 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "5b9bb7e475231b7f0fd03744d8684bf970aca67c1d2bd80ca543606b5cdce998",
+      "inputs": {
+        "evidence.json": "323c3e546a138a2b73cb4c30a7140905ee74ee4e8b3cd303cac84fb3eb976975",
+        "plan.svg": "efec543b6d85f1c6b66506bb95b637caa9204c92a7c91f33e316bee04276b516",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "e83d88ab99d413afdbf1cc25a73d566c74852b82f9611e555aa52cdee52d775a"
+      },
+      "evidenceBytes": 11202,
+      "summaryBytes": 4636
+    },
+    {
+      "id": "136",
+      "names": [
+        "New Lots Av"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "dc5a8ce4bc7da4b969f00405d98b2574fdf4f01bac84e82b89991bda878ea047",
+      "inputs": {
+        "evidence.json": "d76c2840bbb3b3897b9d252e906a274db1910292a71d47e9cdd3479348d93b60",
+        "plan.svg": "349c33783e20d3701fbc5ce815ee674423eb81dfd52d1530602cc8ca1e35abe2",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "9be9546df2a5b01ff335b8fe6bf2871c056db2678798d1b779c4d0165eb41158"
+      },
+      "evidenceBytes": 2953,
+      "summaryBytes": 1888
+    },
+    {
+      "id": "74",
+      "names": [
+        "18 Av"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "d4c88123a23ec11a539a70653a46d46e820182175b2125b5129487df5ddbb1a3",
+      "inputs": {
+        "evidence.json": "d1bcad8cd3c06ac0a39d08c519603113d807355280e7abbf06ac1be337489109",
+        "plan.svg": "77b7ac679911652671c65223ed1fc1f5cd2ffda523172f0d970e1a4f70046b08",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "2e076af5632ad26c1600bb8c23904a14d6c13c898b9b15951bafdae313f6a1bb"
+      },
+      "evidenceBytes": 2622,
+      "summaryBytes": 2725
+    },
+    {
+      "id": "36",
+      "names": [
+        "Bay Ridge Av"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "f64d8195a697a144916f3e6e15c0bb2d4021b696f1d669a6dda558c64232660b",
+      "inputs": {
+        "evidence.json": "42b7589f37a7596264ccc4b9a1fa186efdfeb6e45172e0d867a614ad1b106777",
+        "plan.svg": "a8291150526a136d90fa3ea52c5e06aeaf26d247eb0eb91b9d70b41fd49c52a9",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "9d87ce2c55579b40b750d5d682f3c6502e0ade93f68f09bfd97dfe9031edbe6d"
+      },
+      "evidenceBytes": 3975,
+      "summaryBytes": 2227
+    },
+    {
+      "id": "108",
+      "names": [
+        "Middle Village-Metropolitan Av"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "6b75387d87264e9a9f80342bdc177ed8ccd41173a03b593b016dabd5c0ddc3f9",
+      "inputs": {
+        "evidence.json": "fa6b7b41768294c353efda084c1fa2821ef8267447be0e90f597e316e449b693",
+        "plan.svg": "a6627ea903d7a1017b6f2ffddf575b3d28c8c73b75b1dd36e2c25ac212c99085",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "9737ea861be70dea60e34580e1f09c87cca52939e5a7f393074438f2984ea464"
+      },
+      "evidenceBytes": 1770,
+      "summaryBytes": 1686
+    },
+    {
+      "id": "48",
+      "names": [
+        "Avenue H"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "e9757fb943ea5bc52bb8eaf4cbbe36d6e2936cd6559cc6bf14d4ecdaf3efedf7",
+      "inputs": {
+        "evidence.json": "5e9b5f401125178c5213ff041cbcb6cf1950d8371a28ec98b20f31974b638366",
+        "plan.svg": "8fc2241a4890bee810bfffe27450054316b14dde5e466d95b24fb14afca0be2c",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "410410016b4bbb4e18e22d0f353b3adbbe64c774f0b4d337a7454fbfee31fe34"
+      },
+      "evidenceBytes": 6900,
+      "summaryBytes": 3333
+    },
+    {
+      "id": "327",
+      "names": [
+        "Chambers St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "e67a1ffea19f7a8473daabbc958228058cc1b103ad532a63516bc18de35c6f4d",
+      "inputs": {
+        "evidence.json": "e8f8781c73e53d632bac75a6f62f3e9bbdaf09fa05146b2dfa155ebd411908e5",
+        "plan.svg": "0cfc9a77a51f41bbe96e63dec43627d5cc67fda7a216a7cce3cd764307a2f6a0",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "fd86b4800c6b29c17fd558ca846ec2037bd94ac4ae71fbede3f1fd6d0dc96dbd"
+      },
+      "evidenceBytes": 12688,
+      "summaryBytes": 8658
+    },
+    {
+      "id": "5",
+      "names": [
+        "36 Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "5e721e86da2d56a5fbf568f15140eb067bf035e38ee4fa26de73aa588b1b1e66",
+      "inputs": {
+        "evidence.json": "fa3bc388abcade016712a053869a21986c01e9f9ef20edaa126e3ec174c7e6b9",
+        "plan.svg": "29571a5c51f922fdc2526d03af0b4c19e3555957ff38d89b6a8dd773cfd9dba2",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "d066d90117138a02b302fbd6f41209c5bcbc4cbe28ac2a2721f1cba930723b61"
+      },
+      "evidenceBytes": 4567,
+      "summaryBytes": 3025
+    },
+    {
+      "id": "72",
+      "names": [
+        "Fort Hamilton Pkwy"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "af9acaba6dc5bc963980cbfc11aa709ef0817a2439fe5a01223e1020573ac4a3",
+      "inputs": {
+        "evidence.json": "4455b6ab64a99d96c0f6c508f68973292023938a65cf39b45cc8d9a43c0afff6",
+        "plan.svg": "053060bccba72f1596f0ede8d34dbcc5b6f03c360aa86bcb5e8428dee53cbd7c",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "a83a080f4651349222575a85c7367e1295400645d22ea60b18eb65e9daaf7f4d"
+      },
+      "evidenceBytes": 4109,
+      "summaryBytes": 2880
+    },
+    {
+      "id": "303",
+      "names": [
+        "157 St"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "c0aa69b99ed23f85e4e14ab1e553f362d87af8274839ddca16d745c4c7061e3a",
+      "inputs": {
+        "evidence.json": "75f94b59ba2840502fae4afd37f63127f40b1101fc94cccab297d061b0b518da",
+        "plan.svg": "76d29f3b278321c34a2fa6af339fffcc351632269245461172a9322ff784de7e",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "48ddf6baff8f179a7d863bbd72435b74eb55f942905bcdde09d5a66e936b7327"
+      },
+      "evidenceBytes": 7333,
+      "summaryBytes": 2296
+    },
+    {
+      "id": "299",
+      "names": [
+        "Dyckman St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "f5a3ca17064a236a9fd5a6c50fb48bd51171a987bd680255cd580eb999952ecc",
+      "inputs": {
+        "evidence.json": "43717b3da10243eea7298a0de2f075ef2b49141240b9773d00766d4e465d6f9b",
+        "plan.svg": "dc8d1cb79254ed4d7bbb5f95662181f7bfe9fd519b9ee46b522f196aa36612b4",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "da5dec3982f11f4933e2c93aaabbe15fbe391140325ba37d45d091935fc1b1a8"
+      },
+      "evidenceBytes": 10386,
+      "summaryBytes": 4436
+    },
+    {
+      "id": "49",
+      "names": [
+        "Avenue J"
+      ],
+      "category": "other",
+      "effort": "medium",
+      "bundle": "c6807d6653b25dae77cb275f21f4c6e2d1ec496d9f6800091f29c9834f72a01d",
+      "inputs": {
+        "evidence.json": "8dd47e13c32958ae35d2f9c06281819e4476f433a6282f05787057d7a5cafe42",
+        "plan.svg": "133813adeeb03e572bc610425016963eebd81dd441a70973b620771be0e0a462",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "c2b82113ba96c6d37123ea38e5dd7a67b1f867c73bd3f09d3a4a0a9e4507024d"
+      },
+      "evidenceBytes": 4333,
+      "summaryBytes": 3068
+    },
+    {
+      "id": "340",
+      "names": [
+        "Grand Army Plaza"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "f962b222ede0f9c7878b72941a58cb94a8e142c0bc2109faa05cc34e71273479",
+      "inputs": {
+        "evidence.json": "084769e9ae0bfe64d813d8516988fde3261bdf18952fa75193a4ab3effd7e54e",
+        "plan.svg": "01173cfcbb5a326e786e2c6bac54ee262263662c3f4b879dbd511cfb14992816",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "261fe67fdd639440a9e296525889b611e9dd8868785d7e01bb204385a052f311"
+      },
+      "evidenceBytes": 8440,
+      "summaryBytes": 4961
+    },
+    {
+      "id": "417",
+      "names": [
+        "Nereid Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "12fed1f276917dc3d3e0cfc9face5c0c6910bacaf43fb091b1031d22dc8e1a8e",
+      "inputs": {
+        "evidence.json": "63b6b7fc190754b643520bdcc487676b9a996c85268cde2c3b7405af91e181c0",
+        "plan.svg": "393917743c90fb18ab51987a0785cd9a38666867fa66ddced069d18c69c72f3d",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "3c914214e99819c09eb9cc51101cbd957630ca6e9487fe7c9ee543456b928617"
+      },
+      "evidenceBytes": 7849,
+      "summaryBytes": 4414
+    },
+    {
+      "id": "359",
+      "names": [
+        "Flatbush Av-Brooklyn College"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "2b14402d8e17b4e6dbf1029a13e49d265ec001c063fcda3a022432a92a4da01c",
+      "inputs": {
+        "evidence.json": "2d5f7fbe507e77cb6371357846108b7ce2d7b633a16a04c295fce6fb82f43bac",
+        "plan.svg": "4c975563146920a00797591412b2f556b276f0eea2e79930436227c3b8e1814a",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "f3483d5f247e3188f8f038f1f1e435bba1eb97d071e5021ae4035e79b34fb1d1"
+      },
+      "evidenceBytes": 11126,
+      "summaryBytes": 4235
+    },
+    {
+      "id": "346",
+      "names": [
+        "Sutter Av-Rutland Rd"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "802a02bd77c3de301cbf8b622fe6c41fa8dec10ebac5aa3c0b1772bc910e9960",
+      "inputs": {
+        "evidence.json": "35824e11bc2d1571f64a60e8eb14cc74dba43c273e93462afb6210aeef4aa8a4",
+        "plan.svg": "5af2c217d314613ec9aa86189fa2a97400b555b825ad3b6e778e8ca0ff075a47",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "740b241b6cb1bcf3ec3181f5e212025f5fbc507facf10f48530c2a3c976b3e67"
+      },
+      "evidenceBytes": 4622,
+      "summaryBytes": 3189
+    },
+    {
+      "id": "343",
+      "names": [
+        "Nostrand Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "059b1c27566af0f7a1861f9c8c3ced563d5bd431ebd2b8d02b1b6313776b96f0",
+      "inputs": {
+        "evidence.json": "e638bbb7a2b27a68f6f9c759ee9d330516ace545d7b286d194407a29b3729790",
+        "plan.svg": "0c57317dd25b02593d791022eea85d40c080dcff89e6149bc4ac4ab35c96cd6b",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "61a5c9952338782175110b22dd2e5286f358d6246d3bef5875a056d7db998a8f"
+      },
+      "evidenceBytes": 6881,
+      "summaryBytes": 3473
+    },
+    {
+      "id": "387",
+      "names": [
+        "170 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "a12e810debd7cee937b0980fce8de6b8e9d51be032e1412cf70f0591aec493dc",
+      "inputs": {
+        "evidence.json": "6fd9d6df63f0c99b0e853ef12d215231c42d04d33ed0a764d2ccf0f83f044c09",
+        "plan.svg": "eda03245dec5c6483b4659c72273eeec1ff79600cb05bcb291226825c673d1a8",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "b4f5f8ab0f5a36c7f3296ab7869c1c001fc2fb41385e8168ebc3634d5d3ff5ac"
+      },
+      "evidenceBytes": 11738,
+      "summaryBytes": 6845
+    },
+    {
+      "id": "414",
+      "names": [
+        "Bowling Green"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "e28ec3046e3c0d9b550606ba7cb53d3d69d759e40279b3c9245dda57849ec9bf",
+      "inputs": {
+        "evidence.json": "ac63e065f6858d40f94968fa8873bfe93cb41c9f138ef48fedea919ed3eb3127",
+        "plan.svg": "23d2f7bca5f4e6d03db3e9b375303cf1911db17db42ebada636b82667d4a7326",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "f31afd2539c4bebcd37434a8c9b00fe483f9b84de99e4d7656b98252ab348dcc"
+      },
+      "evidenceBytes": 18449,
+      "summaryBytes": 11830
+    },
+    {
+      "id": "360",
+      "names": [
+        "Pelham Bay Park"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "985685683e5862d8c813b677429426cd95572374632dbb31f4cd4d11d96cc237",
+      "inputs": {
+        "evidence.json": "d9a8ead47801f615edb16a60a35397fade0ddd9a6fdee0101aa28a75dd09147b",
+        "plan.svg": "845eca5fecf577de837529b857dfb926e1b47064bd2690bdf26552bbcedf94e0",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "8402f31f1f3e40379fa129e292543ee2f20357c604ca4307520ab56ce67d6089"
+      },
+      "evidenceBytes": 12432,
+      "summaryBytes": 6585
+    },
+    {
+      "id": "403",
+      "names": [
+        "33 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "29354f0b5b9a01119725ef7255ba7a8099d256d5e737f88ce7406e26bc18b069",
+      "inputs": {
+        "evidence.json": "1633b500cba649c991d3cb6e42182541c998c0dadf8ae2651c684975e3160a58",
+        "plan.svg": "d2812f4aee65839396cf153771c4ea9988d784513bea26847f310b816f18e7e7",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "f3999fd8ea699e7722adaa68746a51677853b505af04767ee48c8c41b278a525"
+      },
+      "evidenceBytes": 11965,
+      "summaryBytes": 4515
+    },
+    {
+      "id": "455",
+      "names": [
+        "69 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "b812a717fba0ffa9ae932a2c8efe33b94837fff492f1441ace75944f30de4ea4",
+      "inputs": {
+        "evidence.json": "3b4e1a9bf141fcaee68a597beb356d58e8ab0eed86452f624f924674102ad50b",
+        "plan.svg": "fc8855b46d86dcf22421e1ee571544da81ee165ebf924d5c893404cd491396a7",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "2b1ba07d7f7c97dd138316c368ea7d490553836ef72464d64129166b134fbe05"
+      },
+      "evidenceBytes": 2118,
+      "summaryBytes": 2195
+    },
+    {
+      "id": "447",
+      "names": [
+        "Flushing-Main St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "9ec3b4d840c9709c5ad0f22ea049f4a6b103446b4348b5b5bd15c484273570b2",
+      "inputs": {
+        "evidence.json": "3aff3f6d7d8f0a6a5ea9959b03959f5f708c17a4edbe57646f45d51f570b494f",
+        "plan.svg": "a40c18703053ff461012d12610708846fa14518e7063e1f9d58ae00ab20f6a3f",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "2496a766071e3901ff7ec91406a7fc830f30656fac3ab43566e236caf358a80e"
+      },
+      "evidenceBytes": 8822,
+      "summaryBytes": 6751
+    },
+    {
+      "id": "195",
+      "names": [
+        "Ozone Park-Lefferts Blvd"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "d58b92475f7dd21afcac119f5d9bf3f37f22da756e6f3196e759d646c77d2f21",
+      "inputs": {
+        "evidence.json": "8b1d34201c400fe60fc3af3fd26322e375e4963b026a51abac939578ea31246a",
+        "plan.svg": "03d96ccf37608c336a1adcd69521816cbbb94fe7a48db6871830791c4cfae708",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "58b1d75a7525b532941248f6edfca3603ca1d837dda4a75fe5c9f78808df9ade"
+      },
+      "evidenceBytes": 5505,
+      "summaryBytes": 4434
+    },
+    {
+      "id": "181",
+      "names": [
+        "Utica Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "d7c0af7986ddd85296ba86bfcf683f01db8e782151a96bd4736f992ea29bf02f",
+      "inputs": {
+        "evidence.json": "37bb9221c62dd242d3545eef4dfc4d204b1330ec19c7c035c9934b178270c724",
+        "plan.svg": "d77d1398e82a6091070efac23fa2ee72f563f737a63d5ef6648a2604d449736b",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "ac483981e8f21b96d07e38b6768befc00ce6f17c7850fa8b8c753642be97716a"
+      },
+      "evidenceBytes": 16609,
+      "summaryBytes": 8571
+    },
+    {
+      "id": "66",
+      "names": [
+        "18 Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "3fc8b38ecf8f2ffd95ac1c3f2eaa397e76dad54ca006da775e68cb5a30e1de36",
+      "inputs": {
+        "evidence.json": "7a7a78d27d02597c02db53afa20481b91d98a13cff8adb2078d709faeadcf4bf",
+        "plan.svg": "5e6fe29f6af83c8dab48ac0e17d07f9122b6ea94f1cba05e1a49145aa5168230",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "721e245e266c001dd08c5a7c6ecddc09d10f4299279ee8df5283b69c4c7e0259"
+      },
+      "evidenceBytes": 4233,
+      "summaryBytes": 2525
+    },
+    {
+      "id": "189",
+      "names": [
+        "Grant Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "5b67f5b7c848f6aa4f9de033cccbf8d128a000e00346c313521afaa3721ff96d",
+      "inputs": {
+        "evidence.json": "37f682f2f03c025dcaccb8775144b50133c2d49dd4a9d28d13a0c55d9bf86dd1",
+        "plan.svg": "606c7c082535dbf62c2a2e7b868627af5b00fe6a69ad74413516bcd3222a69a1",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "3ebf2c2ffbbe82f88ced640723ac9141b62c61ebbac152b427e0616d9b83ae7f"
+      },
+      "evidenceBytes": 3919,
+      "summaryBytes": 3442
+    },
+    {
+      "id": "251",
+      "names": [
+        "Avenue U"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "fe00735222de210cdbe163349ecde77fd7dae39ef475b55055200e646ece1168",
+      "inputs": {
+        "evidence.json": "916a56e14d3b731f89e8b41d0e81d617b32649dd866197005417dede9ff89c2d",
+        "plan.svg": "e9cc21132b47919acae1b14f24766694e41101b9d4db573f41dc7be5fee5b279",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "e5ce8f7b2dd051efdca066c05e566dbedba5cc78b45dc71b8bfc3d2bc0eae319"
+      },
+      "evidenceBytes": 4764,
+      "summaryBytes": 3117
+    },
+    {
+      "id": "152",
+      "names": [
+        "135 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "aa7082a4854632c02ef545e0648069c1f01cd7e98f22cf58d9d6a036e5a39813",
+      "inputs": {
+        "evidence.json": "34e7f0414fb4c36efd40821311c8c526f3f01782e5cb9427df182cfff9d94f02",
+        "plan.svg": "1b0ab359e59c26abee7c88e366efdd2f820cea73aa55dde34ab1cc39a62d8b52",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "ea59997c135bcd2c2b3e72dd02c0a99172535ce9a712a02d5c1301504840f3d5"
+      },
+      "evidenceBytes": 7379,
+      "summaryBytes": 5554
+    },
+    {
+      "id": "90",
+      "names": [
+        "Van Siclen Av"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "15ed33ecd94ba59479d3d92dbfb125f5e1761d310ffa921d4a23188cb7567ee0",
+      "inputs": {
+        "evidence.json": "ed9758efea8afbd9d10678ca38176bfac656161078ebcfecd26d533457addedd",
+        "plan.svg": "c2791709988fea76d3655a284e1fbe976ef93e4d37586010306f4827cdb5ca7a",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "e26175e69c0273f37814ac5464dc1a6077acc04d7d9c793d0d464f42f3e542b4"
+      },
+      "evidenceBytes": 3442,
+      "summaryBytes": 2452
+    },
+    {
+      "id": "215",
+      "names": [
+        "Tremont Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "b49c94061420fe569c39a2639482340070289d49eaeb47eefe699346f213791c",
+      "inputs": {
+        "evidence.json": "a0101282cfcc575716c9b61eced558a2264cb3541b8808c3db146d89be902dd8",
+        "plan.svg": "f3b009793caf40d5e10019ecf1fe1a03af23f4861965824a9be43d76e686ee2c",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "31b6c118135ec717a7030c7129670f90d61fb4e728a6a73f00022e9f64665c07"
+      },
+      "evidenceBytes": 12179,
+      "summaryBytes": 8589
+    },
+    {
+      "id": "94",
+      "names": [
+        "Halsey St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "3f3a74a85a5bb4bf110b58aadddd8e6c2cd2f06306fd9603db5ac85a1241d7b4",
+      "inputs": {
+        "evidence.json": "9628ca0559713d433d21162ebdb8ee8ea8f3a4d3fdd35bf4e3d95d54a3d2e5a7",
+        "plan.svg": "eefa4a9271fd971efa9be9b6134a35d1bdbf54bea2a439d7f85f871fdfb435ac",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "dd444cd18833c65cc8c5b8bb48a15263b321a1f9cbe90d18e03d30cf2a881b3f"
+      },
+      "evidenceBytes": 6950,
+      "summaryBytes": 2801
+    },
+    {
+      "id": "168",
+      "names": [
+        "Spring St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "6eacc1c5b2fb95308d4c62a44c3a4c590952ad3ef26fbc372db7f2a5887fe069",
+      "inputs": {
+        "evidence.json": "6a7fc981c401833c955e904facd5bb44b45c7fe0ded2ad1d157b7dd369379eb3",
+        "plan.svg": "10401a60a1c8231f7029fe9b442f5a3df7e9f64ca6b7e529426e456d76dbaca8",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "429e5af9c08439befa019cfb376118c2ff9c48872f63bab8d845174529cca666"
+      },
+      "evidenceBytes": 13703,
+      "summaryBytes": 5133
+    },
+    {
+      "id": "135",
+      "names": [
+        "Livonia Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "e7e4b0e33fe6976706400abc39842462f385281a42e1d4efb7064759bb10d7ac",
+      "inputs": {
+        "evidence.json": "38cae6c29dba74a6e577c0699bea6bb7e1da11f5eeb00557070cd920b867c70f",
+        "plan.svg": "c5921c94f3293b24a390efba63864a0a1aa2496dc607e64a19a47b801f7961f4",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "4e7d5748c2b7ada0e3dc5ef1f195cbc5a75d2cd17b332955e8a356511b0a3d93"
+      },
+      "evidenceBytes": 8671,
+      "summaryBytes": 6770
+    },
+    {
+      "id": "186",
+      "names": [
+        "Van Siclen Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "4f83160f4f63ba8736854789b092b836a08ddc0745a6fe5166955700e81f792d",
+      "inputs": {
+        "evidence.json": "021b61bfe1367ada7a46466578b9a822d95fc7352715d9d1868b6c88b25b3c8c",
+        "plan.svg": "4446dd80cdda0462c390bdb9d7b6ca7941b55ae2994c2c18630df82a1b1a22c5",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "6a26686904ce7bd9d719ececa23ff19dc8c1c462268f3d4a92bd7a046cb672c3"
+      },
+      "evidenceBytes": 7738,
+      "summaryBytes": 3545
+    },
+    {
+      "id": "114",
+      "names": [
+        "Central Av"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "7b1f597e206cd911e3be405c3782b86c9bfcbdd0c6e838695eb90060e3164dc8",
+      "inputs": {
+        "evidence.json": "040ebcff44625dc7e1d5fbb57aa83abfbd6888408064aab860f56b0bec75b7e2",
+        "plan.svg": "d99d95c9c290e14c5bf93dc6d7eec33855c760b82b03b6674d7fb5a04ebb292c",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "bd6e2dce1f10d133ffaf0d62cba82f64bc76eaec9c40696734ea4c45347e5388"
+      },
+      "evidenceBytes": 3372,
+      "summaryBytes": 2055
+    },
+    {
+      "id": "258",
+      "names": [
+        "Briarwood"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "164b5972b503cefdb338ab653af175a3be675b04706c6ffae33532ccebe20fad",
+      "inputs": {
+        "evidence.json": "10cbc7c1160a8116722dcd869e29202cb6bb1df011451bf8c9a2fffee899e51f",
+        "plan.svg": "4d8500dedd58de3092008b6cb36c3752b37be61af6fe9c05e168b5b41cbbd944",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "45516a80bcf84be504b462581e39f32445ffe1abd3f5d4014616f8238dc8d668"
+      },
+      "evidenceBytes": 5141,
+      "summaryBytes": 4709
+    },
+    {
+      "id": "6",
+      "names": [
+        "39 Av-Dutch Kills"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "f4bb855fff73c64a8c041e0a3b06625602b385a765f00d6e9468875a4ff03a5b",
+      "inputs": {
+        "evidence.json": "3e62d503b241eea30d24f5c5fab25af22f87f0628771e8c5991031a930f81d09",
+        "plan.svg": "e11040647a9e5bde408270e1fec2a05b022491403c0def9d3d9a247b141c06b2",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "f2d5a090ac16e85bae7d30ff9bb4e319dd7a45834d97c1d4c4695710c46b9fd1"
+      },
+      "evidenceBytes": 2635,
+      "summaryBytes": 2741
+    },
+    {
+      "id": "237",
+      "names": [
+        "Carroll St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "0b3bcb07546fb468d6e5e6fe72d70c5cb5485f799228e3fda5a2a42e57798a9e",
+      "inputs": {
+        "evidence.json": "94a08f91b02e2765c15dbe4196aba2d6c5d47548c5370ecd365756c0a40aa98b",
+        "plan.svg": "95cb2a3f3e41aca209bac3b68619a6cd8e28ca6c618d03de5e2d83431dcfe00f",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "2023a23e0df683b79daaaba1c81990f55c0c834fe23706d7f31476a0b5767cb1"
+      },
+      "evidenceBytes": 6248,
+      "summaryBytes": 3707
+    },
+    {
+      "id": "295",
+      "names": [
+        "231 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "fb28023520e6a0a94d3a8f627d4d531562471df471d9afe0fe1a12bd3a01104a",
+      "inputs": {
+        "evidence.json": "da6dc1a3ce5fe85427d206ca508d3fcdb947ffa31f01ee42afd67ecd8a68f1e4",
+        "plan.svg": "f25ccfc3205ce02e13e609017e57a1ce4f0e76666d121fe8a8eed180b0a3f632",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "f0b4482618ab34507635076d7c073385a2ce432bf3fbc22eeb9d5f674a719c99"
+      },
+      "evidenceBytes": 10445,
+      "summaryBytes": 5312
+    },
+    {
+      "id": "232",
+      "names": [
+        "2 Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "cbacc5f3f4dc05bc10a61f6d2fe81ef22fd4348c77f091a8177c05b409fbed84",
+      "inputs": {
+        "evidence.json": "5808a01d9153ade9606f2c394fb69bb44b54b6ce3d86724badd7f3a924245f27",
+        "plan.svg": "285c164016f382f2eea5647d9db3d265c5bdab876938a03d7725f5b9b07c74b2",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "676ebe8909ef21c778c1fe151a1e4442ecfe17bb463c11b09fc916b3b87d7e84"
+      },
+      "evidenceBytes": 6145,
+      "summaryBytes": 4542
+    },
+    {
+      "id": "421",
+      "names": [
+        "Gun Hill Rd"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "91a16dcd7677e638ae5599fc91f5d0a00856a65a9d999b7f8d82f6a4e90c3a14",
+      "inputs": {
+        "evidence.json": "8165b3cd13b134db42f7c930ca6885ca602a62a62277cb42681de33fd6b62e93",
+        "plan.svg": "27a3c4eee7a2d658231e40504144fea9add12ae5d1fc6cf497a36cf50b4b3033",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "079b4d489b07518a9665208f5e3f1d4d058e2023b0aa168f93653b317ad7f51f"
+      },
+      "evidenceBytes": 9509,
+      "summaryBytes": 6496
+    },
+    {
+      "id": "288",
+      "names": [
+        "Myrtle-Willoughby Avs"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "6971208768a2ca614da881a9adff4273faf9dc9284d8d95ba0f284d0ba128d51",
+      "inputs": {
+        "evidence.json": "7e3069f66ceb57f3d4e83e4a3b5fab094b68f2385f0f2b08258a8e8c6ff3893e",
+        "plan.svg": "d8c816ba5071eef5aeb649d3f0ef583b6ab420817ec6cc7ce0dc3d088ca9e600",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "abe940c479bc4206868bb31b4ea92f829b0a2783f0bc6f7f54ee3a8e1b656938"
+      },
+      "evidenceBytes": 8821,
+      "summaryBytes": 2017
+    },
+    {
+      "id": "351",
+      "names": [
+        "Van Siclen Av"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "3b1a7cbe3b2b2e59d4e992a367fb008c168552179cd7db8b687ef41ee65eb862",
+      "inputs": {
+        "evidence.json": "7140f5970610517d45046da7385f95acb75c63ed742a7da65f69ffcbbc5fb1a6",
+        "plan.svg": "03c3a349e0f0b76e7bf0509433cdb697d32b13c0be1b21698422851b94193703",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "fbd07529fa2819d11ef79870e0ee2fa7e139e4d8943e813116a1070dcbfc1701"
+      },
+      "evidenceBytes": 4217,
+      "summaryBytes": 3064
+    },
+    {
+      "id": "131",
+      "names": [
+        "Bushwick Av-Aberdeen St"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "b8456aff6894c94f113dab0c182d8ab2f631a2446bad078a765112baa83716c4",
+      "inputs": {
+        "evidence.json": "6605b2400aa9b86919b37f74aeee51cc6dc75cc5a98a6706245675adb8d2426e",
+        "plan.svg": "b3fc6e7adf9cbb1787b8e04fa08aac93ef46a676ea9cd530771ab8863f2c1c73",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "035ad1c8889147ee5044ebf25a4fc0e145e056b978f6bf97542359abfc676dfa"
+      },
+      "evidenceBytes": 6295,
+      "summaryBytes": 1897
+    },
+    {
+      "id": "385",
+      "names": [
+        "176 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "aee3b87e011b72aed7f8a70e9ac9535f0de554ef9dfcf6bba037ca1606cd7769",
+      "inputs": {
+        "evidence.json": "1f5e19fdb524a70a3fa7fbe03569bc4af49f75671a7437bf720b4a071a71eb18",
+        "plan.svg": "128c135b186cd820d7395fc5d1751d11a21970307b81fe9e5f0c66e0f4a61abe",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "e45c328139cb167e4aa9076c1cfa2ebdf8d8c01d75031599d7e54ab1a01010d1"
+      },
+      "evidenceBytes": 3985,
+      "summaryBytes": 2440
+    },
+    {
+      "id": "271",
+      "names": [
+        "Steinway St"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "81460570921255b34605d0748e3713a9ec3b74aac27c952aaa6694c5c4447472",
+      "inputs": {
+        "evidence.json": "8ff66e222ba377ec1844ba10172c2bda8677986031597aa6973d7ead68949fbb",
+        "plan.svg": "89301d2f08da1568675b0189437cbdc4b55386d75b29b06994e570e7dfff1f66",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "76c12e7b6d804c4c55e4389b92b0d39ac7162e4ed7e025d2c7b527938de92c5d"
+      },
+      "evidenceBytes": 10431,
+      "summaryBytes": 3599
+    },
+    {
+      "id": "368",
+      "names": [
+        "Morrison Av-Soundview"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "6418d1f6209405f54a03cc2df97ebc5116ef3e31309c68d8161045b7accc321c",
+      "inputs": {
+        "evidence.json": "c5baf781ef19f3d36bcd83b7b6fac20dc81bfef5dc241a4eb6e03bc1fb502e31",
+        "plan.svg": "c6468bb28503467a5b3edcc02079d377b353e2a65c47ba22242ed27754037926",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "1858a5055ec5a6d97b0093e02555a3129693ca8a4d4b3ca04ebe2f4568a3ee2f"
+      },
+      "evidenceBytes": 6038,
+      "summaryBytes": 2524
+    },
+    {
+      "id": "224",
+      "names": [
+        "57 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "d4fe5b801e687ea55832e26c945ebf60ac2d28f90cb348689bf3f583b7ef085f",
+      "inputs": {
+        "evidence.json": "ff7dc948ac75210e73ec0257517786a8a7cd1c0693d52b937ba18904249d57af",
+        "plan.svg": "3ed2d61e6911cfe09315dd420d4c4c4299ad5229c8040a16fa79ac146762ddcc",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "70a430b03cfabc03262b572a62808d4a2efca9b038f2589940bd18b44027a769"
+      },
+      "evidenceBytes": 12645,
+      "summaryBytes": 6873
+    },
+    {
+      "id": "449",
+      "names": [
+        "111 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "3d9fb5222dbed25c400ac38d0d7497a1cf993bacc3ed15f49122538d927ae775",
+      "inputs": {
+        "evidence.json": "31dead61f4898d9499843fb8cb31ff3b7379ba85b5ff2c6e8f1106afb6225b4a",
+        "plan.svg": "c8b304a399601257bb94cad9bdddcd0b88a98b75af5b0b96287592b75debac19",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "8594b70375ef59e01f9e46495810287e61891cb88c2f30fa450d1effc6327757"
+      },
+      "evidenceBytes": 5326,
+      "summaryBytes": 4733
+    },
+    {
+      "id": "475",
+      "names": [
+        "96 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "ba095ef6ab601f2005a078495a8c019492a206f4a4144a63ac57821c1c1589bd",
+      "inputs": {
+        "evidence.json": "b1ea03b5b2d6819b55a39b0a030b4a747ac68868a2dbd480268d9ced962843ae",
+        "plan.svg": "a3fd0df3ee6130649b779af57cb06c842c1e9fa59ad21bb9d605a11b7e108428",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "a3cad4e904bd2661bdc537e40e771a4134312fbdc0a1aae3c3739889116a14b7"
+      },
+      "evidenceBytes": 13045,
+      "summaryBytes": 8491
+    },
+    {
+      "id": "193",
+      "names": [
+        "104 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "c9ba109d590c3757e43b095adc2e49bfeecf74bcfca69d673da341fd4be0d6d0",
+      "inputs": {
+        "evidence.json": "df8f54f2d0dcbabed296830f91c3f888ff0eb117b30f5a222b680d07e710df15",
+        "plan.svg": "2cdc4858a0ccd38bd9ebee3f8927b78dcdbcd7a408abae338cbcd4ea97ba30ba",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "5c3132020aace5b1b556e360053c3f3e53c85f7aea1de984d4c60bbc08247e93"
+      },
+      "evidenceBytes": 5731,
+      "summaryBytes": 2660
+    },
+    {
+      "id": "20",
+      "names": [
+        "City Hall"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "594d16242f21f3f4b59f0ad1175fa3be316abbc9c1d9a76ea51a5045c41fef33",
+      "inputs": {
+        "evidence.json": "d252e900554c019973f47b232a3c199b907b81713c8e2297420766e94573943a",
+        "plan.svg": "5afe7a98df3519454e66bb5907849ff306657e92d89a22665731c89d9c75d22a",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "8620bed6cc5d96bc8a01a3380fe6cb9edc22583f2e8a079efa82867b853b33f2"
+      },
+      "evidenceBytes": 6206,
+      "summaryBytes": 4739
+    },
+    {
+      "id": "70",
+      "names": [
+        "Bay 50 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "a132278369800425fc3753785d3021265035822d17a33b12a67cd153e94514a2",
+      "inputs": {
+        "evidence.json": "5454ff4223e8c3a1764ec30707ba46066b7b1357659394551d8ffac731b281f0",
+        "plan.svg": "4e853cd47dfa01fe81b3851d5854bbe0944ff5375714374fa282956e5fc3364a",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "5736ba7644515e0bbb08d8f6070af2e2986118ac839bdbaae25b9c840b3f164f"
+      },
+      "evidenceBytes": 5063,
+      "summaryBytes": 3998
+    },
+    {
+      "id": "38",
+      "names": [
+        "86 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "2567df4d397ef05ccd7c7d283a6aac7957ecbb7588ded0f72378595406eac272",
+      "inputs": {
+        "evidence.json": "eebaf556bc05bb05b6a2eb81dc5a075575ad16e49ff0a6a0749b64e57ba66b82",
+        "plan.svg": "65b8f872107b234f8d25edb00965c10ad4b91c9fadf8ad09f808877e21a28197",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "e13b2a5e9cc97218252825d3900951fa3bef6e3f89a3b9641d81d8cc75bc361c"
+      },
+      "evidenceBytes": 7557,
+      "summaryBytes": 5244
+    },
+    {
+      "id": "246",
+      "names": [
+        "Avenue I"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "67d38e694b86a7c188ccb88abdae9cceade7673313fef7518097cbf5e3d23256",
+      "inputs": {
+        "evidence.json": "c8daaae31959926ceba17be0f5f60ecc9254f50b7567b65dfe32a96ee1175a02",
+        "plan.svg": "0a8a80eebe1c79cddd75b59f6e9fc069277bd93510df240a153f88e53a4d4741",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "dfaf3b28cdc63be13274d31f77486d91b72b5e7500715bd1eeef0ef5440729df"
+      },
+      "evidenceBytes": 4716,
+      "summaryBytes": 3144
+    },
+    {
+      "id": "309",
+      "names": [
+        "103 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "16fbbe39376959de60b3b8387b9caa20adfed11f687a26e08ec1f7a8cb3ff24b",
+      "inputs": {
+        "evidence.json": "8d1cf6c6cceebd3016f78cfc820e48485ff51f7a1aabad39ed27adda787169f7",
+        "plan.svg": "7414b431bce4d68463be9a3e837d6e6078492cff85116ea3d0a76650ff41f68f",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "ba4bc98d3948063366806d133c00a8233eb64db9243a31e255d6dfa6f15dbc98"
+      },
+      "evidenceBytes": 7846,
+      "summaryBytes": 3140
+    },
+    {
+      "id": "87",
+      "names": [
+        "Crescent St"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "0a5f1e48b367f1dcba24dc3b1266b6a4b66769d95933d3e13cfd41628fc6d703",
+      "inputs": {
+        "evidence.json": "82afbeee97c9e1bcbca25f9abdd49d1e207acd26b1f8d0bb35131639fdf2cc48",
+        "plan.svg": "d1d23ccdd10538dc9342d226640be71b2ec6283772a56400e3d7a91f470c4bbc",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "d3afbd458ee4e66d09a13c5b4c405a8ee256565124f3a67592002bb531396db0"
+      },
+      "evidenceBytes": 3650,
+      "summaryBytes": 2633
+    },
+    {
+      "id": "341",
+      "names": [
+        "Eastern Pkwy-Brooklyn Museum"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "71ffef66bb24a05e887a5f66c9ca3057d88599ac07bb288f22de0f4baac6fa51",
+      "inputs": {
+        "evidence.json": "22651bef84e32a62043dd5fab08c020275baf321e6fc22b2337bb98dc5c2154d",
+        "plan.svg": "98d8630c05aa43d4cccb19d19b70949f408fdadc9fa4e7c3b0b5d53feb1a81f8",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "c1a43f2cb06276b00e18419efeac8f3095a465f468fa6c4c19ac1db0182340c9"
+      },
+      "evidenceBytes": 14196,
+      "summaryBytes": 7338
+    },
+    {
+      "id": "96",
+      "names": [
+        "Kosciuszko St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "facc97ee4a1db8cbafb8bceb144447061e8bf801517d10d585f5d6054a397076",
+      "inputs": {
+        "evidence.json": "dd6e706843f5fa82c6c6389d293067af34d0aa1f09a30b46f4cd9e04d5b56b63",
+        "plan.svg": "017a6c63beb38d895ad869c656f9b660da64bb04a7b18d4da55de3c76e2fea4b",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "93bb0ef2fad9e3cc8f6d048b92f6a89f0b1725d152d96e126bb8d8e3e27deab6"
+      },
+      "evidenceBytes": 7418,
+      "summaryBytes": 2608
+    },
+    {
+      "id": "356",
+      "names": [
+        "Church Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "a5a2081dfd63740c98c73af64d17f0c09f3435577331603c7584abad4abe558c",
+      "inputs": {
+        "evidence.json": "4c9fe46b13bf68773b9666eadf6beb351df23bbbcf312cdaa9ad17dff36b574e",
+        "plan.svg": "8b2b37258a926ad0fa47be96ac724aef87fa33872d9f62d07c8a5811bb21cc30",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "4a0a95785b0ece3fd505a1ff76a05be5d54db41b19fc37c56ca031f5e2295092"
+      },
+      "evidenceBytes": 12312,
+      "summaryBytes": 6427
+    },
+    {
+      "id": "113",
+      "names": [
+        "Knickerbocker Av"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "6b9815534d25bcba4cc73d02687941edcb0b7a9f72f61b83ec3d1085ef8ef08b",
+      "inputs": {
+        "evidence.json": "c5213eb9c55047db8e1bf422b6cd654ec9763f043eb83aebb61a8f4412b4d6d8",
+        "plan.svg": "24072527a7ee0e0fba1990599f1314102c0fc56dcdfed2b647423ffdbe3b72c4",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "22ee33430812e1f12b0aae0f2389648c1bf1c30d5c38eec951820eff7d64e5b7"
+      },
+      "evidenceBytes": 3383,
+      "summaryBytes": 2100
+    },
+    {
+      "id": "344",
+      "names": [
+        "Kingston Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "dbb59f7dc4f326b6e45323424ccb60f9d4aba798e0b0229286d79320dadea222",
+      "inputs": {
+        "evidence.json": "fd32199efa6a1397868dfc9f6780427d0ecd0f9e00ca0f7ed04d7bb38ee8af1f",
+        "plan.svg": "4cd4b53fd6cdb99a4ae3bdc9b331f8b8ed3efc0a19875f8c6b46f0fa7a25ec18",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "0571f8e1797a022d9207ea3e0af2571f395ea678c2cc1b39a1224a83193b1a84"
+      },
+      "evidenceBytes": 7651,
+      "summaryBytes": 3878
+    },
+    {
+      "id": "3",
+      "names": [
+        "30 Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "c94cd7eb73d8e2677a3c121d1b470d7ae165e83dd6bd927dd175df88712047ad",
+      "inputs": {
+        "evidence.json": "192b605b02298d37c1d7dbb99f533385b24888624dff485705249c1cb1e35057",
+        "plan.svg": "f8128bd208b17d9625ce615b1b665d50ae0dafbdf076ecf1a90e6a099cba283e",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "2be6cdd1edcf7221b6a619dd38422d6e6ab1a74b42863e42c2731c9993add171"
+      },
+      "evidenceBytes": 7275,
+      "summaryBytes": 3277
+    },
+    {
+      "id": "373",
+      "names": [
+        "E 149 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "8aa4b6eaba49a85e92bae14ff34b3563d159310d57ab028b106092191d636437",
+      "inputs": {
+        "evidence.json": "3eddf127b84979ff20bfaa945f614cabb1d15e8166ac82c3e128888814f59ac2",
+        "plan.svg": "17ee585834293c0689257993efd99c52543ba2b8e9109343d5dbeae8e3120b19",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "897243b1b894b6b75e9212974d9d0ca25fb970319fd88e477b087816cf68ba8b"
+      },
+      "evidenceBytes": 11392,
+      "summaryBytes": 5197
+    },
+    {
+      "id": "306",
+      "names": [
+        "125 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "f7cb897510e0ae100f750e6a6c92fb1aef5e60f822b2c4697909ccab222deeae",
+      "inputs": {
+        "evidence.json": "c43fe33ed975f6e2a9c8b1d78f003563acc692cfd913b18369115f6ae5b583ea",
+        "plan.svg": "164090ca914411a41ec6bc199f05d536e3b37c2286cde6c8ccb3327942279684",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "33e5946f9ed12b0b29189ea606383739e39cd531fe495c33d561e55a6c3b7500"
+      },
+      "evidenceBytes": 9573,
+      "summaryBytes": 4018
+    },
+    {
+      "id": "471",
+      "names": [
+        "34 St-Hudson Yards"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "581b98e87c251334db119aa20613bd47646e6931f46c698b8254206e0e111c6d",
+      "inputs": {
+        "evidence.json": "01313722b5ca2c06be1e6ad12208fecadac6ae87e2e3d072c0220e6f5e90dcdb",
+        "plan.svg": "fc10361e8b3fb5233062e9798fcf6eea9454bf92db3fa4d7783ab5b8af1d3604",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "12fe54935cac79f2e1244fb00563b59e1a7d69d360223e6814e553ebbfebec41"
+      },
+      "evidenceBytes": 25323,
+      "summaryBytes": 14953
+    },
+    {
+      "id": "423",
+      "names": [
+        "Allerton Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "157f3216476f7d390d9e77f87b198024a4359c0d939509a9654f2e6f496bce85",
+      "inputs": {
+        "evidence.json": "c3466cb9a27f9442a50b9dee1ee0bce772f36e48a13f0e58bd9a1ea6b304f102",
+        "plan.svg": "d815c1fd3c8aae3e7185a739fafbefcafdd6269ad7f3b378084e4c2b1dff6bd9",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "8872a664e3ceeadcf40fdd5b02fbc25b03d7103085f7d90d18783bc4b882c24b"
+      },
+      "evidenceBytes": 4044,
+      "summaryBytes": 2896
+    },
+    {
+      "id": "179",
+      "names": [
+        "Nostrand Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "152c5f0808ef090530df567b65e58ba813e8b959f60c0016f8f09230389fc723",
+      "inputs": {
+        "evidence.json": "41702b26465efabd253db38a580bcd4abb8143407b5528a0598bcd98d4bd67a0",
+        "plan.svg": "27df649bc5d03e86ee553b28246d97badc1a0a1a5646ac09c44a134c58c276bb",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "e479d4dd3cbdac05bc3a7a7c6fce642d7ffdeff81b9de95b74dac7dc1b143dbc"
+      },
+      "evidenceBytes": 7917,
+      "summaryBytes": 4349
+    },
+    {
+      "id": "348",
+      "names": [
+        "Rockaway Av"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "bc08447edab4f5072305ec9f9b271ecf924f9e17660fc6986ad8a5ae2f941bf3",
+      "inputs": {
+        "evidence.json": "da27a08f29a521477a3e4bb8b3da6071ca245d7e0cb4d912f0160132fb132363",
+        "plan.svg": "1c143fa62d51a715c01b49c79529f22e2f46a10d0a4bd7ad89515e855716b76d",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "de6d03169385c4a66413065bbb28863af3999e64f2ad8d25e3b3a4b3582a4b9c"
+      },
+      "evidenceBytes": 4583,
+      "summaryBytes": 3061
+    },
+    {
+      "id": "145",
+      "names": [
+        "190 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "cb6477de80d9e273d65ed8a414b5bc7ed1927650103c994fcd6166be51e6eebb",
+      "inputs": {
+        "evidence.json": "65351a4bc634334e5b52e1828fcad36e710104e23077561af102798174bb34ca",
+        "plan.svg": "1b5b9a14e994a2b079771e263edd97e4c00d1cf05d3ceae0038b63aab2b04ddc",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "b957359ee8f505ac399c6d6d6116cdaf7ab2d1c3eaa7f59f61015b5eaba4c064"
+      },
+      "evidenceBytes": 11604,
+      "summaryBytes": 4725
+    },
+    {
+      "id": "379",
+      "names": [
+        "Mosholu Pkwy"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "572c0af4a6222087f4867db28c8c81dcc49df19cad859dfd5caa43998f67389a",
+      "inputs": {
+        "evidence.json": "17d87932c4c8cd5bf63ee1076ff78832b43937750161c71d61ca6c80fb40da08",
+        "plan.svg": "ee92373987ff4f167a6b108c2c7c2e2112a7e6af61e7c2d9f4daced005509fe1",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "9ecd798afda90b111844294f230d273b4e09e89ea791eea4ceccd10025d44403"
+      },
+      "evidenceBytes": 11254,
+      "summaryBytes": 5534
+    },
+    {
+      "id": "158",
+      "names": [
+        "86 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "60ea1e9185e62c4b332bf5eeb3276a9697f35b2ab586f3684caedc302ea90bcd",
+      "inputs": {
+        "evidence.json": "5f83eb5d8b2c002d5d665c714d8c9956801c29082f26fbbc915d8bfe2cc05f06",
+        "plan.svg": "2f4f5a7939085e981ccce7989502060af68291d57da0e20047485ac53563d3df",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "0cf31d781d823db2cae5c93282665812bef8dfa980c44522b563499b8c5b78b0"
+      },
+      "evidenceBytes": 11194,
+      "summaryBytes": 3953
+    },
+    {
+      "id": "365",
+      "names": [
+        "Castle Hill Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "8afa537c83522404a9878e43df6000bed2780fb4bc28dff25fb500e289de2f49",
+      "inputs": {
+        "evidence.json": "9593fdc66beb78721390b6fe6b3eac550c4a7bc81c0b6cd10b4d2d5f2e5b7943",
+        "plan.svg": "fa4d6b59c306e77acadf6ec4ce3ba65e5eb91e48b5817ab36efebbbed942a285",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "14b7bce20aeef86aa9e32333f98a0a2f6044603638f55d47c5f4b1ee0e6f6338"
+      },
+      "evidenceBytes": 6116,
+      "summaryBytes": 2832
+    },
+    {
+      "id": "217",
+      "names": [
+        "170 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "3bb6a993eced86d25e0ccf7be055f035ce096b45d8d37ace5bc9241627292a9d",
+      "inputs": {
+        "evidence.json": "d3441c4267637c26de61cea7709decbabba1a024ec8124d04861369a1e14614e",
+        "plan.svg": "0839d6ca098daf941fd87f4c65b7508f6835665cd32495de26168cda221861a8",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "a74ca1a087c3ee19e61977885d28378299c74ae821986cbfa66a595c534acd2f"
+      },
+      "evidenceBytes": 10198,
+      "summaryBytes": 3285
+    },
+    {
+      "id": "460",
+      "names": [
+        "33 St-Rawson St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "18673a76f90e34b588d68781ad86b652c0d9d1a8c9495abbd9bc37550eab29d8",
+      "inputs": {
+        "evidence.json": "e06a90860170d407a7fde36ade43dda606109bf99958573a326682f166318712",
+        "plan.svg": "f79a21593065dbaa8161899e097ed2d70fec18d3e7f5a4f20d4e2feec6ffb01c",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "b44e76ce067f699031753fa8004011a09da36a86fc08e08511165336c4532b2f"
+      },
+      "evidenceBytes": 6989,
+      "summaryBytes": 3325
+    },
+    {
+      "id": "180",
+      "names": [
+        "Kingston-Throop Avs"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "479c45cc668a5b9d46bca58244998f3636ab698b27a83dd807aa1f18783ac44a",
+      "inputs": {
+        "evidence.json": "5f33661f4126272e9e6dc65f564b442c9600eaee3b0b5b569090b09ff643c21d",
+        "plan.svg": "71ce8db785597c79d979cdf6b288ad77c0a917d7e0f4cee8e8d6d7ea984ff52b",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "2e7158c744fcdcdcbb984dc949d282415e06f2f5e8ec97b03c782d7ce97ef1f5"
+      },
+      "evidenceBytes": 5393,
+      "summaryBytes": 3546
+    },
+    {
+      "id": "60",
+      "names": [
+        "Fort Hamilton Pkwy"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "a1a40841c709c5161285e0c87196187b513456d9e85d228413caad2394e8544a",
+      "inputs": {
+        "evidence.json": "69005facd01e336c1f1f8bf056cab928d5c666f776355339796ffff7de540bc6",
+        "plan.svg": "382ec7d8dff471df0200e00500451e7936458032de4fdb2b8a804de9bfae4bae",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "281beba4a57485ba3f30a24d94d9ee7c51f61e7b7f891f08c9242910b5b56ecd"
+      },
+      "evidenceBytes": 3758,
+      "summaryBytes": 2648
+    },
+    {
+      "id": "259",
+      "names": [
+        "Kew Gardens-Union Tpke"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "8b69a0f305e6255633fdfdf6bbd9f3ed011f4378930a2412afc5b81e1145febc",
+      "inputs": {
+        "evidence.json": "6c41e460954e8518eeedd9d3b88a657bf6c46b853103c6a35f76c08f065e66d6",
+        "plan.svg": "d38f7893aef55733ca1dca1e1afb0db9a4f79feaba002efa37e14b58507aeb9b",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "cc0d59acd636ca231f6478f5a048422a1079a515ecb2197731ced995ed7f5a00"
+      },
+      "evidenceBytes": 19717,
+      "summaryBytes": 10986
+    },
+    {
+      "id": "253",
+      "names": [
+        "Neptune Av"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "1d6fb942cee3b25ab6f5c25456b385f21bb3e14f3274f5688c7f28d415c20441",
+      "inputs": {
+        "evidence.json": "c6b9cbbc2b4989a4bd9ed2160c0f6e2c58ae92ecbcd378e6403414853bc55066",
+        "plan.svg": "9528ec91448c1221092c07996a15826e2e1176b5343dc9cd08017b5361b55d66",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "50c95caabb37ecb9046c5d0c37f9dab12a3f1ba386d4ea98050fa6fc3af8c84d"
+      },
+      "evidenceBytes": 3677,
+      "summaryBytes": 2379
+    },
+    {
+      "id": "242",
+      "names": [
+        "Fort Hamilton Pkwy"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "d86add701a0f580443e2c7b82be3d4e09beb3043bf99d9f45feb5554cd126ec4",
+      "inputs": {
+        "evidence.json": "3f867cd70bf95c4efb7763684147dc5d0226db735ed5b93cc2bc181e7acdaedf",
+        "plan.svg": "13bc2984c58fca940ccdeb9bd2635d9b4946bc7aeb125ea8a18775c3374e55ae",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "2fe2f76665342061448c4babc97d3216efa7b638edf203dd4ffb97c63131b433"
+      },
+      "evidenceBytes": 11127,
+      "summaryBytes": 3381
+    },
+    {
+      "id": "82",
+      "names": [
+        "104 St"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "a648ac984e40ba6f927103a3e35ac44acb0e9d6654d0a029a9419b515e71596b",
+      "inputs": {
+        "evidence.json": "82a09c5b52d4747026b843f08da101fde8da1e8de983f3976989e0ecb8598a3e",
+        "plan.svg": "366954f54e86128ab7398194d10d7bbb91a7f9600445c96d49c09d79c8f38d9a",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "7d1d9443bf8de430bdaf0de7d60850be7b4f2005b4500d2667fe39f7edbb3680"
+      },
+      "evidenceBytes": 3822,
+      "summaryBytes": 2438
+    },
+    {
+      "id": "257",
+      "names": [
+        "Sutphin Blvd"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "ac7a6f23c13ed966811bfb66c875dda3ed1c13afdf213613bbc90eeeb812dbe9",
+      "inputs": {
+        "evidence.json": "6933b6bc89cdfc662a9f17da92338a069b4c6e4f27a86fde16acfb6d1b62a2bc",
+        "plan.svg": "0e932fab54bc0d93e7424ac9ff7e3664098c7871edd8e630acb3220f3972f9a8",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "18e7c1fbf3dcadf7bc42dc5504d72e8d352948fda972e21c6d2ed42deff70df9"
+      },
+      "evidenceBytes": 8825,
+      "summaryBytes": 3968
+    },
+    {
+      "id": "81",
+      "names": [
+        "111 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "4b3cee161125dd3f0aeb81798e307aaf41c466e172afefb82b647e3246363bfe",
+      "inputs": {
+        "evidence.json": "f01145333a2482a227669dd51af6d114b00dbf25f7c43a5cd46c618c8f4f57fb",
+        "plan.svg": "ad4e2a40bd8e8b0a872afa02d35327c05fc584966deef08655350582d0906850",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "2e40a044fc5f382c65326c6d3cb2f23b2c82a8da796a3eef7108c51cf0e37b62"
+      },
+      "evidenceBytes": 6750,
+      "summaryBytes": 3100
+    },
+    {
+      "id": "286",
+      "names": [
+        "Broadway"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "92899d87aaf35ca5c31eabdc3fd1459f8150ff7ccae10d828a59d5510bd52a3c",
+      "inputs": {
+        "evidence.json": "88c538055337bfb3165a75ac5eb4784194f8049db498429906faab5a84f85219",
+        "plan.svg": "a162d8c27539a7f4777c67f7d906f8517f24eec42577b208afae7632156e5af3",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "91d220b63c1d45297c9c5be223349f1457cbaec4cff1ab2ee7b29999cf2a0194"
+      },
+      "evidenceBytes": 12047,
+      "summaryBytes": 2972
+    },
+    {
+      "id": "110",
+      "names": [
+        "Forest Av"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "5c221cf9440e8854bb1bfeb266aa4eb81f5c807b8befe4ac06cbff9b09bd0073",
+      "inputs": {
+        "evidence.json": "22ae251737ac204f4db845e3d2fe17a99ada831ef6847244d2e119b4d4f86b7e",
+        "plan.svg": "b45c7897e9fe75233f72c4651346df5ff3286ed21d4881fc17eb8f8287e28e3b",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "9a0b8ee87274f32367790c1361b11b0a2472385b8dc90563ccc01546cc4fe192"
+      },
+      "evidenceBytes": 3459,
+      "summaryBytes": 2087
+    },
+    {
+      "id": "122",
+      "names": [
+        "Graham Av"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "d3a84729e0351edd585161240f405e8302c7d73d9de7639e2f7a0fa7825b15c8",
+      "inputs": {
+        "evidence.json": "1b577b9425056b256e45ab64737fccb3898ae05e774d3674fcc32fd97beb0a85",
+        "plan.svg": "110343bcc12aab32a3f82d96cf10806f452d24568301b495b6ef2885260702eb",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "e44a2fbdf53f98eb2b3a4b717c979070e45de69317913fef63cd1adf2c717430"
+      },
+      "evidenceBytes": 6580,
+      "summaryBytes": 2299
+    },
+    {
+      "id": "1",
+      "names": [
+        "Astoria-Ditmars Blvd"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "2b9034086fb79ef18689aba77850f55fe20c617b1dc0582ce8dba718264181df",
+      "inputs": {
+        "evidence.json": "ea5166ce098ec3f045d2faf38d9d4edc63f85337edc455e6f6e3f36b65351ff4",
+        "plan.svg": "87fc536120a2333cc5e52a5e5265c5684b6d646fa75d0fa6a4d9f15dd4835628",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "bcacda1c68f24b3fc946dd7a744c17a93fdec2ed797e065646dc271c474e4469"
+      },
+      "evidenceBytes": 2543,
+      "summaryBytes": 2422
+    },
+    {
+      "id": "270",
+      "names": [
+        "46 St"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "881a972fb7f2d4f1e3a9bb215332356d879d7559cd559b3a1cbc939d45e7ead7",
+      "inputs": {
+        "evidence.json": "8ace6649c5b6016aeecd90672441d42570bcca512a0fde4445f7a146dd20fa52",
+        "plan.svg": "668665927a76f8607b0c92cf5d9cb0f466d59f813e678b1d03e3f319f83e3d0d",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "4396cb1ee08a1e6b5509005ef82d5f69cd5e5df204f43e37a4d6c9260d216749"
+      },
+      "evidenceBytes": 10312,
+      "summaryBytes": 3590
+    },
+    {
+      "id": "297",
+      "names": [
+        "215 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "a187111a4a172cdaf2674a8eded1f663518e7fd907522569fbb17d86b75cda91",
+      "inputs": {
+        "evidence.json": "00c27f7ab1dadce406d6cdc18b6d81e3ecc8b3d26bef09c86fda8cce656e8d7d",
+        "plan.svg": "08fe8380eea91e6a5fbed997a0216a147150e9ba282af81c2790af6433ee7cb2",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "59904e687ed19edd79e8bbf57493a22a995c439c59adca29e33e1fb044ebc648"
+      },
+      "evidenceBytes": 7666,
+      "summaryBytes": 3623
+    },
+    {
+      "id": "16",
+      "names": [
+        "8 St-NYU"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "ccedda43bda61f8634f9e5096c67d1df203692c9847b028f6ed0134552198a24",
+      "inputs": {
+        "evidence.json": "f442bbfa0931193ebf6d9fda72807e1cffd7b62010b241f7aa6eb5f06789198d",
+        "plan.svg": "86b42fd279ec1b12100a40d317473f9c677395d83e31f6cd1ab3441fbba33b4f",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "75df36a84360ef21190558bcafdd44d854f761e2b2016208ead3ba2226072913"
+      },
+      "evidenceBytes": 9511,
+      "summaryBytes": 5154
+    },
+    {
+      "id": "424",
+      "names": [
+        "Pelham Pkwy"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "9ac163bcb12327cf2af88a76d4e85420a14fe2edf29a54134cab44cc6a81d7f7",
+      "inputs": {
+        "evidence.json": "f26bafaa39f08c4e09cf6038c41975f449aa1843eb2bb0173d1cce939d48ce2a",
+        "plan.svg": "8b8b8806a49d24d9d0b7bda082c93fc30a67b10859550b7673579f05bafc9309",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "1b4826f687c3ffb0f2df3df6ae66627dc85573cf2105da07c451490fe0f85065"
+      },
+      "evidenceBytes": 13902,
+      "summaryBytes": 8192
+    },
+    {
+      "id": "30",
+      "names": [
+        "Prospect Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "ba1c4c1ae37e7b4546bef37de8e8ad9323a294a164508b7fe3ff76243c0e9275",
+      "inputs": {
+        "evidence.json": "3c3c57177e118c76369da4e00f1088a1aae5f3279e8d06de7ec0784b8d752835",
+        "plan.svg": "9978d56a5bcfcd4ee2c5c9a838bd2f532f3776235960b753821e5075ef60b0d3",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "0561c64a79c8dcd111ca95fa02417660ad8bf68834ef5971b6e6adc757e6c6c2"
+      },
+      "evidenceBytes": 8810,
+      "summaryBytes": 4519
+    },
+    {
+      "id": "380",
+      "names": [
+        "Bedford Park Blvd-Lehman College"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "13023272aa3a4b1cd51cf8af6ca18c9d4d4c9e2b1bb8948cf992778d50e38ac3",
+      "inputs": {
+        "evidence.json": "45938e68ebea6e59e7f5f138b173f775fcdf9891c26356ab4c3c9e2b2cb0bda0",
+        "plan.svg": "3ad21b13b4f10ec0a869cf3338b7466696d0672462bf25e104c6c5178dc4d74d",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "6fd711e238682212ff1fb897b3dcce249b7da757a332c166b790006b9079d21c"
+      },
+      "evidenceBytes": 5491,
+      "summaryBytes": 5437
+    },
+    {
+      "id": "314",
+      "names": [
+        "66 St-Lincoln Center"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "9b1019aa2aaeb779c07c2d7761c36abd83a6210e089d1e240ae4e9af372b4c7d",
+      "inputs": {
+        "evidence.json": "a99654060f8304fe932d30774d023b04d1ba0aed97882d82dcd59e05f94920fe",
+        "plan.svg": "6c0b2c37c8320a17137971bf57813dcf7768cc24ebd058dc40b2fde2a17c9dce",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "ca977c1241fdd0300b2cd3d0b4ebe799941ee86cdb6d262c68279eb947f27c26"
+      },
+      "evidenceBytes": 15916,
+      "summaryBytes": 7121
+    },
+    {
+      "id": "367",
+      "names": [
+        "St Lawrence Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "2c1dbf22c25aa748b258157d40ddee2e2599aeb921891efa01cda4de81808b9e",
+      "inputs": {
+        "evidence.json": "8d4ea99f22d1624e11332de08baff84756b7071f0b45580fa712eabfeccd5488",
+        "plan.svg": "31306b5cdaadb42a493fb1e8b95b2696eee046c331ab64151906f3f014a23c82",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "bcde5eb06248b21e43ad804b028a2d746d3979ea31b4e4265364791e0e070cd1"
+      },
+      "evidenceBytes": 5320,
+      "summaryBytes": 2388
+    },
+    {
+      "id": "336",
+      "names": [
+        "Hoyt St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "676d0435ba07bfdb2b1bfd4dbd7ccb60fb6792e6e9563973517dd5ea842a81d4",
+      "inputs": {
+        "evidence.json": "3878aa6dc34f42092fd1b2bc347fc34509e6e8674c39facb5f9ef0265e33d861",
+        "plan.svg": "722c70e10f9285c2233eef3dac80c11d2f7e736e99f99a7639dfe3ef61648ffa",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "37521c2e6e4fec85e8019ca9892bcda7a3854c6e010c08cc9a134f1d0589efd3"
+      },
+      "evidenceBytes": 12618,
+      "summaryBytes": 4987
+    },
+    {
+      "id": "448",
+      "names": [
+        "Mets-Willets Point"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "cd6979421523bf20ba9048e0be01f2590d448a3e3755db392088e7297aecf5b3",
+      "inputs": {
+        "evidence.json": "ed8d4b1f6a967527ae5d1b5e651b5489ffd910bb4b0b230ccc9648156cbd06de",
+        "plan.svg": "a203d732983dc0d8fa8c11bc2d8866ebfdfd74e867e2b33c7362177dad6c0231",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "cea80947aa0cd0a505fb0f0b75953af745be3612f3b4500410b76c9a1b51d606"
+      },
+      "evidenceBytes": 12468,
+      "summaryBytes": 4719
+    },
+    {
+      "id": "357",
+      "names": [
+        "Beverly Rd"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "0421343744eb5bb2cde2bd13cba57a259eea8aaa08a0b7ea4b5f3fb9cda8b821",
+      "inputs": {
+        "evidence.json": "ca83556e514691159f249807f8b1dee16abd8ded98e1785d7cd4cc973362dab6",
+        "plan.svg": "32a4a0b325e15b6e7570019a41659e871f3972af75e3b22a14e6f4311159184f",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "140fa839daed889fb531eaa43905d2d8ad8fe7cd43069f9ef6a0453679771b70"
+      },
+      "evidenceBytes": 8032,
+      "summaryBytes": 2505
+    },
+    {
+      "id": "64",
+      "names": [
+        "71 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "c2c6df68773a3ebd1ff26a82f15d6076b8b357567b300dd6b10ede7108ab1d67",
+      "inputs": {
+        "evidence.json": "c777a586c67aa5bf17c4a6ea294e0f3ee84db42f2b2e8cea3d28f78c1a958be3",
+        "plan.svg": "98a67dedaf56e0ab9273b87e13cdd6647149f9af545ff9053438726a4ca82710",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "f38d4e0a12300b78d4e5e9dee23b2c517e8cee19ddd76ad552c602aa6bf9f6a2"
+      },
+      "evidenceBytes": 7159,
+      "summaryBytes": 2915
+    },
+    {
+      "id": "405",
+      "names": [
+        "23 St-Baruch College"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "5e96818f1fb3c30ed49ff63910bb94fa0e7e68fde7850635717e1131af5d6a94",
+      "inputs": {
+        "evidence.json": "b4891803b526205f05a013061d22268c4fc76ef6d40bc1c421ffa5a9dddba047",
+        "plan.svg": "901a28b974a29c88f6da1ba30aba9ee67a1ff389f1ab47f9409e0f34169d7890",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "31add3aa1f10b58d72b7706cba67fc1dd0e72e891a141cb8f3f3b0b2722dfb85"
+      },
+      "evidenceBytes": 8619,
+      "summaryBytes": 7717
+    },
+    {
+      "id": "250",
+      "names": [
+        "Kings Hwy"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "22fc4d5b206922a09ced0fd46dc2c2052e7023172f83d932dc26224f45f361af",
+      "inputs": {
+        "evidence.json": "e38b436b27a81dcd20d74a80c3dc7654b045275ea5a7b6cb29ec360fe787f3a6",
+        "plan.svg": "ce3df809816a5805397773b18a8c6dba1e2ee9c5156838a3a579d5485f64bb8f",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "3d1bf15075f047df3613073cd9ea9e5f2e65abd714301ecef1e2533a59dc5662"
+      },
+      "evidenceBytes": 9423,
+      "summaryBytes": 6295
+    },
+    {
+      "id": "147",
+      "names": [
+        "175 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "c7350eab6809295a31e28b97610a6cfa037b317f2509f64966bde09ce538f1ab",
+      "inputs": {
+        "evidence.json": "08a909ff6d334f8be6cc7182be4687de9b24c624934cb56a14772c641665a1cd",
+        "plan.svg": "a9cc1c03ca4b282c2109c8860f2c8ba1a398d5734f6e4b5c1e5c216db108a21f",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "cfec18ab8a2217000d8daa21c9d98b733f32bfa3fc3d3460516880d520d0a785"
+      },
+      "evidenceBytes": 9063,
+      "summaryBytes": 5173
+    },
+    {
+      "id": "93",
+      "names": [
+        "Chauncey St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "f2c66ad6fbf48fbbd7427d0b7f6566373d2736b2813ded4cfa6c2a2efc1b2eb9",
+      "inputs": {
+        "evidence.json": "de76e2badadb1a0a77de0008dc73c9178f05497a82cb4edb58029a94b62302a7",
+        "plan.svg": "11058b7e6fb1633e84932ae6a912d232096e6682e053adbabb3ac8da28f18947",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "196d11e7980e07e45e3042bfee4051878a4ef96e2996a8efeb86738b28082a1a"
+      },
+      "evidenceBytes": 4017,
+      "summaryBytes": 2878
+    },
+    {
+      "id": "159",
+      "names": [
+        "81 St-Museum of Natural History"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "b78609eb8c5bc688f7919030eff46451b58c1b90febe773b18381c7140690e0c",
+      "inputs": {
+        "evidence.json": "029294c51224d624fc1d96553eacde1d593c3c4ac8f9d8c9efba274d487cd938",
+        "plan.svg": "0bc57549f027b4cb808d16fde64049a9a4323c557b592715c076fccf558ae118",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "8ef819eaf367a5b51150d6a007a37976ed98c3c2d4d810ec32ed7a2cc56a004d"
+      },
+      "evidenceBytes": 9350,
+      "summaryBytes": 3858
+    },
+    {
+      "id": "422",
+      "names": [
+        "Burke Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "ae48fcfd35cad75e07dd036632627c08180de71ddfb8dcfbdd61854fdd73352a",
+      "inputs": {
+        "evidence.json": "696036c293feb2da8c1eceb5e7360cab9318035798283e163e9d3e26fa8732e6",
+        "plan.svg": "71643d6b964ef1798f0ed5a2e98b9fcac91a46374d7f867e5877efd6a1d862d4",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "67050f627367a1f11d5bb38e341cbf7dd1f9c7cdcb23720b721a4e8863e1634e"
+      },
+      "evidenceBytes": 6112,
+      "summaryBytes": 2907
+    },
+    {
+      "id": "218",
+      "names": [
+        "167 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "6b37fd9dcd1d93802a0380a2c459e7ed167851324599d3a82c9b29a77959ecb9",
+      "inputs": {
+        "evidence.json": "a60be3c69aa2d7b7b827e1110caf62423ba08b003b26d7a86f032a9fab5e23b3",
+        "plan.svg": "e2c53d716a6327f93acced0e9d18d60bcca0b7f6237ffd5193ce5e7ffdaab840",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "e7cc61785f181cc5828d4eb33e2a2e5692d7188a278e953f584299ac76a3273e"
+      },
+      "evidenceBytes": 9862,
+      "summaryBytes": 3855
+    },
+    {
+      "id": "386",
+      "names": [
+        "Mt Eden Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "c2a5876b17d4c222daffbaea72ede5ac152a7f17f73de1aba48ad887ae488c7e",
+      "inputs": {
+        "evidence.json": "65b358f753dda1eba9484ebe5f04c74353889ee4d9e167ca00fd833cab098c51",
+        "plan.svg": "7609fbbdaf170a9c25a80ab776d984d74d7bb69b1b1502998132dff6062b8331",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "d6d122995e74440bf07060e98593cbd9baeaa4c6799ba79c12d62439bb397155"
+      },
+      "evidenceBytes": 6018,
+      "summaryBytes": 2445
+    },
+    {
+      "id": "176",
+      "names": [
+        "Lafayette Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "6e9fa5e3db49d98a4e4a1eb47d8baa48572cf23aeafb0ad74649bdecb6f57321",
+      "inputs": {
+        "evidence.json": "5cdeba0a9ada993d0b361ee09f23724e40e23164c52d0141706d3dd8ca562732",
+        "plan.svg": "766167f106e3fd67d381813e1ac5e8b1c978c787c5ac0c2efe0b9cb6796dd5aa",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "7394e1a084b7d9ace1aa6f4d12bd2d0bcbf45865e04a1296dd036577df096d80"
+      },
+      "evidenceBytes": 11339,
+      "summaryBytes": 5042
+    },
+    {
+      "id": "362",
+      "names": [
+        "Middletown Rd"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "53913985584200c5ca9a9be1a8c9def755da8e4a4784f67050d5927f92beeac6",
+      "inputs": {
+        "evidence.json": "7f17aca6dafa27344d93255a26026710bb4d5eb1f3b040cd7d54c1a65e8c751e",
+        "plan.svg": "a17f33df17c11e552f5a78c80465c79dd9f09ec4210d20652142a7b81f255f81",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "f61f669281643ae7f7f9ea844db2b5f75326e522cd4452c9b0f615ad2357978a"
+      },
+      "evidenceBytes": 6192,
+      "summaryBytes": 2835
+    },
+    {
+      "id": "241",
+      "names": [
+        "15 St-Prospect Park"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "5fa5451b2c214844dc5182a1e168cf1731d8aa1f6edd4a148de64bf88e85298d",
+      "inputs": {
+        "evidence.json": "6263873cd86e9f2ced6d62358275686608062c7de900c5fe07a2628ca2bb85c6",
+        "plan.svg": "e401e41231c78d6b4b6bc86169d584cebf69c9c78fe21325eeec5cc076b6638f",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "a232a6cb66188802eb786202834cc54593170b96440eeb4a812022c15aa5e6f5"
+      },
+      "evidenceBytes": 11389,
+      "summaryBytes": 3007
+    },
+    {
+      "id": "456",
+      "names": [
+        "61 St-Woodside"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "44f44a811d6058b09a76655efb7e1a7bf7c0dcf5b0bd937c7b9b114c8ada8f26",
+      "inputs": {
+        "evidence.json": "635bef02044d9a936243c826b22983882f0faa5ca8a4cc29c66525f140838cc0",
+        "plan.svg": "e6473d90b1fddf7ddbe7ec10e253a31a4d3844cc4d597cc7eb17b1cef873bd7c",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "f6fe1fdb0d2d90b7be1a4bc72a36751a6c300b56158c3f277fdaea7a3ec80cbd"
+      },
+      "evidenceBytes": 15108,
+      "summaryBytes": 7625
+    },
+    {
+      "id": "254",
+      "names": [
+        "Jamaica-179 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "074242c46cf6294df867065b739d8216990d962fbf27673d1cfe1669c542e90b",
+      "inputs": {
+        "evidence.json": "f56944468b1750ca1fc4966767fb5c2a86781810f8fda736773f2cba37846658",
+        "plan.svg": "ba10afc9cf560c4686e4f9daeb9bcaeafd2a3e72df4c6f2d6dfd43671902f5b8",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "ed8317b752422a52b700d5705934f783d99b611b58b41038051afcd948a75c2b"
+      },
+      "evidenceBytes": 9751,
+      "summaryBytes": 8224
+    },
+    {
+      "id": "68",
+      "names": [
+        "Bay Pkwy"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "960fa556d29313db32e02f60dd9dfa773f5ca0d18d26d7309ab444dc421b75b5",
+      "inputs": {
+        "evidence.json": "512b8be013cdd5b267b68ea3d457c0976deb9f6e348d91cd62e2acf8f3881ac5",
+        "plan.svg": "e88ece49f6794fe41fef1e0f35893131fef8a2fa1c5a170b7ea84f50c9054f8c",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "13acdb9689760bb7ef6ca1aee624299eaa886da703c060317f4b0f9f12c0f63a"
+      },
+      "evidenceBytes": 9249,
+      "summaryBytes": 6793
+    },
+    {
+      "id": "282",
+      "names": [
+        "21 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "292537bbeb676bef1c7c22a9e728bc8203f723e7e79e308824d00ceac88686e9",
+      "inputs": {
+        "evidence.json": "9c0924a997f9476ddefb64f0da8ab05fa480424cc6ac02a3e3cd5e6cd6927180",
+        "plan.svg": "8522ecaa8b9bcb9f07c87a5c3411af2bff93942a6be9d2666a50b791fdd53d44",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "d6353594db2813c2d943c9b4a767ece4a528c46dbe8b0764f9625e6d5edb9e8a"
+      },
+      "evidenceBytes": 9794,
+      "summaryBytes": 2855
+    },
+    {
+      "id": "245",
+      "names": [
+        "18 Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "e6e85981c40af399e810d6358e704bbc1d64f4678910c97c4ddb1c9f4be93289",
+      "inputs": {
+        "evidence.json": "3958fc79f2606cda360302f7472127fdee651ef4a60b67010397766964cbbdf5",
+        "plan.svg": "6655b43d75b9e8e7995521dced703cf726f8be2a9c092a9a63f82a27cbba23e1",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "302fcb89f83b80489a5156d778b728ed9ce9f1a86de6212d02be5facf0845d0b"
+      },
+      "evidenceBytes": 5095,
+      "summaryBytes": 3146
+    },
+    {
+      "id": "119",
+      "names": [
+        "1 Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "bf645203e6163c03f5c52a13822d0d2aada2d6534e050776ad0975a40ac1c4ad",
+      "inputs": {
+        "evidence.json": "c793951d2524c232b86b18630026ede76f883f3ebbfbded516adea5e64b0345e",
+        "plan.svg": "e3c24a16bfec7b3cc969315960d8ecb274f3d5dd517ac09883bdd628a6a63bca",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "a28d91334099c0994d33e5e2f6a1210521a0426da222905afaa115c2c8a76b42"
+      },
+      "evidenceBytes": 10644,
+      "summaryBytes": 4954
+    },
+    {
+      "id": "88",
+      "names": [
+        "Norwood Av"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "dd3575de5913d4230afc19eaaa0ba4d5f66e01f86389bdac2edd04b7d4ff47f9",
+      "inputs": {
+        "evidence.json": "0edd444679e36c14aec69a9db241e01d7cfe0e3e3d8e29afd94ec83c3bb927ea",
+        "plan.svg": "e7f77f201e44559c01fc1f0e76a8726f32ff852270c0d35900d4476c2a5eab7c",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "6367acf492c30797dece503a405f1e286b93bec7df8afc846c72ac3d844c6868"
+      },
+      "evidenceBytes": 3399,
+      "summaryBytes": 2442
+    },
+    {
+      "id": "272",
+      "names": [
+        "36 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "e0c2489043be333541084bb42cab886b062e19931923dc3833456b6550f3969d",
+      "inputs": {
+        "evidence.json": "2c46aa8e039818ed11603fe11d05e4ffd6656515d22c4001747f1c5fa4d082bc",
+        "plan.svg": "8cdfee1239aa76146e035d66b56e615254f18d627c7eef3e78fa100d19d60363",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "a777da5255b3f2a4d0b027c4d1724f7ea82c5ef2cf275319716b091a370f8a9f"
+      },
+      "evidenceBytes": 11437,
+      "summaryBytes": 5965
+    },
+    {
+      "id": "426",
+      "names": [
+        "E 180 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "e5ef8d0febd4cfd0593bbf8a748dddc82938cf04b0b9bd49c70e3974ecb1f06f",
+      "inputs": {
+        "evidence.json": "2e6e4ed72ea63bfeedb1fa4f73d1ad2d79c2ff7475e0d0af615eb28537d83a57",
+        "plan.svg": "60d8b19c21783480e5b7e9e71e85a870072c293e2267ef840c26042d39a9fd57",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "5a2ba78d3e90bfc926a0d4d845ceca4cf8a61b878142021ad70c097a9c2e3207"
+      },
+      "evidenceBytes": 11604,
+      "summaryBytes": 9307
+    },
+    {
+      "id": "14",
+      "names": [
+        "23 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "88bfc1fa3cd74a02ffca4e82c818e224e73e5d44f1591c567ad0c6788e5a2c43",
+      "inputs": {
+        "evidence.json": "51fa227511c972b42db2235db4ea08903341be2da60f7f1b7c365089826a9393",
+        "plan.svg": "eb72b806b2313cac94a10fa7b32734c4092869d09d19acad70d42e6b68eb4661",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "c9b32774d83bfa1c2878842f143f44236b4f9f272c868429a67d2334c3641ac2"
+      },
+      "evidenceBytes": 12593,
+      "summaryBytes": 5143
+    },
+    {
+      "id": "382",
+      "names": [
+        "Fordham Rd"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "b1c98397a9a665818b7760b5300df598e983f06ba1332df9c355dfba21c2be6c",
+      "inputs": {
+        "evidence.json": "3f18320e658a2b5dc8bff9f01ae1188a6dc09be84cabc45d419dbd096ed2a11e",
+        "plan.svg": "837e6fcbbee34a677bcb68579803d3aa5ac5d495a61e339e96c32d2fd37cf7f4",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "6a78c460614075cedb18f2282405fef4e50d09da2366176202d1541a5491ee56"
+      },
+      "evidenceBytes": 12597,
+      "summaryBytes": 6374
+    },
+    {
+      "id": "31",
+      "names": [
+        "25 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "5afce3423bf35d5dad96c6368e16353089c72ce1958816d301eb1e39ba2752da",
+      "inputs": {
+        "evidence.json": "ff9b795f279e11c5b34b734eb27ce62a27e0bd43472bf52dc9c4b4ce54c8fe56",
+        "plan.svg": "b2d57cd6b044108847f9e11c273af82afa1ff2df531b9f7f4ddafabbb7ac056e",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "d31a3007f45ccc0c4254d82d01ccc1cde64e5cd9425eb2db02cb32f41d6e4ac4"
+      },
+      "evidenceBytes": 8225,
+      "summaryBytes": 4377
+    },
+    {
+      "id": "370",
+      "names": [
+        "Whitlock Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "8cfd0cb978f7d49d86a63b7b86b83739ecdefe5af9123a6bc38ba6a5a5b6aacf",
+      "inputs": {
+        "evidence.json": "11403058b43793f16e6c3697a7432cf9b5112fc797508ab97f86ec2a6dfb1add",
+        "plan.svg": "39f94b3491e56294a45ece3973f83838a77b69ec8a697724537408a30394b773",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "a3bf306097a26fd826cdda3223f0f7fb1676d1268b9f29137472b779a1ce9cde"
+      },
+      "evidenceBytes": 5076,
+      "summaryBytes": 2388
+    },
+    {
+      "id": "304",
+      "names": [
+        "145 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "dd6ecbdff2c7ff3ccc03600bd8e75ac709af3e4b826a3bf02c4088aee620ccd6",
+      "inputs": {
+        "evidence.json": "3bf6e852eb9b2d05905df953afd35f2dafebcace4ea1e0ade697d562d5bca1fa",
+        "plan.svg": "cb1b9c977f67fdfdee0b53e89b7af0273759ff5fa45034462d72c3071b58dc1c",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "07d1dfabdb206550ef852211ae9d8dadd265aee457df51dfbefe0fdcc9da1515"
+      },
+      "evidenceBytes": 7014,
+      "summaryBytes": 3763
+    },
+    {
+      "id": "458",
+      "names": [
+        "46 St-Bliss St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "f605b013aaf21aedef1ee78cd60b8eee9c67c986069de3fabf23bc754b181300",
+      "inputs": {
+        "evidence.json": "1f706d0e01674af8d8baba26687a00fa4d98f6a2f099583f617880a71b5dd974",
+        "plan.svg": "cad3961b0f8605965312579e8563a53ecad22e06412c1a491ae690d821f20457",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "e5834bba3b75bd063cb3849ede51a68e5cf9917f8decde1bbab3faa77535de83"
+      },
+      "evidenceBytes": 7189,
+      "summaryBytes": 3375
+    },
+    {
+      "id": "440",
+      "names": [
+        "116 St"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "890651ce76dc1bf4a7d1261d3388285493e170e5609644f005dbf399019feddf",
+      "inputs": {
+        "evidence.json": "1b91fe9c9bf14a672d057e84e1720982ecbab142a8ec416a2c1faa6a69913d48",
+        "plan.svg": "75c1029872159f65d13a3012377d9ac945bd00cd6d2dcef6654efb88eafd803e",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "b9c968b9a653c2f9c8856aaf01d4014937581ef6a561592ccdf23ac01f05e77b"
+      },
+      "evidenceBytes": 8129,
+      "summaryBytes": 2665
+    },
+    {
+      "id": "65",
+      "names": [
+        "79 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "21cc65219902a6c05ea44fecd2843050a45dc7a13152f82b492927815972bd48",
+      "inputs": {
+        "evidence.json": "b1854eb16c1006903f4a47523a61e33d1c15e466047070945793b82315a48e01",
+        "plan.svg": "39f6634eaaa18cfe0a2f704c3c937ae51414a796486df064607b24830ffdd26b",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "5c133860e6b0bed1e38162ca0d5328271fee21dcd349b5028affdc39c105de9c"
+      },
+      "evidenceBytes": 3674,
+      "summaryBytes": 2651
+    },
+    {
+      "id": "434",
+      "names": [
+        "3 Av-149 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "068ef4e1ac4781a9ec8e7da439c10858e0c3a01aef2490907128270a1f42ce73",
+      "inputs": {
+        "evidence.json": "45c3fa9c1878afc18e5c1bafc7d4a6819ffad5ca13993c47001b6b9cb9796b40",
+        "plan.svg": "a4928e4d1355f9b5c0c4417065bd319728461f76a8dc14b7f0939ebdb1aebff1",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "766a9be24933d80420b6fb9fa223b3003d56acf3f727665f0cffb16a93cad84c"
+      },
+      "evidenceBytes": 12397,
+      "summaryBytes": 5715
+    },
+    {
+      "id": "244",
+      "names": [
+        "Ditmas Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "184f795f3cc9eb09102c8bddcc0c773dc0148ea5a035233cd18f97a92a418a69",
+      "inputs": {
+        "evidence.json": "0a49fa98e4a3f186a3cc5491540d45c28e3a8484225292c670679e591118c6ed",
+        "plan.svg": "115c056cecbd5a823d608b667d35af897485a4c2ce78d633edffa0363dbea304",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "eb69a7c665dc379747032f79fe10ad690b97c2e88a6ef516dea26885a8818f36"
+      },
+      "evidenceBytes": 5471,
+      "summaryBytes": 4647
+    },
+    {
+      "id": "396",
+      "names": [
+        "96 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "35373579674230d19c1a184ae9ad274566093657549be7f1f127b5f8cec71097",
+      "inputs": {
+        "evidence.json": "ed64a4c378f7bf5cefee885b98c7b5e27bdce69068e016539bac76e14d83064b",
+        "plan.svg": "6dc845cd6daadd78ab1b157c2767f885939fe0093ec796df53cb96f51cefa4dc",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "eb202e8e1678b9aa995e973099665a5de99a792b8d8d762c1fb40f469096fc17"
+      },
+      "evidenceBytes": 8092,
+      "summaryBytes": 3799
+    },
+    {
+      "id": "85",
+      "names": [
+        "75 St-Elderts Ln"
+      ],
+      "category": "elevated",
+      "effort": "low",
+      "bundle": "b172ef3da8ba1baf8a856b5c39834be85b9ef26dd940520026bfcf878cc0d71c",
+      "inputs": {
+        "evidence.json": "7176105d6cd94b48cfd2f5f2fe63ae5bcdd58f956f0ee230d588e86f8b184167",
+        "plan.svg": "6754c807f51718549a6e924ea1732bfb08baeeb9285dc7a522ed78df0d2ea0df",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "e22ebc46e2486a2aebb3fe1234cdf6fac1c3275a3fcc2c6e3eb0ba023de5b2e3"
+      },
+      "evidenceBytes": 2398,
+      "summaryBytes": 2333
+    },
+    {
+      "id": "144",
+      "names": [
+        "Dyckman St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "3aca37174169976bf10ca63be99ed1d48c96ef50fc9671e276823a5cb7768a91",
+      "inputs": {
+        "evidence.json": "b55b226def872627f787d8be3ed7aec90272bbf2cab2ecaf3e337d1e774064fe",
+        "plan.svg": "bc529f081aab6818952f839d56ec673211f978300eb778c6df66bd1d88e369be",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "f9856fbb7e8114828e73b2f46d64e11281fe64074defc4568938e13cf30b8796"
+      },
+      "evidenceBytes": 10216,
+      "summaryBytes": 4784
+    },
+    {
+      "id": "429",
+      "names": [
+        "Freeman St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "70cf9880747c604a8f79285521fd6a0f065eb04f3e05b21fdbe26eeba64a90d7",
+      "inputs": {
+        "evidence.json": "b032b1ce21d05816deb9d35f66502e107d5c3cffb6454e5229868bf1b69bd86a",
+        "plan.svg": "507e1241b628978e0f0fe550e32aaff3b089fdbed20884cc461eced4faab748e",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "07b589cd6ededbdaf9c822bd18a3886fc7cccd74ff222c9e930fc78a27c7d7a0"
+      },
+      "evidenceBytes": 8212,
+      "summaryBytes": 3193
+    },
+    {
+      "id": "156",
+      "names": [
+        "103 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "ef596a8770cc3d0be59507aed285bc96d679c3ca75b36da2a54227d4db27ed5d",
+      "inputs": {
+        "evidence.json": "61a87bd0e391d1698c84c6c8eb933f25f71fc2f4d06cccc988c64507604141e4",
+        "plan.svg": "2fb2dc2f9d9ecd55db6eb2e9c946138115e57ebc7d2aff8fadd13de92975ddcd",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "c974c2081e6e79776fad0a58b5c9a0471db17349a2b6398edfa2de878ead7640"
+      },
+      "evidenceBytes": 10097,
+      "summaryBytes": 4082
+    },
+    {
+      "id": "383",
+      "names": [
+        "183 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "7850a59fda23d40df371494b2762600d5f2bd3adcfaea9cf5ee6744d53c24550",
+      "inputs": {
+        "evidence.json": "a5dc1022f39778b636de3d5c03548b4b64abf2e1dde627277d1581f7a2ec6dc0",
+        "plan.svg": "cb2ce1e441025db89a59b3f2c4fd3f3ea283eb11580fc651c39018fd0e487b33",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "8a42a6050f7938353be668d0ebc5042770231743b5c789080194579d5d1616c6"
+      },
+      "evidenceBytes": 6562,
+      "summaryBytes": 2576
+    },
+    {
+      "id": "216",
+      "names": [
+        "174-175 Sts"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "53aa8d2f56f564c37a2d74e7d1a9d361300dab029810c38b1833444ee9cd6ce6",
+      "inputs": {
+        "evidence.json": "7eda7bead77d986e7ad0b381b1fc85173908fa3fa160438ef4b6739089f6bb78",
+        "plan.svg": "84da30573b871e8de5747b521619751ffc9ac562b113f245fdc2773c005e5eae",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "b0763044b55e6daf81f54472e189170393fc5811a52bec51ccdabe170ee8e91f"
+      },
+      "evidenceBytes": 9833,
+      "summaryBytes": 3163
+    },
+    {
+      "id": "361",
+      "names": [
+        "Buhre Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "67a34dc3f33389bf334dc872c71581005e2701a9514218083cc9fa2650076125",
+      "inputs": {
+        "evidence.json": "3b19dffded177c385de074453faaef6ed4021586e82d5541dc911ec34ce057b7",
+        "plan.svg": "44dc1521d0fcd22246308465e0e2a34f2300d831d0bd4a55223644de7b6c6659",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "143efc5a8db191b2eef75c7fa297ca1d853a38c18e0689c94b17c155c57841cd"
+      },
+      "evidenceBytes": 6598,
+      "summaryBytes": 2954
+    },
+    {
+      "id": "177",
+      "names": [
+        "Clinton-Washington Avs"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "c50d5fca16dc689100b081245801fbb8a9c61c1be12837a83f8c20c529e919b6",
+      "inputs": {
+        "evidence.json": "865fec7832760249f75d41013420f82cd3e9c4633eaf3ee957e29327bb116f60",
+        "plan.svg": "a33d428de5a3667ab139e68b2cd25ff08e2214840d02a1aff8eedf754192b915",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "c53236d93ea6b17e4c1ee08e6bacec1675c680c7aa96eda8b65fee0d6a16a798"
+      },
+      "evidenceBytes": 5633,
+      "summaryBytes": 3824
+    },
+    {
+      "id": "450",
+      "names": [
+        "103 St-Corona Plaza"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "9ece68e25ee6282a8579f4a0b47ae0065407602111a94e4fe01288331134a8e6",
+      "inputs": {
+        "evidence.json": "81ae14a8e689fd8942f1360cb114adb28b17334f57081de34d19f1dfb4448684",
+        "plan.svg": "49d28267e7ffbd642ae135870e65324319fc7676bad6fc416e2aa3e25c1cc181",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "cad619d586e62040f5fea8436f969bee8822c5ba635a9dbe132f76ac2dee1792"
+      },
+      "evidenceBytes": 3947,
+      "summaryBytes": 2655
+    },
+    {
+      "id": "240",
+      "names": [
+        "7 Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "eeeffc62f8c180d73fad8a083f39b9108c74210b8b6006c5299a380465783a0c",
+      "inputs": {
+        "evidence.json": "b11d6017be3bb9bdd062e65343c2f97be6a4ef7dbdef33f2e2debd54f0c27962",
+        "plan.svg": "8130f3ce8cacc457a9d8b8bca5f0a6e5b3074ea128d254101828b6eec7bb1dd8",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "21e6ac2fcae067b062b18b88eedadb2f66ed5bf239df1cb6e7a20aa1be6c130e"
+      },
+      "evidenceBytes": 12382,
+      "summaryBytes": 8119
+    },
+    {
+      "id": "91",
+      "names": [
+        "Alabama Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "da7d90d42b03def4faf8af1350e11d32e0c297a707d43ab5ac22ed0997053987",
+      "inputs": {
+        "evidence.json": "fd23ba6854265c1c6a0a398809c7d3462a4ffb329fc268e9295847f7544b3663",
+        "plan.svg": "4581251568cce88f8768de6174e34253b206da01de8a0a99a02fdf3b62ae3248",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "de4d425e22ed9fb682101034a4818674441b58c4c247f32bf05a0ed3b3c735f4"
+      },
+      "evidenceBytes": 5026,
+      "summaryBytes": 4076
+    },
+    {
+      "id": "256",
+      "names": [
+        "Parsons Blvd"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "08939dba8ccd47b82efcb962e1d9de569def4f59a1bfb417362ffcc1de2e4311",
+      "inputs": {
+        "evidence.json": "3378927c90bee027ece224f532ace44eb28fc68021f38e7893ad342f794cd15a",
+        "plan.svg": "4bb01cb34838ca677f2a5b865cc8e99683551493a483c2b968fc57f085086255",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "ddd30618e2410a02b4ad41eb871763beaee2d3886cade51f5e9629cdc8447737"
+      },
+      "evidenceBytes": 11408,
+      "summaryBytes": 5842
+    },
+    {
+      "id": "419",
+      "names": [
+        "225 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "745596ec6ee13087113819e88ebc8fa4aafd79388f02d1f31abedec9b446c2d8",
+      "inputs": {
+        "evidence.json": "72c2f7524bfda25b965ab19e1624121f0f8a9f2495f6f05c8e35168355f4be0b",
+        "plan.svg": "58a3f4af34bf2061ea450cff8930fcbbd3f888c2fa4a719372a937f5a79e45cc",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "d41495f70fead7b753cc662909b3833d7e357fe6c3790f93a828a1592d71ba21"
+      },
+      "evidenceBytes": 6770,
+      "summaryBytes": 2920
+    },
+    {
+      "id": "290",
+      "names": [
+        "Classon Av"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "2e42cff0a12584d6e481f6e66d55e750ebe64431941cc22df3201a752ff258f0",
+      "inputs": {
+        "evidence.json": "9fd1b72ba95aeebb0ab554e132221a8a80d87c0429d2d96c2974c74afba94089",
+        "plan.svg": "6f54d64f9d0669c3a4fc9df410de84ff6c5559e147691c952c9246a4c0f29b18",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "51b8b52eecc49bcfee7d3858605b38a989f435398d0a7b2c3f11f9e0a866fae5"
+      },
+      "evidenceBytes": 6016,
+      "summaryBytes": 2128
+    },
+    {
+      "id": "452",
+      "names": [
+        "90 St-Elmhurst Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "c35309bde0baf1938e8466685c3987475d4ff34950ae6e7b27a1ae173c5e9326",
+      "inputs": {
+        "evidence.json": "38e22b8bdc9c540bb637b0a438cfc8162ab87b274083a155cad66ef84c448d3c",
+        "plan.svg": "8006b0988305bb145318897e3a2034727328c2ae29e172f992b5ab5ad1ff063e",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "f7c35ef0d57906435448e58253cd925c13c6aa5469ba73ff1047bf7a8e78b942"
+      },
+      "evidenceBytes": 4016,
+      "summaryBytes": 2528
+    },
+    {
+      "id": "127",
+      "names": [
+        "DeKalb Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "c44bf725e43bfb8834a1eb34265ec18ffe7040232434d08e6b767b30415fa135",
+      "inputs": {
+        "evidence.json": "b8ad03bfc9d17a040cb526310472044ffee7ca1cee2a83f8fb2ce420e4927b12",
+        "plan.svg": "653945ba1d7cbe40f06cc16e11cacfc23f9007121c06af9f200d8293588ac439",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "664571118fd2b41c3347a26133e00e4315b5a2a17ab750edadd900f82ba690ee"
+      },
+      "evidenceBytes": 8948,
+      "summaryBytes": 2803
+    },
+    {
+      "id": "433",
+      "names": [
+        "Jackson Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "a83dc6ba63ceded43d8f970edafae43f4d5c9583f4d84228ef4a14dc60523ddc",
+      "inputs": {
+        "evidence.json": "2fb15f5ca6cc8823f04cf0d7e4201f62b530fb214a50eb0a7508b1a45e5b7073",
+        "plan.svg": "95424f40fe8f999572d333fba348b048817b9ada67517f1469dee4ea377ac312",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "6f5f3f905b6c1fa0655e799175dea65fb7ad35295ec666863cbf526936938559"
+      },
+      "evidenceBytes": 8252,
+      "summaryBytes": 3588
+    },
+    {
+      "id": "263",
+      "names": [
+        "63 Dr-Rego Park"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "3830f5e14fc457a44571eaf9360985099888f3b98124c163f57f3dd6ebec0af8",
+      "inputs": {
+        "evidence.json": "6a91ddc8fdd6b3e6fb1159740f895d8dd22e0b03a35a6d7b623896114b56332b",
+        "plan.svg": "0dceb952650cb534ece6326363b072c84151c75ae087ee69027aa2a4070acdaa",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "c5e089b9fcbaa730492a163a95189f379e155ff9dcd09b87ccf3689d5abb7f9c"
+      },
+      "evidenceBytes": 12886,
+      "summaryBytes": 4855
+    },
+    {
+      "id": "428",
+      "names": [
+        "174 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "c28908d430b5e0b527cbefcfc713c125f76d324c3266cdd6cb5fa62b534a5782",
+      "inputs": {
+        "evidence.json": "81d3127f96627e63498627fd5480d7c28fca8b802dd51f11e058514bb35b5c67",
+        "plan.svg": "724f747d9e7f406848b8aa0b09408572d8c3feab3b1b08b8396fc9c2b316e406",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "2c9a5b51b3ef6cedfb2118886940214b6f1dfc413069a2d5e3381acabf644d14"
+      },
+      "evidenceBytes": 8074,
+      "summaryBytes": 3192
+    },
+    {
+      "id": "22",
+      "names": [
+        "Rector St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "894344b95b3b74a561b580e0bc2169c1fbf23094848a1e7b784fc46843e110ca",
+      "inputs": {
+        "evidence.json": "020390d2df5f866340749ead7b9ecd5759477c389ddc97ec59e20ce72f474288",
+        "plan.svg": "b168fe5ac4a88c4fa6cbe7da4af51547bc9e4be89ebb2aa6b72c2ff8aa777ada",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "da7458c1a29b7e1fa867be6fef6e4b1d07f93c2c5fc2c66c8ac6103008fe7025"
+      },
+      "evidenceBytes": 8962,
+      "summaryBytes": 3868
+    },
+    {
+      "id": "420",
+      "names": [
+        "219 St"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "e42122bcb88e1f828d936969637edd41ae7e0d4f668cee31c4f277c044052919",
+      "inputs": {
+        "evidence.json": "1da9a93c048506832ae07b1cbe9ab949af6be16877bf99bc69a32aed99a33ca3",
+        "plan.svg": "4c943c171107c366d89f4d66ee6f5f055d6e693623123df369e9118864ae49c8",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "e0b1c75d754c173a8c8dfc4a6c3e8365404dfdb4d1c23b00882fed47a940e7f2"
+      },
+      "evidenceBytes": 6503,
+      "summaryBytes": 3355
+    },
+    {
+      "id": "34",
+      "names": [
+        "53 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "4159c8871c2c7d74e09074fb926625fbbebeabcc02a87dd407f3a1c9b0e7256e",
+      "inputs": {
+        "evidence.json": "0d0129aa543c05fb9eee5a83c6a9c0caaef27a150d36234c9afbc79dc446121b",
+        "plan.svg": "79105f4f3c4ec4c02a9e976757dd94f0574b75c91816adc04e5c52ffc9964b34",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "f1dc013ee37b4150f73ceb45bf7290c6246d5495422e684057e9f9d816b6cb08"
+      },
+      "evidenceBytes": 8084,
+      "summaryBytes": 4227
+    },
+    {
+      "id": "427",
+      "names": [
+        "West Farms Sq-E Tremont Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "1fc84a246564cc212bd44ad038855c306b69550bdc24f6c8ab2b0799ea9eaf55",
+      "inputs": {
+        "evidence.json": "eb4c2a28e480c06fdc761521acdf3860f439e678e3d567a8373d82b16f0fad30",
+        "plan.svg": "6bf82e1c1403a154b75a89dea19b87ba769390cbd2d1329e3f28d2db809fc095",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "2e8344b327229e6a0402184b0ced1b79ce1d3ede23594278dd200ff1c632c01f"
+      },
+      "evidenceBytes": 4286,
+      "summaryBytes": 3567
+    },
+    {
+      "id": "301",
+      "names": [
+        "181 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "525ec7d9617da945ffd7ae258e192f981fbf9b1985cd50cb85d7debb14eb7e5b",
+      "inputs": {
+        "evidence.json": "6936d97fdffa4772e9c1cffdb09a1edd13d54f24fa32c22f3d400882c9b25b81",
+        "plan.svg": "eb5b5c302e218af320bae1ee392bec3c872618333c428dbc8685a27bf19003b9",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "09a21ab5b3bb2d25fedc4aabf640a30c3a2555ce933baac92aa4f91975544af1"
+      },
+      "evidenceBytes": 8344,
+      "summaryBytes": 5482
+    },
+    {
+      "id": "431",
+      "names": [
+        "Intervale Av"
+      ],
+      "category": "elevated",
+      "effort": "medium",
+      "bundle": "c9ba0ccee9d773e26f33389ebb9dd36829d743421e8517b76ec331b555ffa41a",
+      "inputs": {
+        "evidence.json": "389dafbae97d8cff2588ae1c43b35d6333b0e60a6a80127b773d2396695d6af0",
+        "plan.svg": "2934e6a50015d9811605d97bb1de3fc2e57ebcce8ed9efd0e3276367e20963cc",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "0f0bf42303fed0bc516723bf1a03080b6b34ea9fdb437804db90657db11917b6"
+      },
+      "evidenceBytes": 8281,
+      "summaryBytes": 3542
+    },
+    {
+      "id": "439",
+      "names": [
+        "125 St"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "d7844d42a04818252c7bafc242408b4ea2eaa91685463f15d8a0bd7dc26b7b26",
+      "inputs": {
+        "evidence.json": "cfd3bb5bbef8db5258cbd915b61a691fa335ab916be18b72a564716ceb77e4ad",
+        "plan.svg": "ea463e809d9732200e5ce62cb8c783cc0c9c0158bca36556d4c2006a5540f7eb",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "df0628c43c0b6b76f099602500e1080947c421e93070fd10a1df855e630ed3ca"
+      },
+      "evidenceBytes": 7003,
+      "summaryBytes": 2667
+    },
+    {
+      "id": "358",
+      "names": [
+        "Newkirk Av-Little Haiti"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "5237bdeaf4ef3428a9e6cb955a0026b05e0bd3a22d44ac34909049d04d39415b",
+      "inputs": {
+        "evidence.json": "5f4bd984d53bb29c0f673d5b4414c4ddeb1fdb76d8b34f92d2d6a862f9e206fe",
+        "plan.svg": "56ae5be7cc643e7fcb7592862a1e012d7f99f020030cbe3ca6f855f3f8b8cae4",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "9f1ba098553ed696ea8e1538c60fd4215b99b76248fd7743e9c4948fec85f5f0"
+      },
+      "evidenceBytes": 2590,
+      "summaryBytes": 2530
+    },
+    {
+      "id": "374",
+      "names": [
+        "E 143 St-St Mary's St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "55f7cead05a9f3625d20063aa40c84b53f19c297243a920c0fe97f5ec55e681f",
+      "inputs": {
+        "evidence.json": "fb9c1dbb8c4c27fc1cc44d7157d6591e683b0fa8e0ed592d79128df55192062c",
+        "plan.svg": "9f4061ca56178d42c8f5605ec9eb0227c928be73e996276a2cfb5f115ad87a1d",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "013a9fb016626d62a5917b646797ba7c4327ace482cc5451ea4f8417e753acf5"
+      },
+      "evidenceBytes": 6788,
+      "summaryBytes": 2658
+    },
+    {
+      "id": "160",
+      "names": [
+        "72 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "d66525d1ca6a0319c79684a72528282ef9b3f43807a652aca2e42e6fa74119b0",
+      "inputs": {
+        "evidence.json": "3165787a61109f8fc9a20452b24a460d851b1550a3f84b226a1aeca0d6dc43ee",
+        "plan.svg": "9e08bfb9531b24b6b2917fbce200bd12b1235e09e37054142e6f578a50425952",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "00b9d21fdf5fcf4d9557f2154dc6f11adb8cbd580941d9db26b7615a806afe1b"
+      },
+      "evidenceBytes": 9816,
+      "summaryBytes": 3820
+    },
+    {
+      "id": "220",
+      "names": [
+        "155 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "fbb2ce7d11e48d3b28634fcca246d2a1f4a0c72aa733fc159f7f73cbafcff28b",
+      "inputs": {
+        "evidence.json": "1bbb32e5e5dada531cb9acbad8d07b11dac0cd6e0f932f6923d2dc50feef907e",
+        "plan.svg": "57a279ea9ce57afd880a4dcd83ffaea5fc09aa094b354becdcb66b7f547495fe",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "af216d13faeaa41a8f94626267449e92a138e2e11afd98817447a173a8c74d91"
+      },
+      "evidenceBytes": 4518,
+      "summaryBytes": 2768
+    },
+    {
+      "id": "149",
+      "names": [
+        "163 St-Amsterdam Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "d17c1b3d562aec6c9eeba6a6a43ca2cfb90917081dbdd5daada2a7c1e237a2fa",
+      "inputs": {
+        "evidence.json": "22759624c01317e2b35403559d5ea97380e5ba14d42c5dea38df6d1e2aaa7ec4",
+        "plan.svg": "cc1a96e69a1fb6f7d7f921b59be7736e775605f50f9a6a1afa1467c9fe0e18d8",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "d11c24992a7385c62c18b0738830a50c5095d8e5609ee1a9e01b6c764cd00fda"
+      },
+      "evidenceBytes": 10740,
+      "summaryBytes": 3431
+    },
+    {
+      "id": "255",
+      "names": [
+        "169 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "f7170cab3ec059cbcd693d8ed43cb9ca57dd1a26dfcecc2143e408658cd087d0",
+      "inputs": {
+        "evidence.json": "3bb030c367bbbf5e3d6d7717ae00431d64245bdc113d2807c26ab670d01bf469",
+        "plan.svg": "5049fa8b7d76326c6e269cbd94fc3db6f66c94d0cd4605ee873147ddb4e6d888",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "7616e439120128ddde7210523b90af072ae90d20972b8f151c7ea52d5e1be5ae"
+      },
+      "evidenceBytes": 11890,
+      "summaryBytes": 5636
+    },
+    {
+      "id": "287",
+      "names": [
+        "Flushing Av"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "4f462ac946b732a2170f2f9acabdcd8b1a243978c78bd98ef52e5af715903e96",
+      "inputs": {
+        "evidence.json": "ef091f10c672e3b532b900c7019cad132a1a55a62747f9ac8a658d6c496dbff0",
+        "plan.svg": "0c167584b2534d0911a93c508fd5f2dee9b6eff200e95472279fccc77fcc0516",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "b240bef0674335bfc2c9459ed92353d3aa9b8d0801e2693784fc4b6fa9742e0f"
+      },
+      "evidenceBytes": 4667,
+      "summaryBytes": 1999
+    },
+    {
+      "id": "118",
+      "names": [
+        "3 Av"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "440d20050e8f679b13d7e851cc14a0f85162b79c13fe5c5e37b8e6276515087e",
+      "inputs": {
+        "evidence.json": "ee808bc2b6ab0ba15bb654ec9bf3c2163e779cc7104cfcf0630c4fa403eaecec",
+        "plan.svg": "4e144f79c5f11bc3f2116df7a1c29e99239bf83c50a80bb13b82be06925d76be",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "d7ab639edcca477600c3c4f0dbefa29ef78f9b6d6661cd67115e1b5f92864da9"
+      },
+      "evidenceBytes": 6596,
+      "summaryBytes": 2290
+    },
+    {
+      "id": "268",
+      "names": [
+        "65 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "14b0899deb7ca679ea7a20c277b4b19c43d8c852a1a28d75239c6d5445df9dbe",
+      "inputs": {
+        "evidence.json": "48347f9b9d39519da69145ce2e1905358621c99305ba0bb8a2873c8a42195cf4",
+        "plan.svg": "8e9f1758223b4fe5edffd12f4387de8fcc022aefbdb2f8e2c75657a21317005c",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "1809a3ad4c82a349f972f8fdd7a88eff5bd4ae25c738ed1237fcbc7db1ca4994"
+      },
+      "evidenceBytes": 5910,
+      "summaryBytes": 4330
+    },
+    {
+      "id": "39",
+      "names": [
+        "Bay Ridge-95 St"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "053574057f4c19badfc05ee31f965f4b2d17686f24f2e68ee3f5dc81b87c783c",
+      "inputs": {
+        "evidence.json": "3cd2fc7e48055993294f476ced4ba95947241c3be2dabd5120d87b8e4af2d45f",
+        "plan.svg": "54a377bb37437b1537bf3d17afe6c38de59b14bd6a4ec5e9c0be4059ad56b80f",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "2db4f996a3dfe79f5bc5183979250be63f13ce28399822082725369a6951eac1"
+      },
+      "evidenceBytes": 5483,
+      "summaryBytes": 4453
+    },
+    {
+      "id": "326",
+      "names": [
+        "Franklin St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "44f01dd539786a3ee77f624017bb36ecbd59adf0a6295edc53d6bfc2ca304015",
+      "inputs": {
+        "evidence.json": "33bd2bd85f832a9b070f1b0314a82d9b28ab729020741d774b1dbf6c64f6beed",
+        "plan.svg": "49ae68b0107a27ea0d15c62a36bbeb16fc5d717bfa053ade6b10dee58bfa87ab",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "6efdbd7fa70de1b988c71b8ac1e140d16f2f649eacae464a36e58f12d237cc0e"
+      },
+      "evidenceBytes": 8913,
+      "summaryBytes": 3712
+    },
+    {
+      "id": "334",
+      "names": [
+        "Clark St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "175bd8acbcaf74bda2dd0170745074fdaf0b6c58e60513df4222cabd6b55d6f7",
+      "inputs": {
+        "evidence.json": "b76420282225d431fc75c44f70de33df556ff2486053101c65db11c17849f7c5",
+        "plan.svg": "d567a3f34bd342253b99d351763e43267e638eab3342961b7762cc07d5d0bb28",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "fd8a5f465d4610f80e82d35bb5ce62858d1c2da4c1ba0079c2ae5111053cb24a"
+      },
+      "evidenceBytes": 9242,
+      "summaryBytes": 4976
+    },
+    {
+      "id": "398",
+      "names": [
+        "77 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "d644d1c5431d42b5ae43897bad62c16f23ade09db0f1948915349d14d7232403",
+      "inputs": {
+        "evidence.json": "d197e15d8376de9a0a9302d7b146bbb18b8ce0dbd177acb755c70ee57dbf24f6",
+        "plan.svg": "3f6e1608e5497464cad92034209b7fa74532cf2b2d3eb17514ebe2ccd8ee06c0",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "c4c1903b0c0d736f11d3b8fe56cf91ac5e1e91f1b6c5cce1ae42dceb394457c7"
+      },
+      "evidenceBytes": 10270,
+      "summaryBytes": 4555
+    },
+    {
+      "id": "157",
+      "names": [
+        "96 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "3a28f4f36b1cf2276c14b66118120ea562b15b4539d00113081c1a136c9f2031",
+      "inputs": {
+        "evidence.json": "eeb30ca994298f7fcf07d8c718bd95408e54277e8a2eac0175dd6b6f359df503",
+        "plan.svg": "4aaa7136b40cd2f89ba6cc00eb214a32caa720cb50761bf68a24315c2f9f7b10",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "a6239531f3f3430f985430d8fdd7a98011c6f3e539a2969823f884f446fb4e1a"
+      },
+      "evidenceBytes": 8895,
+      "summaryBytes": 3696
+    },
+    {
+      "id": "213",
+      "names": [
+        "Fordham Rd"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "383760bb11ec480de4fbd77631e2fbe57b56722c5cd2e99f461d1263bd3751b9",
+      "inputs": {
+        "evidence.json": "6c91a47c983d6feb9da0613804450438f5b485ef52768ad88315ac10595374a2",
+        "plan.svg": "b0790b74bbc622c5920a6e6ced5b7360fd1d9e4805703015ad3b1700ecae69ea",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "b25838ac5885ac0ecac30e3011bed6f9e23e13a2143c47769d0c61a22b72aae1"
+      },
+      "evidenceBytes": 12354,
+      "summaryBytes": 3724
+    },
+    {
+      "id": "150",
+      "names": [
+        "155 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "9b5b1a3e4eaf065832edb7e4b9ea5a05b28fb22bf4761d19e89a5a7ac57eb774",
+      "inputs": {
+        "evidence.json": "7c15973362a1b0364645fc24969c6009c7ba609988ca488a76e50bb55b6fcf33",
+        "plan.svg": "5866ae27b782bfd7ebc9e01c2a076fa320ba313e156d3e468941a88246ab3f64",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "bc676507e1704cf93d4e03ca5b2cd1981feab960627690e70cf0fc93339f33ae"
+      },
+      "evidenceBytes": 10561,
+      "summaryBytes": 3659
+    },
+    {
+      "id": "283",
+      "names": [
+        "Greenpoint Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "807bdcc2788903e9d1b58ea776ce807b84b68f740d1f358f806c2a3cdd0aecd5",
+      "inputs": {
+        "evidence.json": "c09fedfc7ae8f752bcabd194738ba5e8cdb6feea12140cf729529ca35334b326",
+        "plan.svg": "b64a519d5524c0439b1366236b07a2b64800880797188bbecf424e41607712b5",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "15e18ea01a2fc530ab302c764f218e473146e64e2788adfae70d6134e8672493"
+      },
+      "evidenceBytes": 14043,
+      "summaryBytes": 6189
+    },
+    {
+      "id": "130",
+      "names": [
+        "Wilson Av"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "78f5e8137aa6a2a0d9b4d9985e3daa96468eda7d854f04410e0fc3da1aeeeb51",
+      "inputs": {
+        "evidence.json": "ede52def294a3f43e010e79f62e7bbf606de18bf173c2f10ca8974bd5b113fe1",
+        "plan.svg": "ae1eae46433097bbe07fd8054395a23ff6467528382fc9b7e999557822a97577",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "b8a1e316627609ab2976c735abaa6e0d359e7db3182e45e22bfd844b78101b2e"
+      },
+      "evidenceBytes": 3711,
+      "summaryBytes": 1883
+    },
+    {
+      "id": "262",
+      "names": [
+        "67 Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "f0ae801e59c5877df501774b331c1610229ec6b5c7ae2b3d56f841891f09accd",
+      "inputs": {
+        "evidence.json": "746311ddd1fff354f33d14974111a4c6de65e07f23527235adf2a723670d0056",
+        "plan.svg": "30fb4175d2f23d59f09122bb068f239ec239b3ec212c897d0d85d6ba2b77cd03",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "c27035fbf2c4215191aa73c459cf1c509119665e90bc1d189a8b03b0b6610ac3"
+      },
+      "evidenceBytes": 11621,
+      "summaryBytes": 4582
+    },
+    {
+      "id": "33",
+      "names": [
+        "45 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "bababf86fa8c33fe4e9766fc913a2e90a06fd3ffb69572ee365e4669d3feab04",
+      "inputs": {
+        "evidence.json": "3adc0aadd9a49d73f7ba12aaf1b89394fac99641aebb2e6761e99cd86867cb0d",
+        "plan.svg": "b1c7ce967f62ead416774bddeb5186e51d21f027addd4ae4ed3cdbb9342414c4",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "7b4d96a73a7f5a90e64d7a14cca461741423962eb65b11c38deb6882d7c076fc"
+      },
+      "evidenceBytes": 5558,
+      "summaryBytes": 4098
+    },
+    {
+      "id": "316",
+      "names": [
+        "50 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "d812c04126132fe0ce075de384ed51d9a78709c160ec9a7f521cfc234e3ac458",
+      "inputs": {
+        "evidence.json": "d91374974245f34dc134fbb01bd56f77e9a01c3492ad8dbb9ee3491316359b3f",
+        "plan.svg": "0bf9fb40ff173c54f16729595ff8a47965bc6a83069f36c2f7dac55f80e3a473",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "5c846365e0f665a645e67998801ac4744e9bbf54bb6c60bf3ef4a593545c16ad"
+      },
+      "evidenceBytes": 8502,
+      "summaryBytes": 3702
+    },
+    {
+      "id": "438",
+      "names": [
+        "135 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "055a9ee584ec24d24ec362cc009d9566c1528b079e148d58677fdb2ba15d786f",
+      "inputs": {
+        "evidence.json": "2efb741953b9a17ac90007005f1c71e25354b1266565dbaea95aac19ce24ca53",
+        "plan.svg": "8962b7be307c966f1f10603894c5f79ad6c4486df9377f3039815906f46cd9bc",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "db8bcbcb736a39d96980c88aec0ed3d4e83eee0eedd4aa06f7dc846daa528728"
+      },
+      "evidenceBytes": 11063,
+      "summaryBytes": 5500
+    },
+    {
+      "id": "407",
+      "names": [
+        "Astor Pl"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "b053c317a01cd414dce026aa303721c21b24d53ee05c11fa0f9e5ab5ef40fdd3",
+      "inputs": {
+        "evidence.json": "f8a698ffbcd43393fb42dab1436f85059214df3442de4c28697efc251129cc63",
+        "plan.svg": "07474efc1712715280d765846247096026e194c5f532bb2928f81e326551d071",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "7f6af039cbcdcd4da692be026338785b908f15f08f5da7fb53fbc1bf26b2d4a5"
+      },
+      "evidenceBytes": 10014,
+      "summaryBytes": 3880
+    },
+    {
+      "id": "212",
+      "names": [
+        "Kingsbridge Rd"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "82891f5f2039ff0ed53483a7722383e72a0ef7fd10f1bb5dffa69018b3056374",
+      "inputs": {
+        "evidence.json": "ae09009c486760b4496e2d66f1ba700b597fb05e6eae14ef22a74959e63fe9cf",
+        "plan.svg": "b42f1d3e1b837be01e78304baf41fd53ef2451fe6b0a6a6b6b61a6848d333acb",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "ee35102fec9a7b316df71bbe866b2e181068b63601c9520a3ad73c78e8167d9b"
+      },
+      "evidenceBytes": 11224,
+      "summaryBytes": 6778
+    },
+    {
+      "id": "187",
+      "names": [
+        "Shepherd Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "59da24ecafb38cc3e35f9d30a56c733a9ab9d22ff5f4f04335e2f16b880c70f7",
+      "inputs": {
+        "evidence.json": "a0d8af376f6d41f7b5fca890f733e25dff0c77e4491eaa70deb0357a81d38f82",
+        "plan.svg": "4a5eaf4ae0bb97182ea4eadf8934a83d0a707fe9ca5c692df528dcc4034916fb",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "1f4aefecdf2d1efaffe51428ddafb736326c5c7c19107436e7c4ad780cc60b21"
+      },
+      "evidenceBytes": 7169,
+      "summaryBytes": 3547
+    },
+    {
+      "id": "284",
+      "names": [
+        "Nassau Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "3245d2eb666d4ad7fd82332b0b6c16b7320c801b4a217722c45345d8e6ee5ed4",
+      "inputs": {
+        "evidence.json": "f5bd5ac597635a7950e333b6c4a41d87ac6e1f160f58bc540740b5999d0c2c56",
+        "plan.svg": "0eeafe68c6558048c238ba56e06f3498ad2e77230ba87334efe0b6ac96c24739",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "61e7674bc6b2f23d63a6dacea5ed7a3a3b3e01f7bec7e2415a13e77c4a815d57"
+      },
+      "evidenceBytes": 8230,
+      "summaryBytes": 3205
+    },
+    {
+      "id": "265",
+      "names": [
+        "Grand Av-Newtown"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "ee0d58ed70516d12df34c1eb84eb471f87bf0bd4ca6f0ca08d82457bfb146612",
+      "inputs": {
+        "evidence.json": "0577eed8ae836c03334b663e217f119c48b18a6b1bb35db3804024fc9a733755",
+        "plan.svg": "dd4594d61a980f863e26c2a890019280b591214d1b75a542f10134f16a757903",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "ac11410b78bd45b3abc053ff675fc209c750d51fbdb80fe4a0087945d8f1e4f9"
+      },
+      "evidenceBytes": 10154,
+      "summaryBytes": 4719
+    },
+    {
+      "id": "37",
+      "names": [
+        "77 St"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "e503a194e3d6b9227a06e8f354e5b1efd2dd56b4434c2ef6486830e3fd165bdd",
+      "inputs": {
+        "evidence.json": "a7511eee21a42e1ffd7d7647eccbbce0e2b1e2c18b7ad7252b57522810c124c0",
+        "plan.svg": "1c107488d326f15884dfb431667fb91b1427afef41d4b36792c5f1f20451e801",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "4a7dbf6fcc029e425d3246263bad371feafb18c83b9f92930c5a8272aa7753bd"
+      },
+      "evidenceBytes": 3809,
+      "summaryBytes": 2093
+    },
+    {
+      "id": "321",
+      "names": [
+        "18 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "cbffa84263022cddec5838fce647e714dc3e5d5becf14854a0be1b0d2740eda1",
+      "inputs": {
+        "evidence.json": "8070b35b8c0196d49711193b564bdafbf0541bdb6b255aa5631553b1a977437d",
+        "plan.svg": "4ac5680c77d2a26f94673b3595224ba2701a7b41175a34b0a77d700fe8757e53",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "9b45aa6f229cf5572416bef008882ea600209909dde04cdc76f9c63df657d0dc"
+      },
+      "evidenceBytes": 9066,
+      "summaryBytes": 3823
+    },
+    {
+      "id": "375",
+      "names": [
+        "Cypress Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "8e386f45032bafc099e6e24f462ff694153167a9d307dc2d9d3c670c336d7a67",
+      "inputs": {
+        "evidence.json": "a61c64d582fb1d29e6bc5ef329791efd0b786fbc52c44dde25fd072a103c4fbe",
+        "plan.svg": "2ec4a02823c49e322a26662674ce19572d23e7a3f6199a4d9b50bef88d5ecbf8",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "565943c15db61082871cd2ba01bdf091a6d56487ba8f329152021efabbbdae00"
+      },
+      "evidenceBytes": 6726,
+      "summaryBytes": 2649
+    },
+    {
+      "id": "231",
+      "names": [
+        "Grand St"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "4c61d1392339875f19dbbdd9e796d22fd22d97cd92da2dc307a276a61565693e",
+      "inputs": {
+        "evidence.json": "f173e92f96cc86b98faf0d5a9256e266584749d01780b31ed1401d4912644de1",
+        "plan.svg": "0847a3bfa5ef048d73f99012463086670f7da3eb06420fc2c00a1ad337eb64b2",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "16ff601e2d74d7d85ad34855b67bd11964d6b4fcbe8ba48fba961a3a189f8f41"
+      },
+      "evidenceBytes": 4663,
+      "summaryBytes": 2701
+    },
+    {
+      "id": "185",
+      "names": [
+        "Liberty Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "7c4d3faece65df0ea5772b6a26a0ab8e2c0f36a668ecd329175a7f3420e4e3f0",
+      "inputs": {
+        "evidence.json": "1f28d7f287bf962eaba4cbcf1a9070fc0e022e4a1d0ec8733098e90482a394c0",
+        "plan.svg": "21b9d05130aaba00fc635c7c09e2263f2a51c96df45db227c9a9b7552a91d1b5",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "b2e161c938eaadb86bcadb841e3da3fa65510487e0e429c54d6c547f75eadea8"
+      },
+      "evidenceBytes": 7806,
+      "summaryBytes": 3550
+    },
+    {
+      "id": "289",
+      "names": [
+        "Bedford-Nostrand Avs"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "21effca93b0ecd34581723e27ec54354691574518f1f676aa664dfee4863f6a5",
+      "inputs": {
+        "evidence.json": "6254e5609c969f80049b4eeb1d7540186a9019886537e0d8b4e18f896a76494f",
+        "plan.svg": "8489abff02c817a73dc7dd60da8f0ab163ca3cfa3602c9ee8d46193ee1e97ab6",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "75fed1c4d7d155ed3d3e2a0db9d706c0bcc9746bff19c1c9c063eb31a820e70f"
+      },
+      "evidenceBytes": 5825,
+      "summaryBytes": 4391
+    },
+    {
+      "id": "269",
+      "names": [
+        "Northern Blvd"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "53b113a83b4760e1835e3be5b9ae9f68487ec208cd809216c3eec93b3e6b46d2",
+      "inputs": {
+        "evidence.json": "86e65cb96fd8692350ba190979979d1e8f3cbceca647a42fcc2e4e5f401a47a9",
+        "plan.svg": "dc5fefb55b48f61d63ec5bed6d5d65f7d7d0d0ccc294c7b8bd0d5c3fa9806c14",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "6eb00c020a68f17541570d35b911d35374b47cabf7092c909359958f7d2d36ca"
+      },
+      "evidenceBytes": 13325,
+      "summaryBytes": 6137
+    },
+    {
+      "id": "300",
+      "names": [
+        "191 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "9a340b088ca81ac28ea0a1b2919a810db88fd74525be1f80e279f6df861febd2",
+      "inputs": {
+        "evidence.json": "c283399cd7c8813494f48b70be6b9802469b6348c1a445d44db5464e3acf5926",
+        "plan.svg": "e135e95e19ed08849db8523f4bd2083084f45ed27796fe21448b02f1ec3cf911",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "4ffff244a6190fb7656c9bd9640318e605b0a36440aa37508120b8c03e7f067a"
+      },
+      "evidenceBytes": 8873,
+      "summaryBytes": 5752
+    },
+    {
+      "id": "377",
+      "names": [
+        "3 Av-138 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "895bec6a9a6f73361544a8b140fa1f54fa3813ab875439471fa369f0f18cc964",
+      "inputs": {
+        "evidence.json": "d361492d5a6994422e4861e6acfadd88c516014962e8093d0d2cd8e4d88da854",
+        "plan.svg": "0f5edfb97c77ba6b5581b145129ac8106682128e083a1341256ad6cddb7b7b85",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "167eba0df57668a114788fdb3e6e6a1813ea0bab01cdfe19d2adb4d033837dac"
+      },
+      "evidenceBytes": 8758,
+      "summaryBytes": 4149
+    },
+    {
+      "id": "329",
+      "names": [
+        "Rector St"
+      ],
+      "category": "underground",
+      "effort": "low",
+      "bundle": "d41800ae6c544c6c5547878f3f2ad612413797a6f78c5d1c39fa837d835048d7",
+      "inputs": {
+        "evidence.json": "591082813975da32493f8ae48bc42ad2529f767089674b7b7b7c6378186bff0f",
+        "plan.svg": "81fa5c7bc1a9bccba193c5507ce250967d9fd5419e98b4f5f31827912d3867b3",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "36c4c2632af63577ee3ca8ec7fb29f87e2c5a2c0428bf3f6c800a16d80e35c5a"
+      },
+      "evidenceBytes": 6836,
+      "summaryBytes": 2547
+    },
+    {
+      "id": "409",
+      "names": [
+        "Spring St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "19b7613d9a83aee2ad4992945ec63994081cfdaa2f570e123a21403137581ee2",
+      "inputs": {
+        "evidence.json": "71461e37f46e08cbce40622ac2187a47a84de4255a33c25e664a3277519436cc",
+        "plan.svg": "4c269d44c65051fc72523249069e85b37cd26161edcaad163540e2bbc97f6bb4",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "c96d171533502d7c1ca74f1fa4894fc1a52a7f02a3a6083569e040f03ccfc2c5"
+      },
+      "evidenceBytes": 6604,
+      "summaryBytes": 4150
+    },
+    {
+      "id": "307",
+      "names": [
+        "116 St-Columbia University"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "4149b62425b04f2a7a2916be00db37a3307d9e1383b15f39b60e63f9527f88ba",
+      "inputs": {
+        "evidence.json": "885d4964614a51c7a43c4849488397da891186785d150a17027b021ce4323175",
+        "plan.svg": "0f2df09758ea3918f841ffe09f27f1c51779a44fb629bba975d6f71582f95586",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "d22609d794a77f9fc8d23e1eb05a274b9cbd49f1651c8ce09850ffe8d4417911"
+      },
+      "evidenceBytes": 6867,
+      "summaryBytes": 2816
+    },
+    {
+      "id": "371",
+      "names": [
+        "Hunts Point Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "2ec21782b4baacb3ebf577b8f01ce30ba01299e740f349a66320b7395bb75753",
+      "inputs": {
+        "evidence.json": "10593ff5f175658cc39691b56e32b9f0b5e1cd1108d71acb7ec3783c1f335fca",
+        "plan.svg": "8ca261c03a4f47e25c181f620eca01141f24d1c6790f57880966c64888f5591c",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "b540d128b59d6d04c32ef40cf03001766002003daf8287ab42048b0ba34c54cf"
+      },
+      "evidenceBytes": 11818,
+      "summaryBytes": 8996
+    },
+    {
+      "id": "323",
+      "names": [
+        "Christopher St-Stonewall"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "1f1409e2f79eaea8a5e613bc57d308da7c4a6ddd0b4732fdde946d248e97a219",
+      "inputs": {
+        "evidence.json": "8656dcb950391732b4de09ecfcaf25dd37b863415f6a79770f289eb794580795",
+        "plan.svg": "de53512cbe796ca9955c4e5e6da13f10ce328d23064852b6201504f58576d5cd",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "cd97ec20c3899c03bedaaf6a656bb9e7cb4f360f8f36d6dcaa0406798720ba0d"
+      },
+      "evidenceBytes": 3386,
+      "summaryBytes": 3606
+    },
+    {
+      "id": "372",
+      "names": [
+        "Longwood Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "fc4d0b8a19cfd92cc79708440e0b4067808419fba14a60b84d494456adc4786c",
+      "inputs": {
+        "evidence.json": "199e94740057523fbbe65fb4746da1eb3452fe87dc5720654aa338fb1ab0dbf1",
+        "plan.svg": "721649a76e96ce2c9fb8d2183ab4f8298040ec59cedbdca3bf9d067b947a0b5f",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "98fa47c89ef5a7fc7b0469934865a9ddd769d5459034aeb1065a1407cb4b98d7"
+      },
+      "evidenceBytes": 7324,
+      "summaryBytes": 2631
+    },
+    {
+      "id": "311",
+      "names": [
+        "86 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "79a18a2df4cb22ac835a359a68cea6a1020fc4a59aad6905deb86d7463cd145d",
+      "inputs": {
+        "evidence.json": "324e76c5366f5569100014c691289632caf794d1e29189c77d82a21946ccf9f6",
+        "plan.svg": "1dfc4bff9936d90587e738a1d01b86722cf122609e00948f8323f33458ecf4dc",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "1f999acb32826cdfde54ad81defc195ba45b3e9e4492f921d0519fe5f58ca63b"
+      },
+      "evidenceBytes": 9715,
+      "summaryBytes": 3706
+    },
+    {
+      "id": "393",
+      "names": [
+        "116 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "f6e2b51a398ce46cd972ecf9fdaffaa31ec16aa36a361d9c4d5b1757030edd37",
+      "inputs": {
+        "evidence.json": "fdda0f8d3bccf243ac59345abfa04256cc6b626828afefeac1e6cce59df5e8f5",
+        "plan.svg": "b1a355ec5aebe7b84ae2e519671069a2e8f91f20354a38562968df1b3bd4b252",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "cb796cfa080f1b0e4cc66d49aa912b6e110ef77183bafc47d502ab06b1d7decf"
+      },
+      "evidenceBytes": 7770,
+      "summaryBytes": 3805
+    },
+    {
+      "id": "308",
+      "names": [
+        "Cathedral Pkwy (110 St)"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "a633c3de36e30bb260d0f241c46080cecc57e13fc36eb891152568669a3a6269",
+      "inputs": {
+        "evidence.json": "fe7967636e8ec2b8ce56222e41583f5f9d39d71e4afa213c2a90d1a04a14bbd4",
+        "plan.svg": "b7f4b16cb233275418e95a6fa2b6cf63f8daf28aaf664081476ba4db8f19c0fa",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "d95164f1acb078d338ce45a2214fa000923877289e5aae8e50ec5e854b1d82fa"
+      },
+      "evidenceBytes": 6443,
+      "summaryBytes": 2558
+    },
+    {
+      "id": "399",
+      "names": [
+        "68 St-Hunter College"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "cad925f34f95b1ab0975be49965c9e7d6ccd4970f00296a245c8e9fe1fd29971",
+      "inputs": {
+        "evidence.json": "5142d5bb8442ade7be808d2f9a8e297fe216dd82dabd2ad8bb9ff47a217e9f65",
+        "plan.svg": "d1afa30e2ef8f1d576f9b6350d0c3e3ee1159d08eb4e6c7d16635cfd6f7a4fb3",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "a935193d9dc28812a55c3fca33013919df34b188213e338af5b5cc22494ade34"
+      },
+      "evidenceBytes": 12435,
+      "summaryBytes": 7246
+    },
+    {
+      "id": "319",
+      "names": [
+        "28 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "e653d31f448f90e1e3a728c080c0e0ec9f49f65a270be3157fcfa844111ca018",
+      "inputs": {
+        "evidence.json": "161113eeab9b218714b84bf956915fad8f441d475af869942ed9c4cb32bdfa46",
+        "plan.svg": "5629b1316b963dadda5fd368ec1eb21a7510902647fc4efc73e46d95c140cd4e",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "e7aae3532a024eb6e72a62c0ca0cc502d2dbb5c30f9208a0b1fd95d996b3e135"
+      },
+      "evidenceBytes": 9255,
+      "summaryBytes": 3826
+    },
+    {
+      "id": "376",
+      "names": [
+        "Brook Av"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "f3132d5270ddc5819629cb13b7e46046d26be8bf19ad93d0e37cd72228193478",
+      "inputs": {
+        "evidence.json": "926e6cf6f674114949ad899835a19578803bf4fb7cca54c10cadd050fa6e1452",
+        "plan.svg": "4aac4365037f0c240db8c490116bd3d8ac6fea85caea6eb6272163905f0c3e8b",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "576ee5ecd79dc9f9e7cf501e2c96e4e40e9b55df7a4cb39e03c333d36c88ad4b"
+      },
+      "evidenceBytes": 7456,
+      "summaryBytes": 2635
+    },
+    {
+      "id": "320",
+      "names": [
+        "23 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "d976bcd58de9c7b68906dd72864a8b181d1f66f8994b5a5cdddd6a7982b49415",
+      "inputs": {
+        "evidence.json": "468e98024d164108001c965791af335b444e98bdc4e72c96aca8dc0c1b0717ee",
+        "plan.svg": "24ac224c40d4435115f7d49af8855df1e168ab7e11271c22f0824e6c8918c37b",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "6317b2f5c8f4d0d72f07ac4e1b9973568dbbd5b29e5d91777a3dc5aec346c493"
+      },
+      "evidenceBytes": 8440,
+      "summaryBytes": 3564
+    },
+    {
+      "id": "395",
+      "names": [
+        "103 St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "540492b46e16d629e4ed43029a42361fa7198288f22bc9f0ba189e947fa63e07",
+      "inputs": {
+        "evidence.json": "4cc3992cdb4fd06d0c370e7935d33ab1480b55007fb5b078568e926b5d1f60be",
+        "plan.svg": "9301b3913f5524e83f6c940fea9281109233d2340082a7124533767e25575c3b",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "7422a7cacb1cc79644f7250deba77e101cd44ac7fd6d615537330acc8121bcfc"
+      },
+      "evidenceBytes": 4750,
+      "summaryBytes": 3793
+    },
+    {
+      "id": "305",
+      "names": [
+        "137 St-City College"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "46ab1471f20915df21e55c9c43b26ac8f8ba44a7d77b0a732c425acd2ff19b1d",
+      "inputs": {
+        "evidence.json": "fc9fd43cbbc328517c9daf1121e41e99968114f6476c41e27e6801e7b529a9b9",
+        "plan.svg": "fcb11800b2bf302041c99973f1b348ade0e917bb4e6be822d9dc4155549031d7",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "497fd8a3908b43ba7fdc18d6e918d361fc3fc60746b68345988f0451e9a69c19"
+      },
+      "evidenceBytes": 13597,
+      "summaryBytes": 7153
+    },
+    {
+      "id": "324",
+      "names": [
+        "Houston St"
+      ],
+      "category": "underground",
+      "effort": "medium",
+      "bundle": "6f3d7845db18b64c8d814c2ff86e7c52d70b0b907abe69a39ecb8a1fe6998237",
+      "inputs": {
+        "evidence.json": "8c868f405ec9fd54248c86258068d948a2cd7ea15463f92ed4e3f25126f9a4fb",
+        "plan.svg": "8f0d6fff4de6c159d3e96d4b47276fddf991bba9881d2ada62dcafa989f67caa",
+        "task.md": "158ba628403cc0ab87b3ce69b3f336eb0a319ac815a26333a8be8ffb4719e026",
+        "summary.json": "09886afe478de3f10af0dd68dc2bfb8c569124fe89b937fc4a61a5206825486a"
+      },
+      "evidenceBytes": 10691,
+      "summaryBytes": 4091
+    }
+  ],
+  "excluded": [
+    "2",
+    "9",
+    "10",
+    "17",
+    "26",
+    "28",
+    "32",
+    "35",
+    "41",
+    "42",
+    "46",
+    "47",
+    "55",
+    "56",
+    "57",
+    "58",
+    "59",
+    "62",
+    "67",
+    "71",
+    "89",
+    "95",
+    "98",
+    "99",
+    "101",
+    "103",
+    "111",
+    "120",
+    "123",
+    "124",
+    "126",
+    "129",
+    "133",
+    "137",
+    "141",
+    "146",
+    "151",
+    "153",
+    "154",
+    "164",
+    "165",
+    "167",
+    "175",
+    "183",
+    "188",
+    "192",
+    "194",
+    "197",
+    "200",
+    "203",
+    "209",
+    "210",
+    "211",
+    "222",
+    "223",
+    "225",
+    "228",
+    "234",
+    "238",
+    "243",
+    "249",
+    "252",
+    "261",
+    "264",
+    "273",
+    "276",
+    "277",
+    "279",
+    "280",
+    "292",
+    "293",
+    "296",
+    "310",
+    "312",
+    "318",
+    "328",
+    "333",
+    "337",
+    "339",
+    "345",
+    "347",
+    "349",
+    "353",
+    "354",
+    "364",
+    "366",
+    "378",
+    "388",
+    "391",
+    "394",
+    "397",
+    "416",
+    "418",
+    "430",
+    "437",
+    "442",
+    "443",
+    "457",
+    "459",
+    "461",
+    "463",
+    "476",
+    "601",
+    "602",
+    "603",
+    "604",
+    "605",
+    "606",
+    "607",
+    "608",
+    "609",
+    "610",
+    "611",
+    "612",
+    "613",
+    "614",
+    "615",
+    "616",
+    "617",
+    "618",
+    "619",
+    "620",
+    "621",
+    "622",
+    "623",
+    "624",
+    "625",
+    "626",
+    "627",
+    "628",
+    "629",
+    "630",
+    "635",
+    "636"
+  ],
+  "deferred": [],
+  "previousManifestSha256": "5316507e32945af8edab322b39001d5d6303b8ce27b49a159f8ebc09b0f5b92c"
+}
