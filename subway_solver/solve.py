@@ -16,7 +16,7 @@ def public_targets(graph, trip, start, end):
             if (pickup == 0 or dropoff == 0) and stop in graph.targets}
 
 
-def scan(graph, time, start, remaining, previous=None, *, cancelled=lambda: False):
+def scan(graph, time, start, remaining, previous=None, *, cancelled=lambda: False, end_time=None):
     """Find a earliest-arriving alightable ride to a new target.
 
     Scan consecutive scheduled connections and retain the boarding history
@@ -36,6 +36,10 @@ def scan(graph, time, start, remaining, previous=None, *, cancelled=lambda: Fals
         if index % 1024 == 0 and cancelled():
             return ()
         dep, key, i, arr, u, v = graph.connections[index]
+        if end_time is not None and dep >= end_time:
+            break
+        if end_time is not None and arr >= end_time:
+            continue
         if best and dep > best[0]:
             break
         trip = graph.trips[key]
@@ -63,7 +67,7 @@ def scan(graph, time, start, remaining, previous=None, *, cancelled=lambda: Fals
     return best[1] if best else ()
 
 
-def solve(graph, start_time, start_platforms, *, extend=True, prefix=(), cancelled=lambda: False):
+def solve(graph, start_time, start_platforms, *, extend=True, prefix=(), cancelled=lambda: False, end_time=None):
     """Greedy construction, optionally completing an independently valid prefix."""
     remaining = graph.required.copy()
     legs = list(prefix)
@@ -75,7 +79,7 @@ def solve(graph, start_time, start_platforms, *, extend=True, prefix=(), cancell
         trip = graph.trips[last.trip]
         time, start = trip.times[last.alight][0], trip.calls[last.alight][0]
     while remaining and not cancelled():
-        patch = scan(graph, time, start, remaining, legs[-1] if legs else None, cancelled=cancelled)
+        patch = scan(graph, time, start, remaining, legs[-1] if legs else None, cancelled=cancelled, end_time=end_time)
         if not patch:
             break
         last = patch[-1]
@@ -84,7 +88,7 @@ def solve(graph, start_time, start_platforms, *, extend=True, prefix=(), cancell
             end = last.alight
             for i in range(end + 1, len(trip.calls)):
                 stop, _, dropoff, _ = trip.calls[i]
-                if dropoff == 0 and graph.targets.get(stop) in remaining:
+                if dropoff == 0 and graph.targets.get(stop) in remaining and (end_time is None or trip.times[i][0] < end_time):
                     end = i
             last = Leg(last.trip, last.board, end)
         patch = (*patch[:-1], last)

@@ -1,10 +1,12 @@
 export type Scope = 'L' | 'city'
 export type Status = 'queued' | 'loading' | 'running' | 'completed' | 'partial' | 'cancelled' | 'failed'
-export interface Options { scope: Scope; ready: number; start: string; width: number; maxSeconds: number | null; adaptive: boolean; exploreTimes: boolean; inferred: boolean; seedIncumbent: boolean }
+export interface Options { scope: Scope; ready: number; start: string; width: number; maxSeconds: number | null; adaptive: boolean; exploreTimes: boolean; exploreDates?: boolean; inferred: boolean; seedIncumbent: boolean }
+export interface Scenario { id: string; date: string; offset: number; end: number; services: string[][]; equivalentDates: string[] }
+export interface ScenarioStats { date: string; services: string[][]; rounds: number; explorations: number; visited: number; bestElapsedS: number | null; bestDeparture: number | null }
 export interface Run {
   id: string; status: Status; options: Options; createdAt: string; finishedAt?: string
   attempt?: number; sessionMaxSeconds?: number | null; resumedAt?: string;
-  phase?: string; dates?: string[]; required?: number; error?: string; reason?: string
+  phase?: string; dates?: string[]; scenarios?: Scenario[]; timelineBase?: string; required?: number; error?: string; reason?: string
   transferCounts?: Record<string, number>
 }
 export interface Direction { parent: string; target: string | null; complexId: string | null; canBoard: boolean; name: string; routes: string[] }
@@ -21,12 +23,12 @@ export interface Leg {
 }
 export interface Visit { target: string; stop: string; trip: string; time: number }
 export interface Itinerary {
-  start: string; strategy?: 'beam' | 'greedy' | 'beam_rollout'; required: number; visited: number; missing: string[]; ready: number;
+  start: string; scenario?: string; serviceDate?: string; dateOffset?: number; strategy?: 'beam' | 'greedy' | 'beam_rollout'; required: number; visited: number; missing: string[]; ready: number;
   depart: number; arrive: number; elapsedS: number; legs: Leg[]; visits: Visit[]; transferCounts: Record<string, number>
 }
 export interface Summary {
   sequence: number; depth: number; expanded: number; generated: number; beamSize: number; runtimeS: number
-  round?: number; strategy?: "initial" | "exploit" | "diversify" | "deepen" | "retime"; roundReady?: number; roundStarts?: string[]; roundWidth?: number; stagnation?: number
+  round?: number; roundScenario?: string; roundDate?: string; roundLocalReady?: number; scenarioStats?: Record<string, ScenarioStats>; strategy?: "initial" | "exploit" | "diversify" | "deepen" | "retime"; roundReady?: number; roundStarts?: string[]; roundWidth?: number; stagnation?: number
   score: number | null; frontierCoverage: number; partialVisited: number; completeElapsedS: number | null
 }
 export interface Checkpoint extends Omit<Summary, 'partialVisited' | 'completeElapsedS'> { partial: Itinerary | null; complete: Itinerary | null; current?: Itinerary | null }

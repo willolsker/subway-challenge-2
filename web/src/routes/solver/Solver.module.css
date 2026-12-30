@@ -86,3 +86,10 @@
 @media(max-width:720px){.page{padding:0 12px;}.workspace{grid-template-columns:1fr;}.inspector{grid-column:auto;}.settings form{grid-template-columns:1fr 1fr;}.runList{max-height:130px;}.title{align-items:flex-start;}.title h1{font-size:26px;}.status{max-width:130px;}.metrics{padding:12px;}.metrics strong{font-size:20px;}.footer{gap:10px;}.header nav{gap:10px;}}
 
 .resumeNote { color:var(--muted); font-size:11px; line-height:1.4; }
+
+.scenarios { margin-top: 16px; overflow-x: auto; }
+.scenarios h3 { font-size: 13px; margin: 0 0 8px; }
+.scenarios table { font-size: 12px; width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+.scenarios th, .scenarios td { padding: 7px 5px; border-bottom: 1px solid #dcddd6; white-space: nowrap; }
+.scenarios td small { display: block; font-size: 10px; opacity: .7; }
+.scenarios tr[data-current="true"] { background: #e8eee8; }

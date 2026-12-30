@@ -8,7 +8,7 @@ import Progress from './components/Progress'
 import Itinerary from './components/Itinerary'
 import styles from './Solver.module.css'
 
-const defaults: Options = { scope: 'city', ready: 10800, start: '', width: 48, maxSeconds: null, adaptive: true, exploreTimes: true, inferred: true, seedIncumbent: true }
+const defaults: Options = { scope: 'city', ready: 10800, start: '', width: 48, maxSeconds: null, adaptive: true, exploreTimes: true, exploreDates: true, inferred: true, seedIncumbent: true }
 const statusLabel = (run: Run) => run.status === 'cancelled' ? 'Stopped' : run.status === 'partial' ? 'Incomplete' : run.status === 'completed' ? 'Complete' : run.status[0].toUpperCase() + run.status.slice(1)
 
 export default function Solver() {
@@ -31,8 +31,9 @@ export default function Solver() {
     }).catch(e => setError(e.message))
   }, [runId, run?.status, navigate])
   useEffect(() => { setMode('auto'); setJourneyTime(null); setPlaying(false); setLegIndex(null); setCancelRequested(false) }, [runId])
-  useEffect(() => { if (run) setOptions({ ...defaults, ...run.options, adaptive: run.options.adaptive ?? false, exploreTimes: run.options.exploreTimes ?? false, maxSeconds: run.sessionMaxSeconds === undefined ? run.options.maxSeconds : run.sessionMaxSeconds }) }, [run?.id, run?.attempt])
+  useEffect(() => { if (run) setOptions({ ...defaults, ...run.options, adaptive: run.options.adaptive ?? false, exploreTimes: run.options.exploreTimes ?? false, exploreDates: run.options.exploreDates ?? false, maxSeconds: run.sessionMaxSeconds === undefined ? run.options.maxSeconds : run.sessionMaxSeconds }) }, [run?.id, run?.attempt])
   const journey = mode === 'partial' ? checkpoint?.partial : mode === 'complete' ? checkpoint?.complete : mode === 'current' ? checkpoint?.current : active(run) ? checkpoint?.current ?? checkpoint?.partial ?? checkpoint?.complete : checkpoint?.complete ?? checkpoint?.partial
+  const journeyClock = (seconds: number) => clock(seconds - (journey?.dateOffset ?? 0))
   const time = journey ? Math.max(journey.depart, Math.min(journey.arrive, journeyTime ?? journey.arrive)) : 0
   useEffect(() => {
     if (!playing || !journey) return
@@ -81,7 +82,8 @@ export default function Solver() {
           <label>Starting platform<input placeholder={options.adaptive ? "All boardable directions" : "Automatic seeds"} value={options.start} onChange={e => update('start', e.target.value)} list="platform-options"/></label>
           <datalist id="platform-options">{Object.entries(network?.directions ?? {}).filter(([, d]) => d.canBoard).map(([id, d]) => <option key={id} value={id}>{d.name} · {d.routes.join(' ')}</option>)}</datalist>
           <label>Initial beam width<input required type="number" min="1" max="256" value={options.width} onChange={e => update('width', Number(e.target.value))}/></label>
-          <label>Search mode<select value={options.adaptive ? 'adaptive' : 'fixed'} onChange={e => { const adaptive = e.target.value === 'adaptive'; setOptions(old => ({ ...old, adaptive, exploreTimes: adaptive, maxSeconds: adaptive ? null : 60 })) }}><option value="adaptive">Adaptive</option><option value="fixed">Single beam</option></select></label>
+          <label>Search mode<select value={options.adaptive ? 'adaptive' : 'fixed'} onChange={e => { const adaptive = e.target.value === 'adaptive'; setOptions(old => ({ ...old, adaptive, exploreTimes: adaptive, exploreDates: adaptive, maxSeconds: adaptive ? null : 60 })) }}><option value="adaptive">Adaptive</option><option value="fixed">Single beam</option></select></label>
+          {options.adaptive && <label className={styles.check}><input type="checkbox" checked={!!options.exploreDates} onChange={e => update('exploreDates', e.target.checked)}/> Explore calendar scenarios</label>}
           {options.adaptive && <label className={styles.check}><input type="checkbox" checked={options.exploreTimes} onChange={e => update('exploreTimes', e.target.checked)}/> Explore departure times</label>}
           {options.adaptive && <label className={styles.check}><input type="checkbox" checked={options.maxSeconds == null} onChange={e => update('maxSeconds', e.target.checked ? null : 60)}/> Run until stopped</label>}
           {options.maxSeconds != null && <label>Runtime budget (s)<input required type="number" min="1" max="900" value={options.maxSeconds} onChange={e => update('maxSeconds', Number(e.target.value))}/></label>}
@@ -109,15 +111,15 @@ export default function Solver() {
         {checkpoint && <div className={styles.tabs}><button className={journey === checkpoint.partial && mode !== "current" ? styles.tabActive : ''} disabled={!checkpoint.partial} onClick={() => { setMode('partial'); setJourneyTime(null); setPlaying(false); setLegIndex(null) }}>Best partial</button><button className={journey === checkpoint.complete ? styles.tabActive : ''} disabled={!checkpoint.complete} onClick={() => { setMode('complete'); setJourneyTime(null); setPlaying(false); setLegIndex(null) }}>Best complete</button>{run?.options.adaptive && <button className={journey === checkpoint.current ? styles.tabActive : ''} disabled={!checkpoint.current} onClick={() => { setMode('current'); setJourneyTime(null); setPlaying(false); setLegIndex(null) }}>Current round</button>}</div>}
         {journey && network ? <>
           <div className={styles.playback}>
-            <div className={styles.sectionHeading}><span>{clock(time)} <small>service time</small></span><button className={styles.secondary} onClick={() => { if (playing) setPlaying(false); else { if (time >= journey.arrive) setJourneyTime(journey.depart); setPlaying(true) } }}>{playing ? 'Pause' : 'Play'}</button></div>
+            <div className={styles.sectionHeading}><span>{journey.serviceDate && <small>{journey.serviceDate} · </small>}{journeyClock(time)} <small>service time</small></span><button className={styles.secondary} onClick={() => { if (playing) setPlaying(false); else { if (time >= journey.arrive) setJourneyTime(journey.depart); setPlaying(true) } }}>{playing ? 'Pause' : 'Play'}</button></div>
             <input aria-label="Itinerary time" type="range" min={journey.depart} max={journey.arrive} value={time} step={1} onChange={e => { setPlaying(false); setJourneyTime(Number(e.target.value)) }}/>
-            <div className={styles.chartLabels}><span>{clock(journey.depart)}</span><span>{clock(journey.arrive)}</span></div>
-            <p>{network.directions[journey.start]?.name ?? journey.start} · {clock(journey.depart)} departure · {duration(journey.elapsedS)}<br/>{journey.visits.filter(v => v.time <= time).length} visited by this point · {journey.legs.length} rides · {journey.strategy === 'greedy' ? 'Greedy incumbent' : journey.strategy === 'beam_rollout' ? 'Beam + greedy completion' : 'Beam candidate'}</p>
+            <div className={styles.chartLabels}><span>{journeyClock(journey.depart)}</span><span>{journeyClock(journey.arrive)}</span></div>
+            <p>{network.directions[journey.start]?.name ?? journey.start} · {journeyClock(journey.depart)} departure · {duration(journey.elapsedS)}<br/>{journey.visits.filter(v => v.time <= time).length} visited by this point · {journey.legs.length} rides · {journey.strategy === 'greedy' ? 'Greedy incumbent' : journey.strategy === 'beam_rollout' ? 'Beam + greedy completion' : 'Beam candidate'}</p>
           </div>
           <Itinerary journey={journey} network={network} selected={legIndex} onSelect={setLegIndex} time={time}/>
         </> : <p className={styles.placeholder}>The first independently replayed candidate will appear here.</p>}
       </aside>
     </div>
-    <footer className={styles.footer}><span>{run?.dates?.join(' – ') ?? 'Pinned October 2025 service'} · New York service time</span><span>Experimental itineraries · Not for navigation</span></footer>
+    <footer className={styles.footer}><span>{run?.scenarios?.length ? run.scenarios.length + ' calendar scenarios · 2025 GTFS' : run?.dates?.join(' – ') ?? 'Pinned October 2025 service'} · New York service time</span><span>Experimental itineraries · Not for navigation</span></footer>
   </main>
 }

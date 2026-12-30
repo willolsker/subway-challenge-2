@@ -38,7 +38,7 @@ export default function Itinerary({ journey, network, selected, onSelect, time }
         <button className={styles.legButton} onClick={() => onSelect(selected === index ? null : index)}>
           <span className={styles.routeBadge} style={{ background: routeColor(leg.route), color: routeInk(leg.route) }}>{leg.route}</span>
           <span><strong>{from}</strong><span className={styles.legDestination}>→ {to}</span><small>{leg.new.length} new · {leg.calls.length} calls</small></span>
-          <span className={styles.legTimes}>{clock(leg.depart)}<br/>{clock(leg.arrive)}</span>
+          <span className={styles.legTimes}>{clock(leg.depart - (journey.dateOffset ?? 0))}<br/>{clock(leg.arrive - (journey.dateOffset ?? 0))}</span>
         </button>
       </div>
     })}

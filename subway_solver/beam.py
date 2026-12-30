@@ -67,7 +67,7 @@ def seeds(graph):
 
 
 def search(graph, ready, starts, config=Config(), *, checkpoint=None, cancelled=lambda: False,
-           index=None, prefixes=(), incumbent=None):
+           index=None, prefixes=(), incumbent=None, launch_end=None, end_time=None, elapsed_bound=None):
     """Return best valid prefix and complete incumbent, not an optimality proof.
 
     Each action is a whole ride. Through-rides are represented without a
@@ -97,6 +97,7 @@ def search(graph, ready, starts, config=Config(), *, checkpoint=None, cancelled=
         raise ValueError("No boarding seeds")
     best_partial = max((s for s in beam if s.leg is not None and s.visited != index.full),
                        key=lambda s: (pop(s.visited), -s.elapsed, -s.risk), default=None)
+    launch_end = ready + config.launch_window if launch_end is None else min(launch_end, ready + config.launch_window)
     best_complete = incumbent
     expanded = generated = depth = 0
     last_emit = -float("inf")
@@ -127,7 +128,7 @@ def search(graph, ready, starts, config=Config(), *, checkpoint=None, cancelled=
         if not legs:
             return
         report = replay(graph, legs, ready, (seed,))
-        if report["missing"] or report["depart"] > ready + config.launch_window:
+        if report["missing"] or report["depart"] > launch_end or (end_time is not None and report["arrive"] >= end_time):
             return
         if best_complete and report["elapsedS"] >= best_complete.elapsed:
             return
@@ -148,7 +149,7 @@ def search(graph, ready, starts, config=Config(), *, checkpoint=None, cancelled=
         for seed in starts:
             if stop():
                 break
-            consider_completion(greedy_solve(graph, ready, (seed,), extend=True, cancelled=lambda: bool(stop())), seed, "greedy")
+            consider_completion(greedy_solve(graph, ready, (seed,), extend=True, cancelled=lambda: bool(stop()), end_time=end_time), seed, "greedy")
 
     for depth in range(1, config.max_depth + 1):
         candidates = []
@@ -162,13 +163,15 @@ def search(graph, ready, starts, config=Config(), *, checkpoint=None, cancelled=
             improved_complete = False
             for leg, endpoint, dep, arr, mask, margin in index.rides(
                     state.platform, state.arrival, initial=state.leg is None,
-                    launch_end=ready + config.launch_window, per_pattern=config.per_pattern):
+                    launch_end=launch_end, per_pattern=config.per_pattern):
                 if generated % 1024 == 0:
                     reason_now = stop()
                     if reason_now:
                         break
                 # Remaining aboard is covered by the longer candidate from
                 # the original boarding. Do not create a fake self-transfer.
+                if end_time is not None and arr >= end_time:
+                    continue
                 if state.leg is not None and leg.trip == state.leg.trip:
                     continue
                 visited = state.visited | mask
@@ -186,7 +189,7 @@ def search(graph, ready, starts, config=Config(), *, checkpoint=None, cancelled=
                         -pop(best_partial.visited), best_partial.elapsed, best_partial.risk):
                     best_partial = child
                 # An incumbent gives a safe elapsed-time bound on extensions.
-                if best_complete is not None and child.elapsed >= best_complete.elapsed:
+                if (best_complete is not None and child.elapsed >= best_complete.elapsed) or (elapsed_bound is not None and child.elapsed >= elapsed_bound):
                     continue
                 # A later train with identical coverage and endpoint is
                 # rarely useful enough to consume the per-parent budget.
@@ -249,7 +252,7 @@ def search(graph, ready, starts, config=Config(), *, checkpoint=None, cancelled=
                     continue
                 tried.add(state.visited)
                 prefix, seed = state.itinerary()
-                completion = greedy_solve(graph, ready, (seed,), extend=True, prefix=prefix, cancelled=lambda: bool(stop()))
+                completion = greedy_solve(graph, ready, (seed,), extend=True, prefix=prefix, cancelled=lambda: bool(stop()), end_time=end_time)
                 consider_completion(completion, seed, "beam_rollout")
         emit()
         if not beam:

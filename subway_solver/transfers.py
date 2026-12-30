@@ -74,7 +74,7 @@ def integrate(graph, *, root=ROOT):
     versions = {}
     for complex_id, (batch, bundle, prediction, proposal, digest) in entries.items():
         directions = [d for d, row in graph.directions.items() if row.get("complexId") == complex_id]
-        if not directions or bundle["date"] != graph.service.get("date"):
+        if not directions or bundle["date"] != graph.service.get("physicalReferenceDate", graph.service.get("date")):
             continue
         counts["proposals"] += 1
         versions[complex_id] = {"batch": batch, "predictionHash": digest, "bundle": bundle["bundle"]}

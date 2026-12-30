@@ -144,6 +144,10 @@ class RunLog:
                 raise ValueError("Search coverage disagrees with independent replay")
             for leg in report["legs"]:
                 leg["callTimes"] = graph.trips[leg["trip"]].times[leg["board"]:leg["alight"] + 1]
+            scenario = next((s for s in graph.service.get("scenarios", [])
+                             if s["offset"] <= state.ready < s["offset"] + 86400), None)
+            if scenario:
+                report.update(scenario=scenario["id"], serviceDate=scenario["date"], dateOffset=scenario["offset"])
             return {"start": start, "strategy": state.strategy, **report}
 
         self.sequence += 1

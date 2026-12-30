@@ -38,8 +38,17 @@ export default function Progress({ history, selected, selection, onSelect, requi
     </div>}
     <label className={styles.scrubberLabel}><span>Checkpoint {selected ?? '—'} / {last?.sequence ?? '—'}</span><span>{current ? duration(current.runtimeS) : '—'}</span></label>
     <input aria-label="Search checkpoint" type="range" min={1} max={last?.sequence ?? 1} value={selected ?? 1} disabled={!last} onChange={e => onSelect(Number(e.target.value))}/>
-    {metrics?.round != null && <div className={styles.chartLabels}><strong>Round {metrics.round} · {metrics.strategy ? strategies[metrics.strategy] : ''}</strong><span>{metrics.roundReady != null ? clock(metrics.roundReady) : ''} · width {metrics.roundWidth}</span></div>}
+    {metrics?.round != null && <div className={styles.chartLabels}><strong>Round {metrics.round}{metrics.roundDate ? " · " + metrics.roundDate : ""} · {metrics.strategy ? strategies[metrics.strategy] : ''}</strong><span>{metrics.roundReady != null ? clock(metrics.roundLocalReady ?? metrics.roundReady) : ''} · width {metrics.roundWidth}</span></div>}
     {metrics?.roundStarts?.length ? <div className={styles.chartLabels}><span>Starting platforms</span><span>{metrics.roundStarts.join(", ")}</span></div> : null}
+    {metrics?.scenarioStats && <div className={styles.scenarios}>
+      <h3>Calendar scenarios</h3>
+      <table><thead><tr><th>Launch date / service</th><th>Rounds</th><th>Coverage</th><th>Best</th></tr></thead>
+        <tbody>{Object.entries(metrics.scenarioStats).map(([id, row]) => <tr key={id} data-current={id === metrics.roundScenario}>
+          <td><strong>{row.date}</strong><small>{row.services.slice(1).map(ids => ids.join('+')).join(' → ')}</small></td>
+          <td>{row.rounds}</td><td>{row.visited}/{required}</td><td>{row.bestElapsedS == null ? '—' : duration(row.bestElapsedS)}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>}
     <div className={styles.progressStats}><span>Depth <b>{metrics?.depth ?? '—'}</b></span><span>Expanded <b>{metrics?.expanded.toLocaleString() ?? '—'}</b></span><span>Generated <b>{metrics?.generated.toLocaleString() ?? '—'}</b></span><span>Beam <b>{metrics?.beamSize ?? '—'}</b></span></div>
   </section>
 }

@@ -12,6 +12,7 @@ from checkpoints import RunLog, network, write_json, read_json
 from run import load
 from transfers import integrate
 from resume import acquire, fingerprint
+from schedules import load_multidate
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASETS = {
@@ -20,10 +21,14 @@ DATASETS = {
 }
 
 
+FEED = ROOT / "data/raw/gtfs/gtfs_subway-2025.zip"
+
 ADAPTIVE_CITY = (ROOT / "outputs/solver/adaptive/city/compiled",
                  [ROOT / "outputs/solver/adaptive/city" / day for day in ("2025-10-16", "2025-10-17")])
 
 def dataset(options):
+    if options.get("exploreDates") and options["adaptive"]:
+        return (ADAPTIVE_CITY[0] if options["scope"] == "city" else DATASETS["L"][0]), []
     return ADAPTIVE_CITY if options["scope"] == "city" and options["adaptive"] else DATASETS[options["scope"]]
 
 
@@ -34,7 +39,7 @@ def now():
 def validate_options(value):
     if not isinstance(value, dict):
         raise ValueError("Run configuration must be an object")
-    allowed = {"scope", "ready", "start", "width", "maxSeconds", "inferred", "seedIncumbent", "adaptive", "exploreTimes"}
+    allowed = {"scope", "ready", "start", "width", "maxSeconds", "inferred", "seedIncumbent", "adaptive", "exploreTimes", "exploreDates"}
     if set(value) - allowed:
         raise ValueError("Unknown run configuration option")
     scope = value.get("scope", "city")
@@ -43,15 +48,17 @@ def validate_options(value):
     adaptive = value.get("adaptive", True)
     defaults = {"scope": scope, "ready": 6 * 3600 if scope == "L" else 3 * 3600,
                 "start": "", "width": 48, "maxSeconds": None if adaptive else 60, "inferred": True, "seedIncumbent": True,
-                "adaptive": adaptive, "exploreTimes": adaptive}
+                "adaptive": adaptive, "exploreTimes": adaptive, "exploreDates": False}
     options = {**defaults, **value}
     for key, lower, upper in (("ready", 0, 86399), ("width", 1, 256), ("maxSeconds", 1, 900)):
         if key == "maxSeconds" and options[key] is None and options["adaptive"]:
             continue
         if type(options[key]) is not int or not lower <= options[key] <= upper:
             raise ValueError(f"{key} must be an integer between {lower} and {upper}")
-    if any(type(options[k]) is not bool for k in ("adaptive", "exploreTimes")):
+    if any(type(options[k]) is not bool for k in ("adaptive", "exploreTimes", "exploreDates")):
         raise ValueError("Invalid adaptive search setting")
+    if options["exploreDates"] and not options["adaptive"]:
+        raise ValueError("Date exploration requires adaptive mode")
     if not isinstance(options["start"], str) or len(options["start"]) > 32 or type(options["inferred"]) is not bool or type(options["seedIncumbent"]) is not bool:
         raise ValueError("Invalid start or inference setting")
     return options
@@ -93,7 +100,8 @@ def execute(directory):
     try:
         log.status("loading", phase="Loading historical timetable")
         compiled, extra = dataset(options)
-        graph, metadata = load(compiled, extra, 0)
+        graph, metadata = (load_multidate(compiled, FEED, options["scope"]) if options["exploreDates"]
+                           else load(compiled, extra, 0))
         if cancelled():
             log.status("cancelled", finishedAt=now(), reason="cancelled")
             return
@@ -106,12 +114,12 @@ def execute(directory):
         input_path = directory / "inputs.json"
         inputs = {"metadata": metadata, "transfers": transfer_info,
                   "search": asdict(config), "starts": starts, "adaptive": options["adaptive"],
-                  "exploreTimes": options["exploreTimes"], "seed": 42,
+                  "exploreTimes": options["exploreTimes"], "exploreDates": options["exploreDates"], "seed": 42,
                   "roundSeconds": 15 if options["adaptive"] else None,
                   "fingerprints": fingerprint(compiled, extra)}
         if resuming and input_path.exists():
             previous = read_json(input_path)
-            for key in ("metadata", "transfers", "starts", "adaptive", "exploreTimes", "seed", "search", "fingerprints"):
+            for key in ("metadata", "transfers", "starts", "adaptive", "exploreTimes", "exploreDates", "seed", "search", "fingerprints"):
                 if key in previous and previous[key] != inputs[key]:
                     raise ValueError(f"Cannot resume: saved {key} differs from current inputs. Start a new run.")
         write_json(input_path, inputs)
@@ -119,7 +127,8 @@ def execute(directory):
         log.event("network")
         restored = log.resume_state() if resuming else None
         log.status("running", phase="Expanding candidate itineraries", dates=metadata["days"],
-                   required=len(graph.required), transferCounts=transfer_info["counts"])
+                   required=len(graph.required), transferCounts=transfer_info["counts"],
+                   scenarios=metadata.get("scenarios"), timelineBase=metadata.get("timelineBase"))
         if options["adaptive"]:
             result = optimize(graph, options["ready"], starts, config,
                               max_seconds=budget, explore_times=options["exploreTimes"],
@@ -127,7 +136,7 @@ def execute(directory):
                               checkpoint=lambda metrics, partial, complete, current:
                               log.snapshot(graph, options["ready"], metrics, partial, complete, current),
                               progress=lambda metrics: log.event("progress", **metrics),
-                              restored=restored, persist=lambda state: write_json(directory / "resume.json", state),
+                              restored=restored, scenarios=metadata.get("scenarios"), persist=lambda state: write_json(directory / "resume.json", state),
                               cancelled=cancelled)
         else:
             result = search(graph, options["ready"], starts, config,
@@ -159,6 +168,7 @@ if __name__ == "__main__":
     parser.add_argument("--endless", action="store_true", help="Resume with no runtime limit")
     parser.add_argument("--lock-fd", type=int, help=argparse.SUPPRESS)
     parser.add_argument("--fixed", action="store_true", help="Use a single bounded beam search")
+    parser.add_argument("--explore-dates", action="store_true", help="Explore distinct GTFS calendar horizons")
     parser.add_argument("--fixed-time", action="store_true", help="Do not explore other starting times")
     parser.add_argument("--ready", type=int)
     parser.add_argument("--start", default="")
@@ -171,7 +181,7 @@ if __name__ == "__main__":
         parser.error("--endless requires --resume and cannot be combined with --seconds")
     if not (args.directory / "manifest.json").exists():
         opts = {"scope": args.scope, "width": args.width, "maxSeconds": args.seconds if args.seconds is not None else (60 if args.fixed else None),
-                "adaptive": not args.fixed, "exploreTimes": not (args.fixed or args.fixed_time),
+                "adaptive": not args.fixed, "exploreDates": args.explore_dates, "exploreTimes": not (args.fixed or args.fixed_time),
                 "start": args.start, "inferred": not args.no_inferred, "seedIncumbent": not args.pure_beam}
         if args.ready is not None:
             opts["ready"] = args.ready
