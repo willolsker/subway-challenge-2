@@ -47,9 +47,15 @@ def optimize(graph, ready, starts, config, *, max_seconds=None, explore_times=Tr
                         if row["canBoard"] and index.boards.get(p)) if explore_starts else starts
     all_starts = all_starts or starts
     # Traverse shuffled station/time combinations without materializing their
-    # Cartesian product. Rotate through hourly windows on the first service day.
-    windows = list(range(0, 86400, 3600)) if explore_times else [ready]
-    rng.shuffle(windows)
+    # Cartesian product. Keep the configured launch hour first so every calendar
+    # scenario starts on a fair baseline before exploring other hours.
+    if explore_times:
+        base_hour = (ready // 3600 * 3600) % 86400
+        other_hours = [h for h in range(0, 86400, 3600) if h != base_hour]
+        rng.shuffle(other_hours)
+        windows = [base_hour, *other_hours]
+    else:
+        windows = [ready]
     pool = list(all_starts)
     rng.shuffle(pool)
     scenarios = scenarios or []

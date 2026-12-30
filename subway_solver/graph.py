@@ -47,15 +47,24 @@ class Trip:
 
 
 class TemporalGraph:
-    def __init__(self, service, graph=None, records=(), edges=(), crowd=0):
+    def __init__(self, service, graph=None, records=(), edges=(), crowd=0,
+                 *, use_gtfs_floors=True, max_street_walk_m=0, walk_speed_mps=1.4):
         if service["status"] != "dated_schedule":
             raise ValueError("A compiled dated GTFS schedule is required")
         if service.get("frequencies"):
             raise ValueError("Frequency-based service is outside this proof of concept")
         if crowd < 0:
             raise ValueError("Crowding penalty must be nonnegative")
+        if max_street_walk_m < 0:
+            raise ValueError("Street walk distance must be nonnegative")
+        if walk_speed_mps <= 0:
+            raise ValueError("Walk speed must be positive")
         graph = graph or {}
         self.crowd = crowd
+        self.use_gtfs_floors = use_gtfs_floors
+        self.max_street_walk_m = max_street_walk_m
+        self.walk_speed_mps = walk_speed_mps
+        self.street_links = 0
         self.service = service
         self.required = {row["id"] for row in service["required"]}
         self.directions = {row["id"]: row for row in service["directions"]}
@@ -122,13 +131,14 @@ class TemporalGraph:
             prohibited, floor = ranked[max(ranked)] if ranked else (False, 0)
             if prohibited:
                 continue
+            effective_floor = max(1, floor) if use_gtfs_floors else 1
             a, b = self.faces.get(u), self.faces.get(v)
             if a and b:
                 path = router.route(a, b, time=True, bound="max",
                                     unknown_time={"kind": "bounded", "min": 5, "max": 90,
                                                   "label": "solver path selection fallback"})
                 if path["status"] == "ok":
-                    self.moves[u][v] = self.physical(path, floor)
+                    self.moves[u][v] = self.physical(path, effective_floor)
                     continue
             parent_a, parent_b = (self.directions[key]["parent"] for key in (u, v))
             same_fare_unknown = parent_a != parent_b or reviews.get(parent_a) != "separate"
@@ -144,7 +154,85 @@ class TemporalGraph:
             gate_events = () if same_fare_unknown else ("assumed exit", "assumed entry")
             self.moves[u][v] = Movement(*bounds, "provisional_unknown_fare" if same_fare_unknown
                                          else "provisional_street", gates=gate_events,
-                                         evidence=(provenance,), floor=max(1, floor))
+                                         evidence=(provenance,), floor=effective_floor)
+        if max_street_walk_m > 0:
+            self._add_street_walks(rules, by_complex, max_street_walk_m, walk_speed_mps)
+
+    def _add_street_walks(self, rules, by_complex, max_walk_m, walk_speed_mps, max_neighbors=6):
+        """Add sparse, symmetric street-walk transfers between nearby complexes."""
+        parents = {}
+        parent_cx = {}
+        parent_dirs = defaultdict(list)
+        for key, row in self.directions.items():
+            p = row["parent"]
+            parent_dirs[p].append(key)
+            parent_cx[p] = row.get("complexId") or p
+            if p not in parents:
+                coord = self.stops.get(p, {}).get("lonLat")
+                if coord:
+                    parents[p] = coord
+        # Identify dead-end terminals so every branch end sees nearby rail lines.
+        rail_adj = defaultdict(set)
+        for trip in self.trips.values():
+            for a, b in zip(trip.calls, trip.calls[1:]):
+                u, v = self.directions[a[0]]["parent"], self.directions[b[0]]["parent"]
+                if u != v:
+                    rail_adj[u].add(v)
+                    rail_adj[v].add(u)
+        terminals = {p for p, nbrs in rail_adj.items() if len(nbrs) == 1}
+        parent_list = sorted(parents)
+        # Approximate degree-to-meter box filter at NYC latitude (~40.7 deg).
+        max_dlat = max_walk_m / 110500.0 * 1.05
+        max_dlon = max_walk_m / 84000.0 * 1.05
+        selected_pairs = set()
+        for a in parent_list:
+            lon_a, lat_a = parents[a]
+            cx_a = parent_cx[a]
+            candidates = []
+            for b in parent_list:
+                if b == a or parent_cx[b] == cx_a:
+                    continue
+                lon_b, lat_b = parents[b]
+                if abs(lat_b - lat_a) > max_dlat or abs(lon_b - lon_a) > max_dlon:
+                    continue
+                d = meters(parents[a], parents[b])
+                if d <= max_walk_m:
+                    candidates.append((d, b))
+            candidates.sort()
+            seen_cx = set()
+            kept = 0
+            for d, b in candidates:
+                cx_b = parent_cx[b]
+                if cx_b in seen_cx:
+                    continue
+                is_term_link = a in terminals or b in terminals
+                if kept < max_neighbors or is_term_link:
+                    seen_cx.add(cx_b)
+                    selected_pairs.add((a, b, d) if a < b else (b, a, d))
+                    kept += 1
+        added_pairs = 0
+        for a, b, d in sorted(selected_pairs):
+            low = 25 + 1.15 * d / walk_speed_mps
+            high = 55 + 1.35 * d / walk_speed_mps
+            evidence = (f"street walk {round(d)}m straight-line ({walk_speed_mps:.1f} m/s)",)
+            move = Movement(low, high, "street_walk", gates=("assumed exit", "assumed entry"),
+                            evidence=evidence, floor=1)
+            linked = False
+            for src, dst in ((a, b), (b, a)):
+                for u in parent_dirs[src]:
+                    if not self.directions[u]["canAlight"]:
+                        continue
+                    for v in parent_dirs[dst]:
+                        if not self.directions[v]["canBoard"] or v in self.moves[u]:
+                            continue
+                        ranked = rules.get((u, v), {})
+                        if ranked and ranked[max(ranked)][0]:
+                            continue
+                        self.moves[u][v] = move
+                        linked = True
+            if linked:
+                added_pairs += 1
+        self.street_links = added_pairs
 
     def physical(self, path, floor):
         low, high = 0, 0

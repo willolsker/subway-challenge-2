@@ -8,6 +8,7 @@ import os
 
 from beam import Config, search, seeds
 from adaptive import optimize
+from lns import optimize_lns
 from checkpoints import RunLog, network, write_json, read_json
 from run import load
 from transfers import integrate
@@ -39,26 +40,58 @@ def now():
 def validate_options(value):
     if not isinstance(value, dict):
         raise ValueError("Run configuration must be an object")
-    allowed = {"scope", "ready", "start", "width", "maxSeconds", "inferred", "seedIncumbent", "adaptive", "exploreTimes", "exploreDates"}
+    allowed = {
+        "scope", "ready", "start", "width", "maxSeconds", "inferred",
+        "seedIncumbent", "adaptive", "exploreTimes", "exploreDates",
+        "algorithm", "useGtfsFloors", "maxStreetWalkM", "walkSpeedMps",
+        "optimizeMargin", "useSa",
+    }
     if set(value) - allowed:
         raise ValueError("Unknown run configuration option")
     scope = value.get("scope", "city")
     if scope not in DATASETS:
         raise ValueError("Scope must be L or city")
-    adaptive = value.get("adaptive", True)
-    defaults = {"scope": scope, "ready": 6 * 3600 if scope == "L" else 3 * 3600,
-                "start": "", "width": 48, "maxSeconds": None if adaptive else 60, "inferred": True, "seedIncumbent": True,
-                "adaptive": adaptive, "exploreTimes": adaptive, "exploreDates": False}
+    if "algorithm" in value:
+        algorithm = value["algorithm"]
+        if algorithm not in ("lns", "adaptive", "fixed"):
+            raise ValueError("algorithm must be lns, adaptive, or fixed")
+        adaptive = algorithm in ("lns", "adaptive")
+    else:
+        adaptive = value.get("adaptive", True)
+        algorithm = "adaptive" if adaptive else "fixed"
+    defaults = {
+        "scope": scope,
+        "ready": 6 * 3600 if scope == "L" else 3 * 3600,
+        "start": "",
+        "width": 48,
+        "maxSeconds": None if adaptive else 60,
+        "inferred": True,
+        "seedIncumbent": True,
+        "adaptive": adaptive,
+        "algorithm": algorithm,
+        "exploreTimes": adaptive,
+        "exploreDates": False,
+        "useGtfsFloors": True,
+        "maxStreetWalkM": 0,
+        "walkSpeedMps": 1.4,
+        "optimizeMargin": algorithm != "lns",
+        "useSa": True,
+    }
     options = {**defaults, **value}
-    for key, lower, upper in (("ready", 0, 86399), ("width", 1, 256), ("maxSeconds", 1, 900)):
+    options["algorithm"] = algorithm
+    options["adaptive"] = adaptive
+    for key, lower, upper in (("ready", 0, 86399), ("width", 1, 256), ("maxSeconds", 1, 900), ("maxStreetWalkM", 0, 2500)):
         if key == "maxSeconds" and options[key] is None and options["adaptive"]:
             continue
         if type(options[key]) is not int or not lower <= options[key] <= upper:
             raise ValueError(f"{key} must be an integer between {lower} and {upper}")
-    if any(type(options[k]) is not bool for k in ("adaptive", "exploreTimes", "exploreDates")):
-        raise ValueError("Invalid adaptive search setting")
+    if not isinstance(options["walkSpeedMps"], (int, float)) or isinstance(options["walkSpeedMps"], bool) or not 0.5 <= float(options["walkSpeedMps"]) <= 5.0:
+        raise ValueError("walkSpeedMps must be a number between 0.5 and 5.0")
+    options["walkSpeedMps"] = round(float(options["walkSpeedMps"]), 2)
+    if any(type(options[k]) is not bool for k in ("adaptive", "exploreTimes", "exploreDates", "useGtfsFloors", "optimizeMargin", "useSa")):
+        raise ValueError("Invalid boolean search setting")
     if options["exploreDates"] and not options["adaptive"]:
-        raise ValueError("Date exploration requires adaptive mode")
+        raise ValueError("Date exploration requires adaptive or LNS mode")
     if not isinstance(options["start"], str) or len(options["start"]) > 32 or type(options["inferred"]) is not bool or type(options["seedIncumbent"]) is not bool:
         raise ValueError("Invalid start or inference setting")
     return options
@@ -100,8 +133,13 @@ def execute(directory):
     try:
         log.status("loading", phase="Loading historical timetable")
         compiled, extra = dataset(options)
-        graph, metadata = (load_multidate(compiled, FEED, options["scope"]) if options["exploreDates"]
-                           else load(compiled, extra, 0))
+        model_kwargs = {
+            "use_gtfs_floors": options["useGtfsFloors"],
+            "max_street_walk_m": options["maxStreetWalkM"],
+            "walk_speed_mps": options["walkSpeedMps"],
+        }
+        graph, metadata = (load_multidate(compiled, FEED, options["scope"], **model_kwargs) if options["exploreDates"]
+                           else load(compiled, extra, 0, **model_kwargs))
         if cancelled():
             log.status("cancelled", finishedAt=now(), reason="cancelled")
             return
@@ -110,16 +148,26 @@ def execute(directory):
         starts = [options["start"]] if options["start"] else seeds(graph)
         if not starts or any(s not in graph.directions or not graph.directions[s]["canBoard"] for s in starts):
             raise ValueError("Unknown or non-boardable starting platform")
-        config = Config(width=options["width"], max_seconds=options["maxSeconds"] or 60, seed_incumbent=options["seedIncumbent"])
+        config = Config(
+            width=options["width"],
+            max_seconds=options["maxSeconds"] or 60,
+            seed_incumbent=options["seedIncumbent"],
+            target_margin=45 if options["optimizeMargin"] else 0,
+            margin_weight=2 if options["optimizeMargin"] else 0,
+        )
         input_path = directory / "inputs.json"
         inputs = {"metadata": metadata, "transfers": transfer_info,
                   "search": asdict(config), "starts": starts, "adaptive": options["adaptive"],
+                  "algorithm": options["algorithm"],
+                  "model": model_kwargs,
+                  "optimizeMargin": options["optimizeMargin"],
+                  "useSa": options["useSa"],
                   "exploreTimes": options["exploreTimes"], "exploreDates": options["exploreDates"], "seed": 42,
-                  "roundSeconds": 15 if options["adaptive"] else None,
+                  "roundSeconds": 15 if options["algorithm"] == "adaptive" else None,
                   "fingerprints": fingerprint(compiled, extra)}
         if resuming and input_path.exists():
             previous = read_json(input_path)
-            for key in ("metadata", "transfers", "starts", "adaptive", "exploreTimes", "exploreDates", "seed", "search", "fingerprints"):
+            for key in ("metadata", "transfers", "starts", "adaptive", "algorithm", "model", "exploreTimes", "exploreDates", "seed", "search", "fingerprints"):
                 if key in previous and previous[key] != inputs[key]:
                     raise ValueError(f"Cannot resume: saved {key} differs from current inputs. Start a new run.")
         write_json(input_path, inputs)
@@ -128,8 +176,20 @@ def execute(directory):
         restored = log.resume_state() if resuming else None
         log.status("running", phase="Expanding candidate itineraries", dates=metadata["days"],
                    required=len(graph.required), transferCounts=transfer_info["counts"],
+                   streetLinks=graph.street_links,
                    scenarios=metadata.get("scenarios"), timelineBase=metadata.get("timelineBase"))
-        if options["adaptive"]:
+        if options["algorithm"] == "lns":
+            result = optimize_lns(graph, options["ready"], starts, config,
+                                  max_seconds=budget, explore_times=options["exploreTimes"],
+                                  explore_starts=not bool(options["start"]),
+                                  use_sa=options["useSa"],
+                                  checkpoint=lambda metrics, partial, complete, current:
+                                  log.snapshot(graph, options["ready"], metrics, partial, complete, current),
+                                  progress=lambda metrics: log.event("progress", **metrics),
+                                  restored=restored, scenarios=metadata.get("scenarios"),
+                                  persist=lambda state: write_json(directory / "resume.json", state),
+                                  cancelled=cancelled)
+        elif options["adaptive"]:
             result = optimize(graph, options["ready"], starts, config,
                               max_seconds=budget, explore_times=options["exploreTimes"],
                               explore_starts=not bool(options["start"]),
@@ -168,6 +228,12 @@ if __name__ == "__main__":
     parser.add_argument("--endless", action="store_true", help="Resume with no runtime limit")
     parser.add_argument("--lock-fd", type=int, help=argparse.SUPPRESS)
     parser.add_argument("--fixed", action="store_true", help="Use a single bounded beam search")
+    parser.add_argument("--algorithm", choices=("lns", "adaptive", "fixed"), help="Search algorithm")
+    parser.add_argument("--no-gtfs-floors", action="store_true", help="Use physical walk times instead of GTFS min_transfer_time floors")
+    parser.add_argument("--street-walk", type=int, default=0, help="Max straight-line street walk distance in meters (0 to disable)")
+    parser.add_argument("--walk-speed", type=float, default=1.4, help="Street transfer pace in m/s")
+    parser.add_argument("--optimize-margin", action="store_true", help="Penalize transfers tighter than 45s")
+    parser.add_argument("--no-sa", action="store_true", help="Disable Simulated Annealing acceptance in LNS")
     parser.add_argument("--explore-dates", action="store_true", help="Explore distinct GTFS calendar horizons")
     parser.add_argument("--fixed-time", action="store_true", help="Do not explore other starting times")
     parser.add_argument("--ready", type=int)
@@ -180,9 +246,19 @@ if __name__ == "__main__":
     if args.endless and (not args.resume or args.seconds is not None):
         parser.error("--endless requires --resume and cannot be combined with --seconds")
     if not (args.directory / "manifest.json").exists():
-        opts = {"scope": args.scope, "width": args.width, "maxSeconds": args.seconds if args.seconds is not None else (60 if args.fixed else None),
-                "adaptive": not args.fixed, "exploreDates": args.explore_dates, "exploreTimes": not (args.fixed or args.fixed_time),
-                "start": args.start, "inferred": not args.no_inferred, "seedIncumbent": not args.pure_beam}
+        algo = args.algorithm or ("fixed" if args.fixed else "lns")
+        opts = {"scope": args.scope, "width": args.width,
+                "maxSeconds": args.seconds if args.seconds is not None else (60 if algo == "fixed" else None),
+                "algorithm": algo, "adaptive": algo != "fixed",
+                "exploreDates": args.explore_dates,
+                "exploreTimes": not (algo == "fixed" or args.fixed_time),
+                "start": args.start, "inferred": not args.no_inferred,
+                "seedIncumbent": not args.pure_beam,
+                "useGtfsFloors": not args.no_gtfs_floors,
+                "maxStreetWalkM": args.street_walk,
+                "walkSpeedMps": args.walk_speed,
+                "optimizeMargin": args.optimize_margin,
+                "useSa": not args.no_sa}
         if args.ready is not None:
             opts["ready"] = args.ready
         prepare(args.directory, opts)

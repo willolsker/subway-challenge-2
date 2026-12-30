@@ -49,8 +49,15 @@ export default function NetworkMap({ network, itinerary, time, legIndex }: {
     }
     return { all, played, leg, index }
   })
+  const streetWalks = legs.flatMap((leg, index) => {
+    if (!leg.transfer || leg.transfer.movement.source !== 'street_walk') return []
+    const a = point(leg.transfer.from), b = point(leg.transfer.to)
+    if (!a || !b) return []
+    const reached = time == null || time >= leg.depart
+    return [{ a, b, index, reached }]
+  })
   return <div className={styles.map}>
-    <div className={styles.mapLabel}><span>Scheduled network</span><small>{network.required} station targets</small></div>
+    <div className={styles.mapLabel}><span>Scheduled network</span><small>{network.required} station targets{network.streetLinks ? ` · ${network.streetLinks} street links` : ''}</small></div>
     <svg viewBox="0 0 720 630" role="img" aria-label="Geographic schematic showing visited subway stations and itinerary">
       <g stroke="#c6cbc4" strokeWidth="1.5" fill="none">
         {network.edges.map(([a, b]) => {
@@ -58,6 +65,7 @@ export default function NetworkMap({ network, itinerary, time, legIndex }: {
           return p && q ? <line key={a + ':' + b} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]}/> : null
         })}
       </g>
+      {streetWalks.map(({ a, b, index, reached }) => <line key={'walk-' + index} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#b06834" strokeWidth={index === legIndex ? 4 : 2.5} strokeDasharray="5 4" opacity={index === legIndex ? 1 : reached ? 0.9 : 0.28} strokeLinecap="round"/>)}
       {rides.map(({ all, leg, index }) => <polyline key={index} points={line(all)} fill="none" stroke={routeColor(leg.route)} strokeWidth={index === legIndex ? 5 : 3} opacity={index === legIndex ? .65 : .15} strokeLinecap="round" strokeLinejoin="round"/>)}
       {rides.map(({ played, leg, index }) => <polyline key={index} points={line(played)} fill="none" stroke={routeColor(leg.route)} strokeWidth={index === legIndex ? 5 : 3} strokeLinecap="round" strokeLinejoin="round"/>)}
       {geometry.located.map(station => {
@@ -69,6 +77,6 @@ export default function NetworkMap({ network, itinerary, time, legIndex }: {
       })}
       {current && <g><circle cx={current[0]} cy={current[1]} r="10" fill="#2b6757" opacity=".18"/><circle cx={current[0]} cy={current[1]} r="5" fill="#2b6757" stroke="white" strokeWidth="2"/></g>}
     </svg>
-    <div className={styles.mapFooter}><span><i className={styles.dot}/>Visited</span><span><i className={styles.grayDot}/>Unvisited</span><span>{selectedStation?.name ?? 'Straight-line geographic schematic'}</span></div>
+    <div className={styles.mapFooter}><span><i className={styles.dot}/>Visited</span><span><i className={styles.grayDot}/>Unvisited</span>{streetWalks.length > 0 && <span><i className={styles.walkDash}/>Street walk</span>}<span>{selectedStation?.name ?? 'Straight-line geographic schematic'}</span></div>
   </div>
 }

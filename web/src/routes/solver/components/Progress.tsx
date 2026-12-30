@@ -2,10 +2,17 @@ import type { LiveMetrics, Summary } from '../lib/schema'
 import { clock, duration } from '../lib/schema'
 import styles from '../Solver.module.css'
 
-const strategies = { initial: 'Initial search', exploit: 'Refining prior routes', diversify: 'Exploring starts and times', deepen: 'Widening search', retime: 'Refining departure time' }
+const strategies: Record<string, string> = {
+  initial: 'Initial search', exploit: 'Refining prior routes', diversify: 'Exploring starts and times',
+  deepen: 'Widening search', retime: 'Refining departure time',
+  initial_lns: 'Seeding branch tours', smart_greedy: 'Branch-aware greedy', greedy: 'Greedy baseline',
+  macro_tour: 'Macro-branch tour', deadhead_bridge: 'Bridging deadheads',
+  tail_repair: 'Repairing tail legs', relocate: 'Relocating branch block',
+  two_opt: 'Reversing segment order', ruin_recreate: 'Ruin & recreate',
+}
 
-export default function Progress({ history, selected, selection, onSelect, required, liveMetrics }: {
-  history: Summary[]; selected?: number; selection: number | null; onSelect: (value: number | null) => void; required: number; liveMetrics?: LiveMetrics
+export default function Progress({ history, selected, selection, onSelect, required, liveMetrics, isLns }: {
+  history: Summary[]; selected?: number; selection: number | null; onSelect: (value: number | null) => void; required: number; liveMetrics?: LiveMetrics; isLns?: boolean
 }) {
   const last = history.at(-1)
   const current = history.find(h => h.sequence === selected)
@@ -38,7 +45,7 @@ export default function Progress({ history, selected, selection, onSelect, requi
     </div>}
     <label className={styles.scrubberLabel}><span>Checkpoint {selected ?? '—'} / {last?.sequence ?? '—'}</span><span>{current ? duration(current.runtimeS) : '—'}</span></label>
     <input aria-label="Search checkpoint" type="range" min={1} max={last?.sequence ?? 1} value={selected ?? 1} disabled={!last} onChange={e => onSelect(Number(e.target.value))}/>
-    {metrics?.round != null && <div className={styles.chartLabels}><strong>Round {metrics.round}{metrics.roundDate ? " · " + metrics.roundDate : ""} · {metrics.strategy ? strategies[metrics.strategy] : ''}</strong><span>{metrics.roundReady != null ? clock(metrics.roundLocalReady ?? metrics.roundReady) : ''} · width {metrics.roundWidth}</span></div>}
+    {metrics?.round != null && <div className={styles.chartLabels}><strong>{isLns ? 'Iter' : 'Round'} {metrics.round}{metrics.roundDate ? " · " + metrics.roundDate : ""} · {metrics.strategy ? (strategies[metrics.strategy] ?? metrics.strategy) : ''}</strong><span>{metrics.roundReady != null ? clock(metrics.roundLocalReady ?? metrics.roundReady) : ''}{isLns ? ` · ${metrics.roundWidth ?? '—'} segments` : ` · width ${metrics.roundWidth}`}</span></div>}
     {metrics?.roundStarts?.length ? <div className={styles.chartLabels}><span>Starting platforms</span><span>{metrics.roundStarts.join(", ")}</span></div> : null}
     {metrics?.scenarioStats && <div className={styles.scenarios}>
       <h3>Calendar scenarios</h3>
@@ -49,6 +56,6 @@ export default function Progress({ history, selected, selection, onSelect, requi
         </tr>)}</tbody>
       </table>
     </div>}
-    <div className={styles.progressStats}><span>Depth <b>{metrics?.depth ?? '—'}</b></span><span>Expanded <b>{metrics?.expanded.toLocaleString() ?? '—'}</b></span><span>Generated <b>{metrics?.generated.toLocaleString() ?? '—'}</b></span><span>Beam <b>{metrics?.beamSize ?? '—'}</b></span></div>
+    <div className={styles.progressStats}><span>{isLns ? 'Legs' : 'Depth'} <b>{metrics?.depth ?? '—'}</b></span><span>{isLns ? 'Iterations' : 'Expanded'} <b>{metrics?.expanded.toLocaleString() ?? '—'}</b></span><span>{isLns ? 'Accepted' : 'Generated'} <b>{metrics?.generated.toLocaleString() ?? '—'}</b></span><span>{isLns ? 'Segments' : 'Beam'} <b>{metrics?.beamSize ?? '—'}</b></span></div>
   </section>
 }

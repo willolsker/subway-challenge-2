@@ -89,7 +89,7 @@ def scenarios(path):
     return base, end, out, days
 
 
-def load_multidate(compiled, feed, scope):
+def load_multidate(compiled, feed, scope, *, use_gtfs_floors=True, max_street_walk_m=0, walk_speed_mps=1.4):
     """Reuse the compiled physical inventory; derive scheduled calls from GTFS.
 
     All scenarios share the fixed challenge target set and conservative union
@@ -145,7 +145,9 @@ def load_multidate(compiled, feed, scope):
         day += timedelta(days=1)
     service.update(directions=list(directions.values()), patterns=list(patterns.values()),
                    transfers=list(transfers.values()))
-    graph = TemporalGraph(service, read("graph.json"), records, read_jsonl(compiled / "transitions.jsonl"))
+    graph = TemporalGraph(service, read("graph.json"), records, read_jsonl(compiled / "transitions.jsonl"),
+                          use_gtfs_floors=use_gtfs_floors, max_street_walk_m=max_street_walk_m,
+                          walk_speed_mps=walk_speed_mps)
     # TemporalGraph retains its raw service; the immutable Trip objects now
     # contain all timetable data, so release the duplicate raw trip arrays.
     service["trips"] = []

@@ -12,7 +12,7 @@ from inspector import write_inspector
 from solve import Leg, direct, replay, solve
 
 
-def load(path, extra, crowd):
+def load(path, extra, crowd, *, use_gtfs_floors=True, max_street_walk_m=0, walk_speed_mps=1.4):
     def read(p, name):
         return json.loads((p / name).read_text())
 
@@ -40,7 +40,9 @@ def load(path, extra, crowd):
                                            for pair in trip["times"]]} for trip in day["trips"])
     graph = TemporalGraph(service, read(path, "graph.json"),
                           read_jsonl(path / "stations.jsonl") + read_jsonl(path / "connectors.jsonl"),
-                          read_jsonl(path / "transitions.jsonl"), crowd=crowd)
+                          read_jsonl(path / "transitions.jsonl"), crowd=crowd,
+                          use_gtfs_floors=use_gtfs_floors, max_street_walk_m=max_street_walk_m,
+                          walk_speed_mps=walk_speed_mps)
     return graph, {"days": days, "coverage": manifest, "inputs": sources["local"]}
 
 

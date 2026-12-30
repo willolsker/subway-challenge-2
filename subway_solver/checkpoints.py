@@ -41,7 +41,11 @@ def network(graph):
             if u != v:
                 edges.add(tuple(sorted((u, v))))
     return {"stations": list(stations.values()), "directions": directions,
-            "edges": sorted(edges), "required": len(graph.required)}
+            "edges": sorted(edges), "required": len(graph.required),
+            "streetLinks": getattr(graph, "street_links", 0),
+            "useGtfsFloors": getattr(graph, "use_gtfs_floors", True),
+            "maxStreetWalkM": getattr(graph, "max_street_walk_m", 0),
+            "walkSpeedMps": getattr(graph, "walk_speed_mps", 1.4)}
 
 
 class RunLog:
