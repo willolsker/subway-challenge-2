@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from './api'
-import { active, type Checkpoint, type Network, type Run, type Summary } from './schema'
+import { active, type Checkpoint, type Network, type Run, type Summary, type LiveMetrics } from './schema'
 
 const merge = (before: Summary[], after: Summary[]) => [...new Map([...before, ...after].map(item => [item.sequence, item])).values()].sort((a, b) => a.sequence - b.sequence)
 
@@ -8,11 +8,16 @@ export function useRun(id?: string) {
   const [run, setRun] = useState<Run | null>(null)
   const [network, setNetwork] = useState<Network | null>(null)
   const [history, setHistory] = useState<Summary[]>([])
+  const [liveMetrics, setLiveMetrics] = useState<LiveMetrics | null>(null)
   const [selection, setSelection] = useState<number | null>(null)
   const [checkpoint, setCheckpoint] = useState<Checkpoint | null>(null)
   const [error, setError] = useState('')
+  const [subscription, setSubscription] = useState(0)
+  const reconnect = (value: Run) => { setRun(value); setSelection(null); setError(''); setSubscription(n => n + 1) }
   useEffect(() => {
-    setRun(null); setNetwork(null); setHistory([]); setSelection(null); setCheckpoint(null); setError('')
+    setRun(null); setNetwork(null); setHistory([]); setLiveMetrics(null); setSelection(null); setCheckpoint(null); setError('')
+  }, [id])
+  useEffect(() => {
     if (!id) return
     let alive = true
     const refresh = () => api.run(id).then(value => { if (alive) setRun(value); return value })
@@ -26,12 +31,14 @@ export function useRun(id?: string) {
       if (!alive) return
       const message = JSON.parse(event.data)
       if (message.type === 'checkpoint') setHistory(previous => merge(previous, [message as Summary]))
+      if (message.type === 'progress') setLiveMetrics(previous => !previous || message.runtimeS >= previous.runtimeS ? message as LiveMetrics : previous)
       if (message.type === 'network') refreshNetwork()
       if (message.type === 'status') {
-        setRun(previous => previous ? { ...previous, ...message } : previous)
-        if (['completed', 'partial', 'cancelled', 'failed'].includes(message.status)) {
-          events.close(); refresh().catch(() => {}); refreshHistory().catch(() => {}); refreshNetwork()
-        }
+        // A resumed run replays earlier terminal events as history.
+        // Only the current manifest can close this subscription.
+        refresh().then(value => {
+          if (!active(value)) { events.close(); refreshHistory().catch(() => {}); refreshNetwork() }
+        }).catch(() => {})
       }
     }
     events.onerror = () => {
@@ -41,7 +48,7 @@ export function useRun(id?: string) {
     }
     events.onopen = () => { if (alive) setError('') }
     return () => { alive = false; events.close() }
-  }, [id])
+  }, [id, subscription])
 
   const latest = history.at(-1)?.sequence
   const sequence = selection ?? latest
@@ -54,5 +61,5 @@ export function useRun(id?: string) {
     return () => abort.abort()
   }, [id, sequence])
 
-  return { run, network, history, checkpoint, selection, setSelection, error }
+  return { run, network, history, checkpoint, selection, setSelection, liveMetrics, error, reconnect }
 }

@@ -60,11 +60,13 @@ Court Square G-to-7 was the second-ranked uncertainty and the first with an elig
 
 Broadway Junction A-to-L is the highest-ranked evidence gap. Confirm the directional platform assignments, legal walkway, and timed transfer there first. At Court Square, verify the in-system route and time both it and any legal street reentry. Time the Times Sq R-to-shuttle and Broadway–Lafayette-to-Bleecker transfers next. The citywide trial results also motivate testing an itinerary selector that values spare connection time and reroutes after missed trains.
 
-## Timetable-aware beam search workbench
+## Timetable-aware adaptive search workbench
 
 The original `run.py` greedy proof and its historical results remain intact.
-The new worker runs a bounded search over actual scheduled trip intervals, and
-the React workbench can inspect its partial itineraries while it is running.
+The worker defaults to an adaptive anytime search over actual scheduled trip intervals.
+The React workbench can inspect the best partial, current round candidate, and
+best complete itinerary while the worker is running. Single bounded beam search
+remains available.
 
 From the repository root, open two terminals:
 
@@ -80,25 +82,47 @@ Open the Vite URL followed by `/solver`. The API binds to loopback port 8765;
 Vite proxies `/api` to it. It runs a single search subprocess at a time.
 Run output persists under `outputs/solver/runs/<run-id>/`. Closing the page
 does not stop the worker; use **Stop search** for cooperative cancellation.
-The historical service inputs are the compiled L and city directories listed
-in the reproduce section above (including October 16 for city runs).
-If those artifacts are missing, regenerate them using the commands above.
-The station explorer's data export still needs the matching evidence bundles.
+The fixed beam mode uses the historical L/city directories listed above.
+Adaptive citywide runs require a separate, consistently compiled three-day
+horizon (October 15–17, 2025). It leaves the earlier two-day baseline intact
+and gives departures throughout October 15 roughly two additional days of
+scheduled service. Generate these artifacts from the repository root:
+
+```sh
+feed="data/raw/gtfs/gtfs_subway-2025.zip"
+out="outputs/solver/adaptive/city"
+python3 -B station_harness/coverage_pipeline.py --date 2025-10-15 --gtfs "$feed" --citywide --out "$out/compiled"
+python3 -B station_harness/coverage_pipeline.py --date 2025-10-16 --gtfs "$feed" --citywide --out "$out/2025-10-16"
+python3 -B station_harness/coverage_pipeline.py --date 2025-10-17 --gtfs "$feed" --citywide --out "$out/2025-10-17"
+```
+
+Compile all three with the same version of the inputs/compiler. The L uses
+its existing one-day schedule (through rides are short). The station explorer's
+data export still needs the matching evidence bundles.
 
 The worker can also be invoked without the API, using a fresh folder:
 
 ```sh
 python3 -B subway_solver/worker.py outputs/solver/runs/l-test --scope L --seconds 10 --width 16
+python3 -B subway_solver/worker.py outputs/solver/runs/city-endless --scope city
 python3 -B subway_solver/worker.py outputs/solver/runs/city-test --scope city --seconds 60 --width 48
-python3 -B subway_solver/worker.py outputs/solver/runs/city-pure-beam --scope city --pure-beam --seconds 60
+python3 -B subway_solver/worker.py outputs/solver/runs/city-pure-beam --scope city --fixed --pure-beam --seconds 60
 ```
 
-Use `--ready` (seconds after New York service midnight), `--start` (directional
-GTFS stop ID), or `--no-inferred` to change the scenario. Starting on a platform
-excludes entry/exit time; the first boarding must be within one hour of the
-ready time. The objective is elapsed journey duration from first boarding,
-not initial waiting time. The runtime budget is for search, after data loading,
-and is checked cooperatively between expansions.
+Use `--ready` (seconds after New York service midnight) for the initial
+launch window, `--fixed-time` to keep that window throughout the search,
+`--start` to restrict all rounds to one directional GTFS starting platform,
+or `--no-inferred` to change the scenario. Without an explicit starting
+platform the adaptive search prioritizes outer/long-pattern seeds and
+eventually explores all boardable directions. It samples hourly ready windows
+throughout the first service day, with local refinements around incumbent
+departures. Starting on a platform excludes entry/exit time; the first
+boarding must be within one hour of that round's ready time. The objective is
+elapsed journey duration from first boarding, not initial waiting time.
+The default adaptive run has no time limit; `--seconds` sets a finite budget
+(1–900 seconds). `--fixed` uses the original single-beam mode (60 seconds by
+default). Timing is cooperative after data loading. For CLI cancellation,
+create a file named `cancel` in the run directory from another terminal.
 
 ### Search and replay
 
@@ -114,6 +138,14 @@ and is checked cooperatively between expansions.
   and periodically runs greedy completions of promising beam prefixes.
   The UI identifies greedy, beam, and beam-plus-greedy-completion itineraries
   separately. Disable the incumbent/rollouts option for a pure beam run.
+- `adaptive.py` shares one ride index and the globally best complete
+  itinerary across rounds of up to 15 seconds. The first round uses the
+  original candidate seeds; subsequent rounds alternate between exploration,
+  reoptimizing saved prefixes, and refining departure windows. Stagnation
+  increases exploration and occasionally widens beam and candidate limits.
+  The controller varies ranking weights without changing feasibility or
+  elapsed-time objective. It keeps at most 32 diverse archived prefixes.
+  No convergence or global optimality guarantee is implied.
 - `transfers.py` selects the same digest-matched station predictions as the
   station exporter. Reviewed paths retain priority. Unambiguous directional
   platform assignments supply inferred paid or explicitly exit/reentry
@@ -123,22 +155,60 @@ and is checked cooperatively between expansions.
   preserved. Unmeasured segment times use mode-based bounds, not schematic
   geometry or observed walking times. The resulting predictions remain
   unverified hypotheses.
-- Each checkpoint independently replays its selected candidate against the
-  same temporal graph, including directed paths and fare events. Complete
-  incumbents and incomplete beam candidates are exported separately; the
-  latter are valid prefixes, not unions of different search states.
+- Each checkpoint independently replays each selected candidate against the
+  same temporal graph, using its own original ready time, including directed
+  paths and fare events. The current round candidate, global best partial and
+  complete incumbent are valid individual itineraries, not unions of states.
 
 ### Run artifacts and API
 
 Each run has `manifest.json` (configuration/status), `network.json` (station
 coordinates and directions), `inputs.json` (source fingerprints and proposal
 versions), append-only `events.jsonl`, numbered atomic checkpoint JSON files,
-and `result.json` on normal completion or cancellation. Checkpoints store
-replayable itineraries, not the full beam, and cannot resume computation.
+an atomic `best.json` once a complete incumbent has been found, and
+`result.json` on normal completion or cancellation. Adaptive checkpoints
+contain round/strategy, launch window, starting directions, width, cumulative
+expansions, global best and current round candidate. Full snapshots are
+normally at least five seconds apart, except for improvements and finalization;
+lightweight progress events stream roughly once per second. Adaptive runs also persist `resume.json` containing the controller's RNG state,
+exploration/exploitation cursors, archive, cumulative counters and best/current
+routes. The controller saves at round boundaries and itinerary checkpoints.
+It restores routes by independently replaying exact trip intervals, and
+continues at the next adaptive round (not the precise in-memory beam
+expansion that was interrupted). Existing adaptive runs created before
+`resume.json` existed can resume from their latest replayable checkpoint;
+their old RNG state and archive cannot be recovered.
+Disk usage grows with elapsed runtime; there is no automatic history pruning.
 Stopping, exhausting a beam, hitting a deadline, and reaching a complete
 incumbent are distinct outcomes.
 
+### Stop and resume
+
+Select a stopped, budget-limited or interrupted adaptive run in the workbench
+and press **Resume search**. This appends to the same run ID, checkpoint
+history and cumulative compute time. The selected runtime budget applies
+to the new session; other search settings remain fixed. For CLI usage:
+
+```sh
+python3 -B subway_solver/worker.py outputs/solver/runs/city-endless --resume
+python3 -B subway_solver/worker.py outputs/solver/runs/city-test --resume --seconds 60
+python3 -B subway_solver/worker.py outputs/solver/runs/city-test --resume --endless
+```
+
+The runtime budget does not count idle time or data loading. Each resume
+checks input fingerprints, inferred transfer versions and search settings;
+if inputs change, start a new run rather than mixing models. For legacy
+adaptive runs without exact file hashes, the original input metadata and
+replay checks are used before upgrading the fingerprints.
+Single-beam benchmark runs are not resumable.
+
 The local API supports starting/listing runs, reading a run/network/checkpoint,
-cancelling, and subscribing to progress at `/api/runs/<id>/events` (SSE, with
-last-event-ID reconnection). It is intended for local development, not public
-hosting. After an external worker/server crash, a run may need manual recovery.
+cancelling, resuming via `POST /api/runs/<id>/resume` (optional JSON
+`maxSeconds` override), and subscribing to progress at
+`/api/runs/<id>/events` (SSE, with last-event-ID reconnection).
+Run directory ownership uses an OS file lock inherited by the worker, so a
+server restart cannot launch a second worker into a live run. A stale
+active manifest without a live worker is marked interrupted on server startup
+and can be resumed. Stop workers started with older code before upgrading the
+server, as they do not hold the new ownership lock.
+The API is intended for local development, not public hosting.

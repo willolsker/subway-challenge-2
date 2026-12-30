@@ -16,7 +16,7 @@ def public_targets(graph, trip, start, end):
             if (pickup == 0 or dropoff == 0) and stop in graph.targets}
 
 
-def scan(graph, time, start, remaining, previous=None):
+def scan(graph, time, start, remaining, previous=None, *, cancelled=lambda: False):
     """Find a earliest-arriving alightable ride to a new target.
 
     Scan consecutive scheduled connections and retain the boarding history
@@ -33,6 +33,8 @@ def scan(graph, time, start, remaining, previous=None):
         ready.update((stop, (time, ())) for stop in start)
     best = None
     for index in range(bisect_left(graph.departures, time), len(graph.connections)):
+        if index % 1024 == 0 and cancelled():
+            return ()
         dep, key, i, arr, u, v = graph.connections[index]
         if best and dep > best[0]:
             break
@@ -61,7 +63,7 @@ def scan(graph, time, start, remaining, previous=None):
     return best[1] if best else ()
 
 
-def solve(graph, start_time, start_platforms, *, extend=True, prefix=()):
+def solve(graph, start_time, start_platforms, *, extend=True, prefix=(), cancelled=lambda: False):
     """Greedy construction, optionally completing an independently valid prefix."""
     remaining = graph.required.copy()
     legs = list(prefix)
@@ -72,8 +74,8 @@ def solve(graph, start_time, start_platforms, *, extend=True, prefix=()):
         last = legs[-1]
         trip = graph.trips[last.trip]
         time, start = trip.times[last.alight][0], trip.calls[last.alight][0]
-    while remaining:
-        patch = scan(graph, time, start, remaining, legs[-1] if legs else None)
+    while remaining and not cancelled():
+        patch = scan(graph, time, start, remaining, legs[-1] if legs else None, cancelled=cancelled)
         if not patch:
             break
         last = patch[-1]

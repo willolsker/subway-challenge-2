@@ -1,8 +1,9 @@
 export type Scope = 'L' | 'city'
 export type Status = 'queued' | 'loading' | 'running' | 'completed' | 'partial' | 'cancelled' | 'failed'
-export interface Options { scope: Scope; ready: number; start: string; width: number; maxSeconds: number; inferred: boolean; seedIncumbent: boolean }
+export interface Options { scope: Scope; ready: number; start: string; width: number; maxSeconds: number | null; adaptive: boolean; exploreTimes: boolean; inferred: boolean; seedIncumbent: boolean }
 export interface Run {
   id: string; status: Status; options: Options; createdAt: string; finishedAt?: string
+  attempt?: number; sessionMaxSeconds?: number | null; resumedAt?: string;
   phase?: string; dates?: string[]; required?: number; error?: string; reason?: string
   transferCounts?: Record<string, number>
 }
@@ -25,9 +26,11 @@ export interface Itinerary {
 }
 export interface Summary {
   sequence: number; depth: number; expanded: number; generated: number; beamSize: number; runtimeS: number
+  round?: number; strategy?: "initial" | "exploit" | "diversify" | "deepen" | "retime"; roundReady?: number; roundStarts?: string[]; roundWidth?: number; stagnation?: number
   score: number | null; frontierCoverage: number; partialVisited: number; completeElapsedS: number | null
 }
-export interface Checkpoint extends Omit<Summary, 'partialVisited' | 'completeElapsedS'> { partial: Itinerary | null; complete: Itinerary | null }
+export interface Checkpoint extends Omit<Summary, 'partialVisited' | 'completeElapsedS'> { partial: Itinerary | null; complete: Itinerary | null; current?: Itinerary | null }
+export type LiveMetrics = Omit<Summary, "sequence">
 export const active = (run: Run | null | undefined) => !!run && ['queued', 'loading', 'running'].includes(run.status)
 export const clock = (seconds: number) => {
   const day = Math.floor(seconds / 86400)

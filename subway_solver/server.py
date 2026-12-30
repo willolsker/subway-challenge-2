@@ -2,6 +2,7 @@
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -12,7 +13,9 @@ from urllib.parse import urlsplit
 from uuid import uuid4
 
 from checkpoints import RunLog, read_json
-from worker import ROOT, prepare, validate_options, DATASETS, now
+from worker import ROOT, prepare, validate_options, dataset, now, prepare_resume
+
+from resume import acquire, owned
 
 TERMINAL = {"completed", "partial", "cancelled", "failed"}
 ACTIVE = {"queued", "loading", "running"}
@@ -26,6 +29,7 @@ class RunServer(ThreadingHTTPServer):
         self.run_root = Path(run_root)
         self.run_root.mkdir(parents=True, exist_ok=True)
         self.lock = threading.Lock()
+        self.active_runs()
 
     def runs(self):
         rows = []
@@ -36,30 +40,87 @@ class RunServer(ThreadingHTTPServer):
                 continue
         return sorted(rows, key=lambda row: row.get("createdAt", ""), reverse=True)
 
+    def active_runs(self):
+        active = []
+        for row in self.runs():
+            if row["status"] not in ACTIVE:
+                continue
+            directory = self.run_root / row["id"]
+            if owned(directory):
+                active.append(row)
+            else:
+                # After a server/process crash the manifest may be stale.
+                try:
+                    fd = acquire(directory)
+                except RuntimeError:
+                    active.append(row)
+                    continue
+                try:
+                    if read_json(directory / "manifest.json")["status"] in ACTIVE:
+                        RunLog(directory, recover=True).status("failed", error="Worker interrupted; resume to continue",
+                                                               finishedAt=now(), reason="interrupted")
+                finally:
+                    os.close(fd)
+        return active
+
+    def check_dataset(self, options):
+        compiled, extra = dataset(options)
+        if any(not (p / "service.json").is_file() for p in [compiled, *extra]):
+            raise ValueError("Timetable artifacts missing; see subway_solver/README.md")
+
+    def spawn(self, run, fd):
+        attempt = read_json(run / "manifest.json").get("attempt", 1)
+        try:
+            with (run / "worker.log").open("ab") as output:
+                process = subprocess.Popen([sys.executable, "-B", str(ROOT / "subway_solver/worker.py"), str(run),
+                                            "--lock-fd", str(fd)], pass_fds=(fd,),
+                                           cwd=ROOT, stdout=output, stderr=subprocess.STDOUT,
+                                           start_new_session=True)
+        except OSError as exc:
+            RunLog(run, recover=True).status("failed", error=str(exc), finishedAt=now())
+            raise
+
+        def monitor():
+            code = process.wait()
+            with self.lock:
+                manifest = read_json(run / "manifest.json")
+                if manifest.get("attempt", 1) == attempt and manifest["status"] not in TERMINAL:
+                    try:
+                        lock_fd = acquire(run)
+                    except RuntimeError:
+                        return
+                    try:
+                        RunLog(run, recover=True).status("failed", error=f"Worker exited with status {code}", finishedAt=now())
+                    finally:
+                        os.close(lock_fd)
+        threading.Thread(target=monitor, daemon=True).start()
+        return read_json(run / "manifest.json")
+
     def launch(self, options):
         with self.lock:
-            if any(row["status"] in ACTIVE for row in self.runs()):
+            if self.active_runs():
                 raise RuntimeError("A search is already active; cancel it or wait for completion")
-            compiled, extra = DATASETS[options["scope"]]
-            if any(not (p / "service.json").is_file() for p in [compiled, *extra]):
-                raise ValueError("Timetable artifacts missing; see subway_solver/README.md")
+            self.check_dataset(options)
             run = self.run_root / uuid4().hex
             prepare(run, options)
+            fd = acquire(run)
             try:
-                with (run / "worker.log").open("ab") as output:
-                    process = subprocess.Popen([sys.executable, "-B", str(ROOT / "subway_solver/worker.py"), str(run)],
-                                               cwd=ROOT, stdout=output, stderr=subprocess.STDOUT,
-                                               start_new_session=True)
-            except OSError as exc:
-                RunLog(run).status("failed", error=str(exc), finishedAt=now())
-                raise
+                return self.spawn(run, fd)
+            finally:
+                os.close(fd)
 
-            def monitor():
-                code = process.wait()
-                if read_json(run / "manifest.json")["status"] not in TERMINAL:
-                    RunLog(run).status("failed", error=f"Worker exited with status {code}", finishedAt=now())
-            threading.Thread(target=monitor, daemon=True).start()
-            return read_json(run / "manifest.json")
+    def resume(self, run, overrides):
+        with self.lock:
+            if self.active_runs():
+                raise RuntimeError("A search is already active; cancel it or wait for completion")
+            manifest = read_json(run / "manifest.json")
+            self.check_dataset(validate_options({"adaptive": False, **manifest["options"]}))
+            fd = acquire(run)
+            try:
+                prepare_resume(run, overrides)
+                return self.spawn(run, fd)
+            finally:
+                os.close(fd)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -107,9 +168,9 @@ class Handler(BaseHTTPRequestHandler):
                         if event.pop("type") == "checkpoint":
                             rows.append(event)
             return self.respond(200, rows)
-        if len(rest) == 2 and rest[0] == "checkpoints" and re.fullmatch(r"[0-9]{1,6}", rest[1]):
+        if len(rest) == 2 and rest[0] == "checkpoints" and re.fullmatch(r"[0-9]{1,12}", rest[1]):
             path = directory / "checkpoints" / ("%06d.json" % int(rest[1]))
-        elif rest in (["network"], ["result"], ["inputs"]):
+        elif rest in (["network"], ["result"], ["inputs"], ["best"]):
             path = directory / (rest[0] + ".json")
         else:
             return self.respond(404, {"error": "Unknown endpoint"})
@@ -130,6 +191,8 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(length) or b"{}")
             if directory == self.server.run_root:
                 return self.respond(202, self.server.launch(validate_options(body)))
+            if directory is not None and rest == ["resume"]:
+                return self.respond(202, self.server.resume(directory, body))
             if directory is not None and rest == ["cancel"]:
                 if read_json(directory / "manifest.json")["status"] in ACTIVE:
                     (directory / "cancel").touch()

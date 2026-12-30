@@ -25,6 +25,13 @@ class State:
     def elapsed(self):
         return 0 if self.first_departure is None else self.arrival - self.first_departure
 
+    @property
+    def ready(self):
+        state = self
+        while state.parent is not None:
+            state = state.parent
+        return state.arrival
+
     def itinerary(self):
         legs = []
         state = self
@@ -59,7 +66,8 @@ def seeds(graph):
             if p in graph.directions and graph.directions[p]["canBoard"]]
 
 
-def search(graph, ready, starts, config=Config(), *, checkpoint=None, cancelled=lambda: False):
+def search(graph, ready, starts, config=Config(), *, checkpoint=None, cancelled=lambda: False,
+           index=None, prefixes=(), incumbent=None):
     """Return best valid prefix and complete incumbent, not an optimality proof.
 
     Each action is a whole ride. Through-rides are represented without a
@@ -68,7 +76,7 @@ def search(graph, ready, starts, config=Config(), *, checkpoint=None, cancelled=
     time (and equal last trip, since that constrains the next action).
     """
     start_clock = monotonic()
-    index = RideIndex(graph)
+    index = index if index is not None else RideIndex(graph)
     count = len(index.bits)
     terminal_count = index.terminals.bit_count() if hasattr(int, "bit_count") else bin(index.terminals).count("1")
     pop = (lambda n: n.bit_count()) if hasattr(int, "bit_count") else lru_cache(maxsize=65536)(lambda n: bin(n).count("1"))
@@ -82,11 +90,14 @@ def search(graph, ready, starts, config=Config(), *, checkpoint=None, cancelled=
     def order(s):
         return (score(s), -pop(s.visited), s.arrival, s.platform)
 
-    beam = [State(s, ready, None, 0) for s in dict.fromkeys(starts)]
+    beam = list(prefixes) or [State(s, ready, None, 0) for s in dict.fromkeys(starts)]
+    if any(s.ready != ready for s in beam):
+        raise ValueError("Prefixes must belong to the round launch window")
     if not beam:
         raise ValueError("No boarding seeds")
-    best_partial = None
-    best_complete = None
+    best_partial = max((s for s in beam if s.leg is not None and s.visited != index.full),
+                       key=lambda s: (pop(s.visited), -s.elapsed, -s.risk), default=None)
+    best_complete = incumbent
     expanded = generated = depth = 0
     last_emit = -float("inf")
     reason = "depth_limit"
@@ -133,11 +144,11 @@ def search(graph, ready, starts, config=Config(), *, checkpoint=None, cancelled=
     # A cheap constructive baseline provides a real incumbent, not a
     # synthesized route. Keep beam partials separate so progress remains
     # meaningful even when a complete greedy solution exists at startup.
-    if config.seed_incumbent:
+    if config.seed_incumbent and not prefixes:
         for seed in starts:
             if stop():
                 break
-            consider_completion(greedy_solve(graph, ready, (seed,), extend=True), seed, "greedy")
+            consider_completion(greedy_solve(graph, ready, (seed,), extend=True, cancelled=lambda: bool(stop())), seed, "greedy")
 
     for depth in range(1, config.max_depth + 1):
         candidates = []
@@ -152,6 +163,10 @@ def search(graph, ready, starts, config=Config(), *, checkpoint=None, cancelled=
             for leg, endpoint, dep, arr, mask, margin in index.rides(
                     state.platform, state.arrival, initial=state.leg is None,
                     launch_end=ready + config.launch_window, per_pattern=config.per_pattern):
+                if generated % 1024 == 0:
+                    reason_now = stop()
+                    if reason_now:
+                        break
                 # Remaining aboard is covered by the longer candidate from
                 # the original boarding. Do not create a fake self-transfer.
                 if state.leg is not None and leg.trip == state.leg.trip:
@@ -182,6 +197,9 @@ def search(graph, ready, starts, config=Config(), *, checkpoint=None, cancelled=
                     children[key] = rank, child
             candidates.extend(item[1] for item in nsmallest(config.per_parent, children.values(), key=lambda item: item[0]))
             emit(improved_complete)
+            if reason_now:
+                reason = reason_now
+                break
         else:
             reason_now = None
         if reason_now:
@@ -231,11 +249,12 @@ def search(graph, ready, starts, config=Config(), *, checkpoint=None, cancelled=
                     continue
                 tried.add(state.visited)
                 prefix, seed = state.itinerary()
-                completion = greedy_solve(graph, ready, (seed,), extend=True, prefix=prefix)
+                completion = greedy_solve(graph, ready, (seed,), extend=True, prefix=prefix, cancelled=lambda: bool(stop()))
                 consider_completion(completion, seed, "beam_rollout")
         emit()
         if not beam:
             reason = "frontier_exhausted"
             break
     emit(True)
-    return {"partial": best_partial, "complete": best_complete, "reason": reason}
+    return {"partial": best_partial, "complete": best_complete, "reason": reason,
+            "frontier": tuple(beam), "expanded": expanded, "generated": generated}

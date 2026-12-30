@@ -12,6 +12,7 @@ async function read<T>(url: string, init?: RequestInit): Promise<T> {
 export const api = {
   list: () => read<Run[]>(''),
   start: (options: Options) => read<Run>('', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(options) }),
+  resume: (id: string, maxSeconds: number | null) => read<Run>('/' + id + '/resume', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ maxSeconds }) }),
   cancel: (id: string) => read<{ requested: boolean }>('/' + id + '/cancel', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }),
   run: (id: string) => read<Run>('/' + id),
   history: (id: string) => read<Summary[]>('/' + id + '/checkpoints'),

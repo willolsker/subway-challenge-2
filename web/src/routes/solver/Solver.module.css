@@ -84,3 +84,5 @@
 .footer { display:flex; justify-content:space-between; color:var(--muted); font-size:11px; padding:16px 0; }
 @media(max-width:1100px){.workspace{grid-template-columns:190px minmax(0,1fr);}.inspector{grid-column:2;}.legs{max-height:500px;}}
 @media(max-width:720px){.page{padding:0 12px;}.workspace{grid-template-columns:1fr;}.inspector{grid-column:auto;}.settings form{grid-template-columns:1fr 1fr;}.runList{max-height:130px;}.title{align-items:flex-start;}.title h1{font-size:26px;}.status{max-width:130px;}.metrics{padding:12px;}.metrics strong{font-size:20px;}.footer{gap:10px;}.header nav{gap:10px;}}
+
+.resumeNote { color:var(--muted); font-size:11px; line-height:1.4; }

@@ -4,17 +4,27 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 import traceback
+import os
 
 from beam import Config, search, seeds
+from adaptive import optimize
 from checkpoints import RunLog, network, write_json, read_json
 from run import load
 from transfers import integrate
+from resume import acquire, fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASETS = {
     "L": (ROOT / "outputs/solver/L/compiled", []),
     "city": (ROOT / "outputs/solver/city/compiled", [ROOT / "outputs/solver/city/2025-10-16"]),
 }
+
+
+ADAPTIVE_CITY = (ROOT / "outputs/solver/adaptive/city/compiled",
+                 [ROOT / "outputs/solver/adaptive/city" / day for day in ("2025-10-16", "2025-10-17")])
+
+def dataset(options):
+    return ADAPTIVE_CITY if options["scope"] == "city" and options["adaptive"] else DATASETS[options["scope"]]
 
 
 def now():
@@ -24,18 +34,24 @@ def now():
 def validate_options(value):
     if not isinstance(value, dict):
         raise ValueError("Run configuration must be an object")
-    allowed = {"scope", "ready", "start", "width", "maxSeconds", "inferred", "seedIncumbent"}
+    allowed = {"scope", "ready", "start", "width", "maxSeconds", "inferred", "seedIncumbent", "adaptive", "exploreTimes"}
     if set(value) - allowed:
         raise ValueError("Unknown run configuration option")
     scope = value.get("scope", "city")
     if scope not in DATASETS:
         raise ValueError("Scope must be L or city")
+    adaptive = value.get("adaptive", True)
     defaults = {"scope": scope, "ready": 6 * 3600 if scope == "L" else 3 * 3600,
-                "start": "", "width": 48, "maxSeconds": 60, "inferred": True, "seedIncumbent": True}
+                "start": "", "width": 48, "maxSeconds": None if adaptive else 60, "inferred": True, "seedIncumbent": True,
+                "adaptive": adaptive, "exploreTimes": adaptive}
     options = {**defaults, **value}
     for key, lower, upper in (("ready", 0, 86399), ("width", 1, 256), ("maxSeconds", 1, 900)):
+        if key == "maxSeconds" and options[key] is None and options["adaptive"]:
+            continue
         if type(options[key]) is not int or not lower <= options[key] <= upper:
             raise ValueError(f"{key} must be an integer between {lower} and {upper}")
+    if any(type(options[k]) is not bool for k in ("adaptive", "exploreTimes")):
+        raise ValueError("Invalid adaptive search setting")
     if not isinstance(options["start"], str) or len(options["start"]) > 32 or type(options["inferred"]) is not bool or type(options["seedIncumbent"]) is not bool:
         raise ValueError("Invalid start or inference setting")
     return options
@@ -45,20 +61,39 @@ def prepare(directory, options):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=False)
     write_json(directory / "manifest.json", {"version": 1, "id": directory.name,
-               "status": "queued", "createdAt": now(), "options": validate_options(options)})
+               "status": "queued", "createdAt": now(), "attempt": 1, "options": validate_options(options)})
+
+
+def prepare_resume(directory, overrides):
+    """Called with exclusive worker ownership, before launching a new session."""
+    directory = Path(directory)
+    manifest = read_json(directory / "manifest.json")
+    if not manifest["options"].get("adaptive"):
+        raise ValueError("Only adaptive runs support resuming")
+    if set(overrides) - {"maxSeconds"}:
+        raise ValueError("Only the additional runtime budget may change on resume")
+    options = validate_options({**manifest["options"], **overrides})
+    log = RunLog(directory, recover=True)
+    (directory / "cancel").unlink(missing_ok=True)
+    log.status("queued", attempt=manifest.get("attempt", 1) + 1, resumedAt=now(),
+               sessionMaxSeconds=options["maxSeconds"], finishedAt=None, error=None, reason=None,
+               phase="Resuming saved search")
 
 
 def execute(directory):
     directory = Path(directory)
-    log = RunLog(directory)
-    options = validate_options(read_json(directory / "manifest.json")["options"])
+    manifest = read_json(directory / "manifest.json")
+    resuming = manifest.get("attempt", 1) > 1
+    log = RunLog(directory, recover=resuming)
+    saved_options = manifest["options"]
+    # Older queued manifests were created before adaptive mode existed.
+    options = validate_options({"adaptive": False, **saved_options})
+    budget = manifest.get("sessionMaxSeconds", options["maxSeconds"])
     cancelled = lambda: (directory / "cancel").exists()
     try:
         log.status("loading", phase="Loading historical timetable")
-        compiled, extra = DATASETS[options["scope"]]
+        compiled, extra = dataset(options)
         graph, metadata = load(compiled, extra, 0)
-        write_json(directory / "network.json", network(graph))
-        log.event("network")
         if cancelled():
             log.status("cancelled", finishedAt=now(), reason="cancelled")
             return
@@ -67,15 +102,38 @@ def execute(directory):
         starts = [options["start"]] if options["start"] else seeds(graph)
         if not starts or any(s not in graph.directions or not graph.directions[s]["canBoard"] for s in starts):
             raise ValueError("Unknown or non-boardable starting platform")
-        config = Config(width=options["width"], max_seconds=options["maxSeconds"], seed_incumbent=options["seedIncumbent"])
-        write_json(directory / "inputs.json", {"metadata": metadata, "transfers": transfer_info,
-                                              "search": asdict(config), "starts": starts})
+        config = Config(width=options["width"], max_seconds=options["maxSeconds"] or 60, seed_incumbent=options["seedIncumbent"])
+        input_path = directory / "inputs.json"
+        inputs = {"metadata": metadata, "transfers": transfer_info,
+                  "search": asdict(config), "starts": starts, "adaptive": options["adaptive"],
+                  "exploreTimes": options["exploreTimes"], "seed": 42,
+                  "roundSeconds": 15 if options["adaptive"] else None,
+                  "fingerprints": fingerprint(compiled, extra)}
+        if resuming and input_path.exists():
+            previous = read_json(input_path)
+            for key in ("metadata", "transfers", "starts", "adaptive", "exploreTimes", "seed", "search", "fingerprints"):
+                if key in previous and previous[key] != inputs[key]:
+                    raise ValueError(f"Cannot resume: saved {key} differs from current inputs. Start a new run.")
+        write_json(input_path, inputs)
+        write_json(directory / "network.json", network(graph))
+        log.event("network")
+        restored = log.resume_state() if resuming else None
         log.status("running", phase="Expanding candidate itineraries", dates=metadata["days"],
                    required=len(graph.required), transferCounts=transfer_info["counts"])
-        result = search(graph, options["ready"], starts, config,
-                        checkpoint=lambda metrics, partial, complete:
-                        log.snapshot(graph, options["ready"], metrics, partial, complete),
-                        cancelled=cancelled)
+        if options["adaptive"]:
+            result = optimize(graph, options["ready"], starts, config,
+                              max_seconds=budget, explore_times=options["exploreTimes"],
+                              explore_starts=not bool(options["start"]),
+                              checkpoint=lambda metrics, partial, complete, current:
+                              log.snapshot(graph, options["ready"], metrics, partial, complete, current),
+                              progress=lambda metrics: log.event("progress", **metrics),
+                              restored=restored, persist=lambda state: write_json(directory / "resume.json", state),
+                              cancelled=cancelled)
+        else:
+            result = search(graph, options["ready"], starts, config,
+                            checkpoint=lambda metrics, partial, complete:
+                            log.snapshot(graph, options["ready"], metrics, partial, complete),
+                            cancelled=cancelled)
         reason = result["reason"]
         checkpoint = log.last
         selected = checkpoint["complete"] or checkpoint["partial"]
@@ -96,18 +154,35 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     parser.add_argument("--scope", choices=DATASETS, default="city")
     parser.add_argument("--width", type=int, default=48)
-    parser.add_argument("--seconds", type=int, default=60)
+    parser.add_argument("--seconds", type=int, help="Optional runtime limit; adaptive runs default to endless")
+    parser.add_argument("--resume", action="store_true", help="Continue an existing adaptive run")
+    parser.add_argument("--endless", action="store_true", help="Resume with no runtime limit")
+    parser.add_argument("--lock-fd", type=int, help=argparse.SUPPRESS)
+    parser.add_argument("--fixed", action="store_true", help="Use a single bounded beam search")
+    parser.add_argument("--fixed-time", action="store_true", help="Do not explore other starting times")
     parser.add_argument("--ready", type=int)
     parser.add_argument("--start", default="")
     parser.add_argument("--no-inferred", action="store_true")
     parser.add_argument("--pure-beam", action="store_true")
     args = parser.parse_args()
+    if args.resume and not (args.directory / "manifest.json").exists():
+        parser.error("No existing run to resume")
+    if args.endless and (not args.resume or args.seconds is not None):
+        parser.error("--endless requires --resume and cannot be combined with --seconds")
     if not (args.directory / "manifest.json").exists():
-        opts = {"scope": args.scope, "width": args.width, "maxSeconds": args.seconds,
+        opts = {"scope": args.scope, "width": args.width, "maxSeconds": args.seconds if args.seconds is not None else (60 if args.fixed else None),
+                "adaptive": not args.fixed, "exploreTimes": not (args.fixed or args.fixed_time),
                 "start": args.start, "inferred": not args.no_inferred, "seedIncumbent": not args.pure_beam}
         if args.ready is not None:
             opts["ready"] = args.ready
         prepare(args.directory, opts)
-    elif read_json(args.directory / "manifest.json")["status"] != "queued":
-        parser.error("Run already started; choose a new directory")
-    execute(args.directory)
+    fd = args.lock_fd if args.lock_fd is not None else acquire(args.directory)
+    try:
+        if args.resume:
+            overrides = {"maxSeconds": None} if args.endless else ({"maxSeconds": args.seconds} if args.seconds is not None else {})
+            prepare_resume(args.directory, overrides)
+        elif read_json(args.directory / "manifest.json")["status"] != "queued":
+            parser.error("Run already started; use --resume or choose a new directory")
+        execute(args.directory)
+    finally:
+        os.close(fd)
